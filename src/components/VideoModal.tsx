@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { X, Play } from 'lucide-react';
 import { MediaItem } from '../data/siteData';
 
@@ -22,7 +22,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({ item, onClose }) => {
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-black/[0.08] dark:border-white/10 bg-white/40 dark:bg-slate-900/60 backdrop-blur-md">
           <div>
-            <span className="text-xs font-bold text-[#FF2D55] uppercase tracking-wider">{item.type}</span>
+            <span className="text-xs font-bold text-[#EC4899] uppercase tracking-wider">{item.type}</span>
             <h3 className="text-slate-900 dark:text-white font-semibold text-base sm:text-lg line-clamp-1">{item.title}</h3>
           </div>
           <button
@@ -46,12 +46,12 @@ export const VideoModal: React.FC<VideoModalProps> = ({ item, onClose }) => {
             />
           ) : (
             <div className="text-center p-8 text-slate-300">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#FF2D55] to-[#007AFF] flex items-center justify-center mx-auto mb-4 text-white shadow-xl shadow-pink-500/25">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#EC4899] to-[#0066FF] flex items-center justify-center mx-auto mb-4 text-white shadow-xl shadow-pink-500/25">
                 <Play className="w-8 h-8 ml-1" />
               </div>
               <h4 className="text-lg font-bold text-white mb-2">{item.title}</h4>
               <p className="text-sm text-slate-300 max-w-md mx-auto">{item.description}</p>
-              <div className="mt-4 inline-block px-3 py-1 rounded-full text-xs font-mono bg-white/10 text-[#FF2D55] border border-white/10 backdrop-blur-md">
+              <div className="mt-4 inline-block px-3 py-1 rounded-full text-xs font-mono bg-white/10 text-[#EC4899] border border-white/10 backdrop-blur-md">
                 [ADD VIDEO EMBED / PODCAST STREAM]
               </div>
             </div>

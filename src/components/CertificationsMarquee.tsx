@@ -16,8 +16,8 @@ export const CertificationsMarquee: React.FC<CertificationsMarqueeProps> = ({
   return (
     <div className={`relative w-full overflow-hidden py-4 select-none ${className}`}>
       {/* Edge gradient fade masks */}
-      <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#080B11] via-[#080B11]/90 to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#080B11] via-[#080B11]/90 to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-slate-900 via-slate-900/90 to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-slate-900 via-slate-900/90 to-transparent z-10 pointer-events-none" />
 
       {/* Track */}
       <div className="animate-marquee flex items-center gap-5 sm:gap-6">

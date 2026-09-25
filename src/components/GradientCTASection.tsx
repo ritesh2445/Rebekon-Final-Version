@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, FileText, Sparkles, ArrowUpRight } from 'lucide-react';
 
@@ -24,14 +24,14 @@ export const GradientCTASection: React.FC<GradientCTASectionProps> = ({
   return (
     <section className="relative overflow-hidden pt-4 sm:pt-6 pb-12 sm:pb-16 lg:pb-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="relative rounded-[2.5rem] p-8 sm:p-14 lg:p-20 text-white overflow-hidden shadow-[0_30px_80px_-15px_rgba(0,122,255,0.35)] border border-white/30"
+        <div className="relative rounded-[2.5rem] p-8 sm:p-14 lg:p-20 text-white overflow-hidden shadow-[0_30px_80px_-15px_rgba(0,102,255,0.35)] border border-white/30"
           style={{
-            background: 'linear-gradient(135deg, #FF2D55 0%, #AF52DE 45%, #007AFF 100%)'
+            background: 'linear-gradient(135deg, #EC4899 0%, #0066FF 100%)'
           }}
         >
           {/* Internal Apple Fluid Blurs */}
           <div className="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-white/20 blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -ml-24 -mb-24 w-96 h-96 rounded-full bg-[#007AFF]/30 blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 -ml-24 -mb-24 w-96 h-96 rounded-full bg-[#0066FF]/30 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-3xl mx-auto text-center">
             {/* Pill tag */}
@@ -58,18 +58,18 @@ export const GradientCTASection: React.FC<GradientCTASectionProps> = ({
                   onClick={onOpenCapabilities}
                   className="w-full sm:w-auto bg-white text-slate-900 hover:bg-slate-50 font-bold px-8 py-4 rounded-full text-base shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <FileText className="w-5 h-5 text-[#FF2D55]" />
+                  <FileText className="w-5 h-5 text-[#EC4899]" />
                   <span>{primaryCtaText}</span>
-                  <ArrowRight className="w-4 h-4 ml-1 text-[#007AFF]" />
+                  <ArrowRight className="w-4 h-4 ml-1 text-[#0066FF]" />
                 </button>
               ) : (
                 <Link
                   to={primaryCtaLink}
                   className="w-full sm:w-auto bg-white text-slate-900 hover:bg-slate-50 font-bold px-8 py-4 rounded-full text-base shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2"
                 >
-                  <FileText className="w-5 h-5 text-[#FF2D55]" />
+                  <FileText className="w-5 h-5 text-[#EC4899]" />
                   <span>{primaryCtaText}</span>
-                  <ArrowRight className="w-4 h-4 ml-1 text-[#007AFF]" />
+                  <ArrowRight className="w-4 h-4 ml-1 text-[#0066FF]" />
                 </Link>
               )}
 

@@ -1,4 +1,4 @@
-﻿import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -25,8 +25,8 @@ const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ defaul
 // Apple iOS Frosted Loading Fallback
 const PageLoader = () => (
   <div className="min-h-[55vh] flex items-center justify-center">
-    <div className="ios-glass p-6 rounded-3xl flex flex-col items-center gap-3 shadow-lg">
-      <div className="w-10 h-10 rounded-full border-3 border-slate-200/80 border-t-[#FF2D55] border-r-[#007AFF] animate-spin" />
+    <div className="bg-white/90 p-6 rounded-3xl flex flex-col items-center gap-3 shadow-lg border border-slate-200">
+      <div className="w-10 h-10 rounded-full border-3 border-slate-200 border-t-[#EC4899] border-r-[#0066FF] animate-spin" />
       <span className="text-[11px] font-bold text-slate-500 tracking-wider uppercase">Loading experience...</span>
     </div>
   </div>
@@ -39,7 +39,7 @@ export const App: React.FC = () => {
       {/* Dynamic Ambient Apple Pink & Blue Aurora Mesh */}
       <AmbientMesh />
       
-      <div className="min-h-screen flex flex-col bg-[#080B11] text-slate-100 selection:bg-[#FF2D55]/30 selection:text-white relative">
+      <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-slate-900 selection:bg-[#EC4899]/20 selection:text-[#EC4899] relative">
         <Navbar />
         <main className="flex-grow">
           <Suspense fallback={<PageLoader />}>

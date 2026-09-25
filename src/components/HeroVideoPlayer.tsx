@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Volume2, VolumeX, Play, Pause, Maximize2, Sparkles } from 'lucide-react';
 import { MediaItem } from '../data/siteData';
 
@@ -81,7 +81,7 @@ export const HeroVideoPlayer: React.FC<HeroVideoPlayerProps> = ({
       <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-20 pointer-events-auto">
         {/* Apple Dynamic Island Live Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-xl border border-white/20 text-white shadow-md">
-          <span className="w-2 h-2 rounded-full bg-[#FF2D55] animate-ping" />
+          <span className="w-2 h-2 rounded-full bg-[#EC4899] animate-ping" />
           <span className="text-[10px] font-extrabold tracking-wider uppercase text-slate-100">
             {badgeText}
           </span>
@@ -96,14 +96,14 @@ export const HeroVideoPlayer: React.FC<HeroVideoPlayerProps> = ({
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-xl font-bold text-xs transition-all shadow-md cursor-pointer ${
               isMuted
                 ? 'bg-black/70 hover:bg-black/85 text-white border border-white/30 hover:border-white/60'
-                : 'bg-gradient-to-r from-[#FF2D55] to-[#007AFF] text-white border border-white/40 shadow-[0_0_20px_rgba(255,45,85,0.5)]'
+                : 'bg-gradient-to-r from-[#EC4899] to-[#0066FF] text-white border border-white/40 shadow-[0_0_20px_rgba(236,72,153,0.5)]'
             }`}
             title={isMuted ? 'Click to unmute' : 'Click to mute'}
             aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
           >
             {isMuted ? (
               <>
-                <VolumeX className="w-3.5 h-3.5 text-[#FF2D55]" />
+                <VolumeX className="w-3.5 h-3.5 text-[#EC4899]" />
                 <span>Unmute</span>
               </>
             ) : (

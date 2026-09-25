@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, HeartHandshake, Users, Sparkles, Shield, ArrowUpRight } from 'lucide-react';
 import { ServicePillar } from '../data/siteData';
@@ -14,13 +14,13 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ pillar, index }) => {
   const getIcon = (name: string) => {
     switch (name) {
       case 'HeartHandshake':
-        return <HeartHandshake className="w-6 h-6 text-[#FF2D55]" />;
+        return <HeartHandshake className="w-6 h-6 text-[#EC4899]" />;
       case 'Users':
-        return <Users className="w-6 h-6 text-[#007AFF]" />;
+        return <Users className="w-6 h-6 text-[#0066FF]" />;
       case 'Sparkles':
-        return <Sparkles className="w-6 h-6 text-[#AF52DE]" />;
+        return <Sparkles className="w-6 h-6 text-[#EC4899]" />;
       default:
-        return <Shield className="w-6 h-6 text-[#FF2D55]" />;
+        return <Shield className="w-6 h-6 text-[#EC4899]" />;
     }
   };
 
@@ -28,27 +28,27 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ pillar, index }) => {
     switch (index) {
       case 0:
         return {
-          bg: 'rgba(255, 45, 85, 0.1)',
-          text: '#FF2D55',
-          border: 'rgba(255, 45, 85, 0.2)'
+          bg: 'rgba(236, 72, 153, 0.1)',
+          text: '#EC4899',
+          border: 'rgba(236, 72, 153, 0.2)'
         };
       case 1:
         return {
-          bg: 'rgba(0, 122, 255, 0.1)',
-          text: '#007AFF',
-          border: 'rgba(0, 122, 255, 0.2)'
+          bg: 'rgba(0, 102, 255, 0.1)',
+          text: '#0066FF',
+          border: 'rgba(0, 102, 255, 0.2)'
         };
       case 2:
         return {
-          bg: 'rgba(175, 82, 222, 0.1)',
-          text: '#AF52DE',
-          border: 'rgba(175, 82, 222, 0.2)'
+          bg: 'rgba(236, 72, 153, 0.1)',
+          text: '#EC4899',
+          border: 'rgba(236, 72, 153, 0.2)'
         };
       default:
         return {
-          bg: 'rgba(255, 45, 85, 0.1)',
-          text: '#FF2D55',
-          border: 'rgba(255, 45, 85, 0.2)'
+          bg: 'rgba(236, 72, 153, 0.1)',
+          text: '#EC4899',
+          border: 'rgba(236, 72, 153, 0.2)'
         };
     }
   };

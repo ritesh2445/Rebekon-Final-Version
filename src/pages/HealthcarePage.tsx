@@ -1,67 +1,79 @@
-﻿import React from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { HeartPulse, CheckCircle2, ArrowRight, ShieldCheck, Calendar, Activity, Users, Award } from 'lucide-react';
-import { SERVICES_INCLUDE, SITE_CONFIG } from '../data/siteData';
-import { GradientCTASection } from '../components/GradientCTASection';
-import { ClientMarquee } from '../components/ClientMarquee';
+import { HeartHandshake, CheckCircle2, ArrowRight, ShieldCheck, Calendar, Activity, Users, Award, Check } from 'lucide-react';
+import { SERVICES_INCLUDE, SITE_CONFIG, CLIENT_PARTNERS } from '../data/siteData';
 
 export const HealthcarePage: React.FC = () => {
   return (
-    <div className="pt-24 sm:pt-28 pb-16 select-none bg-[#080B11] text-slate-100 min-h-screen">
-      {/* Sub-Service Hero */}
-      <section className="py-16 sm:py-20 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#FFFFFF] text-slate-900 font-sans">
+      {/* =========================================================================
+          1. HERO HEADER (ROYAL BLUE BACKDROP)
+         ========================================================================= */}
+      <section className="relative pt-32 sm:pt-40 pb-20 bg-[#001F4D] text-white border-b border-blue-900">
+        <div className="absolute top-0 right-0 w-32 sm:w-64 h-2 bg-[#EC4899] pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full ios-glass-pill text-xs font-bold text-white mb-4 shadow-xs">
-              <HeartPulse className="w-4 h-4 text-[#007AFF]" />
-              <span className="ios-pink-blue-text font-black uppercase tracking-wider">HUMANIZING HEALTHCARE</span>
-            </div>
-            <h1 className="font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-3">
+              Practice Area: Humanizing Healthcare
+            </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
               Health Equity & Inclusive Clinical Trials
             </h1>
-            <p className="text-slate-300 text-base sm:text-lg mt-4 leading-relaxed font-normal">
-              Healthcare organizations require expertise in developing and executing strategic plans to address challenges faced by underrepresented communities like racial, sexual, gender minorities including people with disabilities. We provide inclusive healthcare and clinical trials consulting services based on market analysis, strategic planning, and implementation support.
+            <p className="text-blue-100 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl font-normal">
+              Healthcare organizations require expertise in developing and executing strategic plans to address challenges faced by underrepresented communities including LGBTQ+ patients and racial minorities. We provide inclusive healthcare and clinical trials consulting based on market analysis, strategic planning, and implementation support.
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-6">
+            <div className="flex flex-wrap items-center gap-4 pt-8">
               <Link
                 to="/book-online"
-                className="ios-btn-primary px-7 py-3.5 text-sm flex items-center gap-2 shadow-lg"
+                className="btn-solid-pink text-xs uppercase tracking-wider font-extrabold py-3.5 px-6 shadow-xl shadow-[#EC4899]/30"
               >
-                <Calendar className="w-4 h-4" />
+                <Calendar className="w-4 h-4 mr-1.5" />
                 <span>Schedule Healthcare Consultation</span>
               </Link>
               <Link
-                to="/download"
-                className="ios-btn-secondary px-6 py-3.5 text-sm"
+                to="/services"
+                className="btn-outline-white text-xs uppercase tracking-wider font-extrabold py-3.5 px-6"
               >
-                Capabilities Statement (PDF)
+                <span>View Full Framework</span>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* DETAILED BREAKDOWN & CLINICAL FOCUS */}
-      <section className="py-20 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* =========================================================================
+          2. DETAILED BREAKDOWN & CLINICAL FOCUS (CRISP WHITE BACKGROUND)
+         ========================================================================= */}
+      <section className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Visual card */}
+            {/* Visual card with Celia's real image spotlight */}
             <div className="lg:col-span-5 relative">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/12 ios-glass-card p-2">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-100">
                 <img
                   src="/images/real/healthcare_workshop.jpeg"
-                  alt="Inclusive Healthcare & Clinical Collaboration"
-                  className="w-full aspect-[4/3] object-cover rounded-2xl"
-                 loading="lazy" decoding="async" />
-                <div className="p-6 bg-white/90 rounded-2xl mt-2 border border-slate-100">
-                  <span className="text-xs font-bold text-[#007AFF] uppercase tracking-wider block">
-                    SYNEOS HEALTH ADVISORY COUNCIL MEMBER
-                  </span>
-                  <h4 className="font-bold text-white text-base mt-1">
+                  alt="Inclusive Healthcare Workshop"
+                  className="w-full aspect-[4/3] object-cover filter contrast-110"
+                />
+                <div className="p-6 bg-slate-900 text-white">
+                  <div className="flex items-center gap-3.5 mb-3">
+                    <img
+                      src="/images/real/celia_founder_avatar.jpg?v=10"
+                      alt="Celia Sandhya Daniels"
+                      className="w-12 h-12 rounded-full object-cover border-2 border-[#EC4899] shadow"
+                    />
+                    <div>
+                      <div className="font-bold text-white text-sm">Celia Sandhya Daniels</div>
+                      <span className="text-[10px] font-extrabold text-[#0066FF] uppercase tracking-widest block">
+                        Syneos Health Advisory Council Member
+                      </span>
+                    </div>
+                  </div>
+                  <h4 className="font-bold text-white text-base">
                     Bridging Clinical Protocol & Patient Trust
                   </h4>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Celia Sandhya Daniels serves on the Syneos DEI and Health Equity Advisory Council.
+                  <p className="text-xs text-slate-300 mt-1">
+                    Celia Sandhya Daniels serves on the Syneos DEI and Health Equity Advisory Council, bringing 30+ years of life sciences acumen.
                   </p>
                 </div>
               </div>
@@ -69,23 +81,24 @@ export const HealthcarePage: React.FC = () => {
 
             {/* Bullets content */}
             <div className="lg:col-span-7 space-y-6">
-              <span className="text-xs font-bold tracking-widest text-[#FF2D55] uppercase">
-                CORE CLINICAL DELIVERABLES
+              <span className="text-xs font-extrabold tracking-widest text-[#EC4899] uppercase block mb-1">
+                Core Clinical Deliverables
               </span>
-              <h2 className="font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
-                Best Inclusive Healthcare and Clinical Practices
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Best Inclusive Healthcare & Clinical Practices
               </h2>
-              <p className="text-slate-300 text-base leading-relaxed">
+              <div className="w-16 h-1 bg-[#EC4899] mb-4" />
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                 We work directly with medical providers, payors, biopharma developers, and clinical trial sites to eliminate structural barriers to affirming care:
               </p>
 
-              <div className="space-y-4">
+              <div className="space-y-4 pt-2">
                 {SERVICES_INCLUDE.healthcare.map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-3.5 p-4 rounded-2xl ios-glass border border-white/15 ">
-                    <div className="w-6 h-6 rounded-full bg-[#E8F2FF] flex items-center justify-center text-[#007AFF] shrink-0 mt-0.5 ">
-                      <CheckCircle2 className="w-4 h-4" />
+                  <div key={idx} className="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div className="w-6 h-6 rounded-full bg-[#0066FF]/10 flex items-center justify-center text-[#0066FF] shrink-0 mt-0.5">
+                      <Check className="w-4 h-4" />
                     </div>
-                    <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
+                    <p className="text-slate-700 text-xs sm:text-sm leading-relaxed font-medium">
                       {item}
                     </p>
                   </div>
@@ -96,101 +109,115 @@ export const HealthcarePage: React.FC = () => {
         </div>
       </section>
 
-      {/* FOUR PILLARS (4Ps) OF HEALTHCARE ECOSYSTEM */}
-      <section className="py-20 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* Header with Authentic Rebekon 4Ps Banner */}
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <img
-              src="/images/real/screenshot_40735.png"
-              alt="Educate Engage Empower — The Four Pillars (4Ps) of the Healthcare Ecosystem"
-              className="h-10 sm:h-12 w-auto mx-auto object-contain mb-4"
-             loading="lazy" decoding="async" />
-            <p className="text-slate-300 text-base leading-relaxed">
+      {/* =========================================================================
+          3. FOUR PILLARS (4Ps) OF HEALTHCARE ECOSYSTEM (ROYAL NAVY THEME)
+         ========================================================================= */}
+      <section className="py-20 sm:py-28 bg-[#001F4D] text-white border-b border-blue-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-2">
+              Systemic Ecosystem Architecture
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4">
+              The Four Pillars (4Ps) of Healthcare
+            </h2>
+            <div className="w-16 h-1 bg-[#0066FF] mx-auto mb-4" />
+            <p className="text-sm sm:text-base text-blue-100 leading-relaxed">
               Rebekon Consulting’s foundational framework aligning all four health ecosystem sectors around the dignity and clinical safety of LGBTQ+ and marginalized patients.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Real 4Ps Diagram Graphic */}
-            <div className="lg:col-span-6 flex justify-center">
-              <div className="ios-glass-card p-4 sm:p-6 rounded-3xl shadow-xl border border-white/12 max-w-md w-full">
+            {/* 4Ps Diagram Graphic */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="bg-white/10 backdrop-blur-sm p-6 rounded-2xl shadow-xl border border-white/15 max-w-md w-full">
                 <img
                   src="/images/real/screenshot_40601.png"
-                  alt="Rebekon 4Ps: Pharmaceuticals, Payers, Policymakers, Providers centered on LGBTQ+ Patients"
-                  className="w-full h-auto object-contain rounded-2xl"
-                 loading="lazy" decoding="async" />
-                <div className="mt-3 text-center text-xs text-slate-400 font-semibold">
-                  Official Rebekon 4Ps Healthcare Ecosystem Architecture
+                  alt="Rebekon 4Ps: Pharmaceuticals, Payers, Policymakers, Providers"
+                  className="w-full h-auto object-contain rounded-xl filter contrast-125"
+                  loading="lazy"
+                />
+                <div className="mt-4 text-center text-xs text-blue-200 font-semibold uppercase tracking-wider">
+                  Official 4Ps Healthcare Ecosystem Architecture
                 </div>
               </div>
             </div>
 
             {/* 4 Pillars Breakdown Cards */}
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-5 rounded-3xl ios-glass-card shadow-xs">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#FF2D55] block mb-1">Pillar 1</span>
-                <h4 className="font-bold text-white text-base mb-1">Pharmaceuticals</h4>
-                <p className="text-slate-300 text-xs leading-relaxed">
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="p-6 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 border-t-4 border-t-[#EC4899]">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#EC4899] block mb-1">
+                  Pillar 01
+                </span>
+                <h4 className="font-bold text-white text-base mb-2">Pharmaceuticals</h4>
+                <p className="text-blue-100 text-xs leading-relaxed">
                   Research, develop, and distribute medicines, therapeutics, and clinical trials that represent diverse patient populations.
                 </p>
               </div>
 
-              <div className="p-5 rounded-3xl ios-glass-card shadow-xs">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#007AFF] block mb-1">Pillar 2</span>
-                <h4 className="font-bold text-white text-base mb-1">Providers</h4>
-                <p className="text-slate-300 text-xs leading-relaxed">
+              <div className="p-6 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 border-t-4 border-t-[#0066FF]">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0066FF] block mb-1">
+                  Pillar 02
+                </span>
+                <h4 className="font-bold text-white text-base mb-2">Providers</h4>
+                <p className="text-blue-100 text-xs leading-relaxed">
                   Physicians, nurses, clinicians, and medical staff delivering culturally affirming, trauma-informed patient care.
                 </p>
               </div>
 
-              <div className="p-5 rounded-3xl ios-glass-card shadow-xs">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#AF52DE] block mb-1">Pillar 3</span>
-                <h4 className="font-bold text-white text-base mb-1">Payers</h4>
-                <p className="text-slate-300 text-xs leading-relaxed">
+              <div className="p-6 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 border-t-4 border-t-[#0066FF]">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0066FF] block mb-1">
+                  Pillar 03
+                </span>
+                <h4 className="font-bold text-white text-base mb-2">Payers</h4>
+                <p className="text-blue-100 text-xs leading-relaxed">
                   Insurance policies, healthcare service contractors, Medicare, Medicaid, and affirming transition coverage.
                 </p>
               </div>
 
-              <div className="p-5 rounded-3xl ios-glass-card shadow-xs">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-100 block mb-1">Pillar 4</span>
-                <h4 className="font-bold text-white text-base mb-1">Policymakers</h4>
-                <p className="text-slate-300 text-xs leading-relaxed">
+              <div className="p-6 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 border-t-4 border-t-[#EC4899]">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#EC4899] block mb-1">
+                  Pillar 04
+                </span>
+                <h4 className="font-bold text-white text-base mb-2">Policymakers</h4>
+                <p className="text-blue-100 text-xs leading-relaxed">
                   Legislative and regulatory branches advancing healthcare equity, civil rights, and non-discrimination mandates.
                 </p>
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
-      {/* HEALTHCARE & BIOPHARMA COLLABORATIONS */}
-      <section className="py-14 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 text-center">
-          <span className="text-xs font-bold tracking-widest text-[#007AFF] uppercase">
-            LIFE SCIENCES & HEALTH SYSTEMS
-          </span>
-          <h3 className="font-extrabold text-2xl sm:text-3xl text-white mt-1 tracking-tight">
-            Biopharma, Payer & Clinical Research Collaborations
-          </h3>
+      {/* =========================================================================
+          4. CLOSING CTA BANNER
+         ========================================================================= */}
+      <section className="py-16 sm:py-20 bg-[#EC4899] text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8 text-center">
+          <h2 className="text-2xl sm:text-4xl font-extrabold mb-4">
+            Ready to Humanize Your Healthcare Organization?
+          </h2>
+          <p className="text-sm sm:text-base text-white/90 mb-8 max-w-2xl mx-auto">
+            Let us help you design affirming patient pathways and diverse clinical trials protocols.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/book-online"
+              className="bg-white text-slate-900 hover:bg-slate-100 font-extrabold text-xs uppercase tracking-wider px-8 py-3.5 rounded shadow-lg transition-colors"
+            >
+              Contact Healthcare Practice
+            </Link>
+            <Link
+              to="/case-studies"
+              className="border-2 border-white text-white hover:bg-white/10 font-extrabold text-xs uppercase tracking-wider px-8 py-3.5 rounded transition-colors"
+            >
+              View Clinical Case Studies
+            </Link>
+          </div>
         </div>
-        <ClientMarquee />
       </section>
-
-      {/* CLOSING CTA */}
-      <GradientCTASection
-        title="Ready to humanize your healthcare organization?"
-        subtitle="Let us help you design affirming patient pathways and diverse clinical trials protocols."
-        primaryCtaText="Contact Healthcare Practice"
-        primaryCtaLink="/contact"
-      />
     </div>
   );
 };
 
 export default HealthcarePage;
-
-
-

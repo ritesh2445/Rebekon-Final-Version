@@ -1,8 +1,8 @@
-﻿import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Download, CheckCircle2, Send, ShieldCheck, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { Mail, Phone, MapPin, Download, CheckCircle2, Send, ShieldCheck, Sparkles, Check, ArrowRight } from 'lucide-react';
 import { LinkedinIcon, YoutubeIcon, FacebookIcon, InstagramIcon } from '../components/SocialIcons';
 import confetti from 'canvas-confetti';
-import { SITE_CONFIG, CERTIFICATIONS } from '../data/siteData';
+import { SITE_CONFIG, CERTIFICATIONS, NAICS_CODES } from '../data/siteData';
 import { CapabilitiesModal } from '../components/CapabilitiesModal';
 
 export const ContactPage: React.FC = () => {
@@ -11,7 +11,7 @@ export const ContactPage: React.FC = () => {
   const [organization, setOrganization] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [interestArea, setInterestArea] = useState('Healthcare');
+  const [interestArea, setInterestArea] = useState('Healthcare & Clinical Trials');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
@@ -30,207 +30,201 @@ export const ContactPage: React.FC = () => {
     e.preventDefault();
     if (!validate()) return;
 
-    confetti({
-      particleCount: 65,
-      spread: 70,
-      origin: { y: 0.6 },
-      colors: ['#FF2D55', '#007AFF', '#AF52DE']
-    });
+    try {
+      confetti({
+        particleCount: 65,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#EC4899', '#0066FF', '#FFFFFF']
+      });
+    } catch {
+      // safe fallback
+    }
 
     setSubmitted(true);
   };
 
   return (
-    <div className="pt-24 sm:pt-28 pb-20 select-none">
-      {/* Hero */}
-      <section className="py-14 sm:py-18 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full ios-glass-pill text-xs font-bold text-white mb-4 shadow-xs">
-            <Mail className="w-4 h-4 text-[#FF2D55]" />
-            <span className="ios-pink-blue-text font-black uppercase tracking-wider">CONNECT WITH REBEKON CONSULTING</span>
-          </div>
-          <h1 className="font-extrabold text-4xl sm:text-5xl text-white tracking-tight leading-tight">
-            Contact & Capabilities Statement
+    <div className="bg-[#FFFFFF] text-slate-900 font-sans">
+      {/* =========================================================================
+          1. HERO HEADER (ROYAL BLUE BACKDROP)
+         ========================================================================= */}
+      <section className="relative pt-32 sm:pt-40 pb-20 bg-[#001F4D] text-white border-b border-blue-900">
+        <div className="absolute top-0 right-0 w-32 sm:w-64 h-2 bg-[#EC4899] pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 text-center">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-3">
+            Inquiries, RFP & Capabilities
+          </span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight max-w-4xl mx-auto">
+            Contact Rebekon Consulting LLC
           </h1>
-          <p className="text-slate-300 text-base sm:text-lg mt-4 leading-relaxed font-normal">
+          <p className="text-blue-100 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl mx-auto font-normal">
             Reach out for capability briefings, RFP inquiries, diverse supplier registration, and confidential advisory consultations.
           </p>
         </div>
       </section>
 
-      {/* PROMINENT CAPABILITIES STATEMENT PROMO CARD */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="p-8 sm:p-10 rounded-[2.5rem] ios-glass-card shadow-xl border border-white/12 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 text-center md:text-left">
-            <span className="text-xs font-bold text-[#FF2D55] uppercase tracking-wider">
-              OFFICIAL PROCUREMENT DOCUMENTATION
+      {/* =========================================================================
+          2. CAPABILITIES STATEMENT PROMO BANNER (ROYAL NAVY THEME)
+         ========================================================================= */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 -mt-8 relative z-20">
+        <div className="bg-[#001838] border border-blue-900 rounded-2xl p-6 sm:p-8 text-white shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-1 text-center md:text-left">
+            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0066FF]">
+              Official Procurement Documentation
             </span>
-            <h3 className="font-extrabold text-2xl text-white tracking-tight">
+            <h3 className="font-extrabold text-xl sm:text-2xl text-white">
               Download Rebekon Capabilities Statement
             </h3>
-            <p className="text-slate-300 text-sm max-w-xl">
-              Includes full NAICS classifications, NGLCC/CPUC certifications, core competencies, past performance, and principal executive bios.
+            <p className="text-blue-100 text-xs sm:text-sm max-w-xl">
+              Includes full NAICS classifications, NGLCC/CPUC certifications, core competencies, and past performance.
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => setCapabilitiesModalOpen(true)}
-            className="ios-btn-primary px-8 py-4 text-sm flex items-center gap-2.5 shrink-0 shadow-lg cursor-pointer"
+            className="btn-solid-pink text-xs uppercase tracking-wider font-extrabold py-3.5 px-6 shadow-xl shadow-[#EC4899]/30 cursor-pointer shrink-0"
           >
-            <Download className="w-5 h-5 text-white" />
-            <span>View & Download Statement</span>
+            <Download className="w-4 h-4 mr-1.5" />
+            <span>Download Statement (PDF)</span>
           </button>
         </div>
       </section>
 
-      {/* MAIN FORM & SIDEBAR GRID */}
-      <section className="py-10 relative">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            {/* Contact Form */}
+      {/* =========================================================================
+          3. MAIN CONTACT FORM & DETAILS (CRISP WHITE BACKGROUND)
+         ========================================================================= */}
+      <section className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            {/* Form */}
             <div className="lg:col-span-7">
-              <div className="p-8 sm:p-10 rounded-[2.5rem] ios-glass-card shadow-xl border border-white/12">
-                <h3 className="font-bold text-2xl text-white mb-2">
-                  Send a Message
+              <div className="editorial-card-white p-8 sm:p-10 shadow-xl">
+                <h3 className="font-extrabold text-2xl text-slate-900 mb-2">
+                  Send a Confidential Inquiry
                 </h3>
-                <p className="text-slate-300 text-sm mb-8 font-medium">
+                <p className="text-xs text-slate-500 mb-8">
                   We look forward to partnering with your organization. Please complete the details below.
                 </p>
 
                 {submitted ? (
-                  <div className="py-12 text-center space-y-4 animate-in zoom-in-95">
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#FF2D55] to-[#007AFF] flex items-center justify-center text-white mx-auto shadow-md">
+                  <div className="p-8 text-center bg-slate-50 rounded-xl border border-slate-200 animate-in fade-in">
+                    <div className="w-14 h-14 rounded-full bg-[#EC4899]/10 text-[#EC4899] flex items-center justify-center mx-auto mb-4">
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
-                    <h4 className="font-extrabold text-2xl text-white">
-                      Message Received!
+                    <h4 className="text-xl font-bold text-slate-900 mb-2">
+                      Message Dispatched
                     </h4>
-                    <p className="text-slate-300 text-sm max-w-sm mx-auto">
-                      Thank you for contacting Rebekon Consulting LLC. Celia Sandhya Daniels and our executive advisory team will reply shortly.
+                    <p className="text-xs text-slate-600 leading-relaxed mb-6">
+                      Thank you, <strong className="text-slate-900">{name}</strong>. Our executive office will review your inquiry and follow up at <strong className="text-slate-900">{email}</strong> within 24 business hours.
                     </p>
                     <button
                       type="button"
-                      onClick={() => {
-                        setSubmitted(false);
-                        setName('');
-                        setOrganization('');
-                        setEmail('');
-                        setPhone('');
-                        setMessage('');
-                      }}
-                      className="text-xs font-bold text-[#FF2D55] hover:underline pt-2 block mx-auto cursor-pointer"
+                      onClick={() => setSubmitted(false)}
+                      className="btn-outline-navy text-xs uppercase tracking-wider py-2 px-6"
                     >
-                      Send another message
+                      Send Another Message
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
+                  <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-slate-100 uppercase tracking-wider mb-1">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                           Full Name *
                         </label>
                         <input
                           type="text"
-                          placeholder="Your name"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          className={`w-full px-4 py-3 rounded-2xl border text-sm text-white bg-white/80 focus:outline-none ${
-                            errors.name ? 'border-red-400' : 'border-slate-200/90 focus:ring-2 focus:ring-[#FF2D55]/40'
-                          }`}
+                          placeholder="Your Name"
+                          className="w-full px-4 py-2.5 rounded border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-[#EC4899]"
                         />
-                        {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+                        {errors.name && <p className="text-xs text-[#EC4899] mt-1">{errors.name}</p>}
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-100 uppercase tracking-wider mb-1">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                           Organization *
                         </label>
                         <input
                           type="text"
-                          placeholder="Company, hospital, ERG"
                           value={organization}
                           onChange={(e) => setOrganization(e.target.value)}
-                          className={`w-full px-4 py-3 rounded-2xl border text-sm text-white bg-white/80 focus:outline-none ${
-                            errors.organization ? 'border-red-400' : 'border-slate-200/90 focus:ring-2 focus:ring-[#007AFF]/40'
-                          }`}
+                          placeholder="Company / Institution"
+                          className="w-full px-4 py-2.5 rounded border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-[#EC4899]"
                         />
-                        {errors.organization && <p className="text-red-500 text-xs mt-1">{errors.organization}</p>}
+                        {errors.organization && <p className="text-xs text-[#EC4899] mt-1">{errors.organization}</p>}
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-slate-100 uppercase tracking-wider mb-1">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                           Work Email *
                         </label>
                         <input
                           type="email"
-                          placeholder="name@organization.com"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          className={`w-full px-4 py-3 rounded-2xl border text-sm text-white bg-white/80 focus:outline-none ${
-                            errors.email ? 'border-red-400' : 'border-slate-200/90 focus:ring-2 focus:ring-[#FF2D55]/40'
-                          }`}
+                          placeholder="work@organization.com"
+                          className="w-full px-4 py-2.5 rounded border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-[#EC4899]"
                         />
-                        {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+                        {errors.email && <p className="text-xs text-[#EC4899] mt-1">{errors.email}</p>}
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-100 uppercase tracking-wider mb-1">
-                          Phone Number (Optional)
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                          Phone Number
                         </label>
                         <input
                           type="tel"
-                          placeholder="(555) 000-0000"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          className="w-full px-4 py-3 rounded-2xl border border-slate-200/90 text-sm text-white bg-white/80 focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40"
+                          placeholder="(555) 000-0000"
+                          className="w-full px-4 py-2.5 rounded border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-[#EC4899]"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-100 uppercase tracking-wider mb-1">
-                        Interest Area
+                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                        Area of Interest
                       </label>
                       <select
                         value={interestArea}
                         onChange={(e) => setInterestArea(e.target.value)}
-                        className="w-full px-4 py-3 rounded-2xl border border-slate-200/90 text-sm text-white bg-white/80 focus:outline-none focus:ring-2 focus:ring-[#FF2D55]/40"
+                        className="w-full px-4 py-2.5 rounded border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-[#EC4899]"
                       >
-                        <option value="Healthcare">Healthcare & Clinical Trials</option>
-                        <option value="Workplace DEI">Workplace DEI Consulting</option>
-                        <option value="Trainings">Trainings & Allyship Workshops</option>
-                        <option value="Policy">Policy & Guidelines</option>
-                        <option value="AI Strategy">Strategic AI Planning</option>
-                        <option value="Other">Other / General Inquiries</option>
+                        <option>Healthcare & Clinical Trials</option>
+                        <option>Workplace DEIB & Transition Guidelines</option>
+                        <option>Executive Keynote or Workshop</option>
+                        <option>Supplier Diversity / RFP Request</option>
+                        <option>Responsible AI Planning & Strategy</option>
                       </select>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-100 uppercase tracking-wider mb-1">
-                        Message *
+                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                        Project Details / Message *
                       </label>
                       <textarea
                         rows={4}
-                        placeholder="How can we help your organization?"
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        className={`w-full px-4 py-3 rounded-2xl border text-sm text-white bg-white/80 focus:outline-none ${
-                          errors.message ? 'border-red-400' : 'border-slate-200/90 focus:ring-2 focus:ring-[#007AFF]/40'
-                        }`}
+                        placeholder="Please describe your timeline, objectives, or request details..."
+                        className="w-full px-4 py-2.5 rounded border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-[#EC4899]"
                       />
-                      {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
+                      {errors.message && <p className="text-xs text-[#EC4899] mt-1">{errors.message}</p>}
                     </div>
 
                     <button
                       type="submit"
-                      className="w-full ios-btn-primary py-4 text-base shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+                      className="btn-solid-pink w-full py-3.5 text-xs uppercase tracking-wider font-extrabold shadow-xl shadow-[#EC4899]/30 cursor-pointer"
                     >
-                      <Send className="w-4 h-4 text-white" />
-                      <span>Submit Message</span>
+                      <Send className="w-4 h-4 mr-1.5" />
+                      <span>Submit Inquiry</span>
                     </button>
                   </form>
                 )}
@@ -239,104 +233,72 @@ export const ContactPage: React.FC = () => {
 
             {/* Sidebar Details */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="p-8 rounded-[2.5rem] ios-glass-card shadow-md space-y-6">
-                <h4 className="font-bold text-xl text-white">
-                  Contact Information
-                </h4>
-
-                <div className="space-y-4 text-sm text-slate-200">
-                  <a
-                    href={`mailto:${SITE_CONFIG.email}`}
-                    className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/80 border border-white/12 hover:border-[#FF2D55] transition-colors "
-                  >
-                    <div className="w-9 h-9 rounded-xl bg-[#FFEBF0] flex items-center justify-center text-[#FF2D55] shrink-0">
-                      <Mail className="w-4 h-4" />
-                    </div>
-                    <div className="text-xs">
-                      <div className="font-bold text-white">Email Directly</div>
-                      <div className="text-slate-300">{SITE_CONFIG.email}</div>
-                    </div>
-                  </a>
-
-                  <a
-                    href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, '')}`}
-                    className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/80 border border-white/12 hover:border-[#007AFF] transition-colors "
-                  >
-                    <div className="w-9 h-9 rounded-xl bg-[#E8F2FF] flex items-center justify-center text-[#007AFF] shrink-0">
-                      <Phone className="w-4 h-4" />
-                    </div>
-                    <div className="text-xs">
-                      <div className="font-bold text-white">Phone Consultation</div>
-                      <div className="text-slate-300">{SITE_CONFIG.phone}</div>
-                    </div>
-                  </a>
-
-                  <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/80 border border-white/12 ">
-                    <div className="w-9 h-9 rounded-xl bg-[#F3EEFE] flex items-center justify-center text-[#AF52DE] shrink-0">
-                      <MapPin className="w-4 h-4" />
-                    </div>
-                    <div className="text-xs">
-                      <div className="font-bold text-white">Headquarters</div>
-                      <div className="text-slate-300">{SITE_CONFIG.location}</div>
-                    </div>
+              <div className="bg-[#001F4D] p-8 text-white space-y-6 rounded-2xl border border-blue-900 shadow-xl">
+                {/* Celia Daniels Headshot Box */}
+                <div className="flex items-center gap-3.5 pb-4 border-b border-white/10">
+                  <img
+                    src="/images/real/celia_founder_avatar.jpg?v=10"
+                    alt="Celia Sandhya Daniels"
+                    className="w-14 h-14 rounded-full object-cover border-2 border-[#EC4899] shadow"
+                  />
+                  <div>
+                    <h4 className="font-bold text-white text-base">Celia Sandhya Daniels</h4>
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#EC4899] block">
+                      Founder & Principal Consultant
+                    </span>
+                    <span className="text-xs text-blue-200">Rebekon Consulting LLC</span>
                   </div>
                 </div>
 
-                {/* Social icons */}
-                <div className="pt-4 border-t border-slate-200/60">
-                  <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
-                    Connect Across Media
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <a
-                      href={SITE_CONFIG.socials.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-2xl bg-white/80 border border-white/12 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#007AFF] transition-all "
-                      aria-label="LinkedIn"
-                    >
-                      <LinkedinIcon className="w-4 h-4" />
-                    </a>
-                    <a
-                      href={SITE_CONFIG.socials.youtube}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-2xl bg-white/80 border border-white/12 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#FF2D55] transition-all "
-                      aria-label="YouTube"
-                    >
-                      <YoutubeIcon className="w-4 h-4" />
-                    </a>
-                    <a
-                      href={SITE_CONFIG.socials.facebook}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-2xl bg-white/80 border border-white/12 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#007AFF] transition-all "
-                      aria-label="Facebook"
-                    >
-                      <FacebookIcon className="w-4 h-4" />
-                    </a>
-                    <a
-                      href={SITE_CONFIG.socials.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-2xl bg-white/80 border border-white/12 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[#FF2D55] transition-all "
-                      aria-label="Instagram"
-                    >
-                      <InstagramIcon className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-
-                {/* Diverse Supplier Micro-Verification */}
-                <div className="pt-4 border-t border-slate-200/60">
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">
-                    Diverse Supplier Accreditation:
+                <div>
+                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#EC4899] block mb-1">
+                    Direct Corporate Office
                   </span>
-                  <div className="space-y-1.5 text-xs text-slate-300">
-                    <div>• <strong>NGLCC Certified:</strong> #30210</div>
-                    <div>• <strong>CPUC VON:</strong> 24000841</div>
-                    <div>• <strong>D-U-N-S:</strong> 010274745</div>
+                  <h3 className="font-extrabold text-xl text-white">
+                    Headquarters
+                  </h3>
+                </div>
+
+                <div className="space-y-4 text-xs text-blue-100">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-4 h-4 text-[#0066FF] shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="text-white block font-bold">Office Location:</strong>
+                      <span>{SITE_CONFIG.location}</span>
+                    </div>
                   </div>
+
+                  <div className="flex items-start gap-3">
+                    <Phone className="w-4 h-4 text-[#EC4899] shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="text-white block font-bold">Direct Phone:</strong>
+                      <a href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, '')}`} className="hover:underline text-white">
+                        ({SITE_CONFIG.phone.slice(0,3)}) {SITE_CONFIG.phone.slice(4,7)}-{SITE_CONFIG.phone.slice(8)}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-4 h-4 text-[#0066FF] shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="text-white block font-bold">General Email:</strong>
+                      <a href={`mailto:${SITE_CONFIG.email}`} className="hover:underline text-white">
+                        {SITE_CONFIG.email}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-white/10 space-y-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-blue-200 block mb-2">
+                    Certifications & Registration:
+                  </span>
+                  {CERTIFICATIONS.slice(0, 3).map((cert, i) => (
+                    <div key={i} className="text-xs text-blue-100 flex items-center gap-2">
+                      <Check className="w-3.5 h-3.5 text-[#0066FF]" />
+                      <span>{cert.name} ({cert.code})</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -354,5 +316,3 @@ export const ContactPage: React.FC = () => {
 };
 
 export default ContactPage;
-
-

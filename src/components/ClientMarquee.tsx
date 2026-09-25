@@ -7,8 +7,8 @@ export const ClientMarquee: React.FC = () => {
   return (
     <div className="relative w-full overflow-hidden py-6 select-none">
       {/* Edge gradient fade masks */}
-      <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#080B11] via-[#080B11]/90 to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#080B11] via-[#080B11]/90 to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-white via-white/90 to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-white via-white/90 to-transparent z-10 pointer-events-none" />
 
       {/* Marquee Track */}
       <div className="animate-marquee flex items-center gap-4 sm:gap-6">
@@ -21,7 +21,7 @@ export const ClientMarquee: React.FC = () => {
               <img
                 src={item.logoUrl}
                 alt={item.name}
-                className="max-h-6 sm:max-h-7 w-auto max-w-[110px] object-contain brightness-0 invert opacity-70 group-hover:opacity-100 transition-opacity"
+                className="max-h-6 sm:max-h-7 w-auto max-w-[110px] object-contain transition-opacity group-hover:scale-105"
                 onError={(e) => {
                   (e.currentTarget as HTMLElement).style.display = 'none';
                 }}

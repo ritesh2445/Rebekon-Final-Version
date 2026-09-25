@@ -1,7 +1,6 @@
-﻿import React from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { FileCheck, CheckCircle2, ArrowRight, Shield, Calendar, Scale, Building, HeartHandshake } from 'lucide-react';
-import { GradientCTASection } from '../components/GradientCTASection';
+import { FileCheck, CheckCircle2, ArrowRight, Shield, Calendar, Scale, Building, HeartHandshake, Check } from 'lucide-react';
 
 export const PoliciesPage: React.FC = () => {
   const policyFocusAreas = [
@@ -9,74 +8,79 @@ export const PoliciesPage: React.FC = () => {
       title: 'Workplace Gender Transition Roadmaps',
       description: 'Comprehensive, step-by-step guidance supporting transitioning employees, managers, HR partners, and peer teams with privacy, respect, and clear timelines.',
       icon: HeartHandshake,
-      color: '#FF2D55'
+      color: '#EC4899'
     },
     {
       title: 'Restroom, Locker Room & Facilities Guidelines',
       description: 'Clear, compliant policies ensuring safe, non-discriminatory access to restrooms and gender-neutral facilities across multi-building campuses and plants.',
       icon: Building,
-      color: '#007AFF'
+      color: '#0066FF'
     },
     {
       title: 'Name, Pronoun & HRIS Systems Governance',
       description: 'Auditing and reconfiguring enterprise IT directory systems, badges, email aliases, payroll, and background check protocols to protect chosen identities.',
       icon: FileCheck,
-      color: '#AF52DE'
+      color: '#0066FF'
     },
     {
       title: 'Gender-Affirming Healthcare Benefits Review',
       description: 'Benchmarking employee medical, surgical, mental health, and pharmaceutical benefits to remove arbitrary exclusions for trans and intersex staff.',
       icon: Scale,
-      color: '#00C7BE'
+      color: '#EC4899'
     }
   ];
 
   return (
-    <div className="pt-24 sm:pt-28 pb-16 select-none bg-[#080B11] text-slate-100 min-h-screen">
-      {/* Hero */}
-      <section className="py-16 sm:py-20 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#FFFFFF] text-slate-900 font-sans">
+      {/* =========================================================================
+          1. HERO HEADER (ROYAL BLUE BACKDROP)
+         ========================================================================= */}
+      <section className="relative pt-32 sm:pt-40 pb-20 bg-[#001F4D] text-white border-b border-blue-900">
+        <div className="absolute top-0 right-0 w-32 sm:w-64 h-2 bg-[#EC4899] pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full ios-glass-pill text-xs font-bold text-white mb-4 shadow-xs">
-              <Scale className="w-4 h-4 text-[#007AFF]" />
-              <span className="ios-pink-blue-text font-black uppercase tracking-wider">POLICY & GUIDELINES</span>
-            </div>
-            <h1 className="font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-3">
+              Institutional Governance & Compliance
+            </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
               Inclusion Policies & Transition Guidelines
             </h1>
-            <p className="text-slate-300 text-base sm:text-lg mt-4 leading-relaxed font-normal">
+            <p className="text-blue-100 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl font-normal">
               Implementation of actionable policies and guidelines for Trans, Gender-diverse, and Intersex employees and job seekers — aligning legal compliance, operational safety, and human dignity.
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-6">
+            <div className="flex flex-wrap items-center gap-4 pt-8">
               <Link
                 to="/book-online"
-                className="ios-btn-primary px-7 py-3.5 text-sm flex items-center gap-2 shadow-lg"
+                className="btn-solid-pink text-xs uppercase tracking-wider font-extrabold py-3.5 px-6 shadow-xl shadow-[#EC4899]/30"
               >
-                <Calendar className="w-4 h-4" />
+                <Calendar className="w-4 h-4 mr-1.5" />
                 <span>Request Policy Audit</span>
               </Link>
               <Link
                 to="/contact"
-                className="ios-btn-secondary px-6 py-3.5 text-sm"
+                className="btn-outline-white text-xs uppercase tracking-wider font-extrabold py-3.5 px-6"
               >
-                Connect With Us
+                <span>Connect With Advisory Team</span>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4 CORE POLICY FOCUS AREAS */}
-      <section className="py-20 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* =========================================================================
+          2. CORE POLICY AREAS (CRISP WHITE BACKGROUND)
+         ========================================================================= */}
+      <section className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold tracking-widest text-[#007AFF] uppercase">
-              STRUCTURED ADVISORY
+            <span className="text-xs font-extrabold tracking-widest text-[#EC4899] uppercase block mb-1">
+              Structured Advisory
             </span>
-            <h2 className="font-extrabold text-3xl sm:text-4xl text-white mt-2 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
               Actionable Policy Architecture
             </h2>
-            <p className="text-slate-300 text-base mt-2">
+            <div className="w-16 h-1 bg-[#0066FF] mx-auto mb-4" />
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               Moving beyond performative declarations into robust, legally defensible, and humane enterprise guidelines.
             </p>
           </div>
@@ -87,20 +91,36 @@ export const PoliciesPage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="p-8 sm:p-10 rounded-3xl ios-glass-card"
+                  className="editorial-card-white p-8 sm:p-10 flex flex-col justify-between"
                 >
-                  <div 
-                    className="w-13 h-13 rounded-2xl flex items-center justify-center mb-6 shadow-xs"
-                    style={{ backgroundColor: `${area.color}15`, color: area.color }}
-                  >
-                    <Icon className="w-6 h-6" />
+                  <div>
+                    <div 
+                      className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 text-white"
+                      style={{ backgroundColor: area.color }}
+                    >
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+                      {area.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                      {area.description}
+                    </p>
                   </div>
-                  <h3 className="font-bold text-xl sm:text-2xl text-white mb-3">
-                    {area.title}
-                  </h3>
-                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                    {area.description}
-                  </p>
+
+                  <div className="pt-6 border-t border-slate-100 flex items-center justify-between">
+                    <span className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
+                      Standardized Protocol
+                    </span>
+                    <Link
+                      to="/book-online"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider hover:underline"
+                      style={{ color: area.color }}
+                    >
+                      <span>Consult Specialist</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
               );
             })}
@@ -108,34 +128,30 @@ export const PoliciesPage: React.FC = () => {
         </div>
       </section>
 
-      {/* POLICY CIVIC CREDIBILITY */}
-      <section className="py-16 relative">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <div className="ios-glass-card p-8 sm:p-12 border border-white/12">
-            <span className="text-xs font-bold tracking-widest text-[#FF2D55] uppercase">
-              PUBLIC POLICY IMPACT
-            </span>
-            <h3 className="font-extrabold text-2xl sm:text-3xl text-white mt-2 tracking-tight">
-              Shaping State and Community Guidelines
-            </h3>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto mt-3">
-              Celia Sandhya Daniels has advised the Commission on Peace Officer Standards and Training (POST), contributed to policy changes alongside the TransLatino Coalition to recommend statewide California legislative updates, and serves on the Workforce Development Board of Ventura County.
-            </p>
-          </div>
+      {/* =========================================================================
+          3. CLOSING CTA BANNER
+         ========================================================================= */}
+      <section className="py-16 sm:py-20 bg-[#001F4D] text-white border-t border-blue-900">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8 text-center">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-2">
+            Compliance & Culture
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-extrabold mb-4">
+            Protect Your Workforce with Defensible Policies
+          </h2>
+          <p className="text-sm sm:text-base text-blue-100 mb-8 max-w-2xl mx-auto">
+            Audit your gender transition policies, bathroom accessibility standards, and employee benefits today.
+          </p>
+          <Link
+            to="/book-online"
+            className="btn-solid-pink text-xs uppercase tracking-wider font-extrabold px-8 py-3.5 shadow-xl shadow-[#EC4899]/30"
+          >
+            Schedule Policy Audit Session
+          </Link>
         </div>
       </section>
-
-      {/* CLOSING CTA */}
-      <GradientCTASection
-        title="Need to draft or audit your inclusion policies?"
-        subtitle="Schedule a consultation with Rebekon Consulting for benchmarked transition guidelines and facility policies."
-        primaryCtaText="Consult on Policies"
-        primaryCtaLink="/book-online"
-      />
     </div>
   );
 };
 
 export default PoliciesPage;
-
-

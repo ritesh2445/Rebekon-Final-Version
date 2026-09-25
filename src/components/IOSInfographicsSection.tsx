@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   HeartPulse, 
@@ -84,7 +84,7 @@ const TABS: InfographicTab[] = [
     badge: 'Enterprise Architecture',
     headline: 'Transforming Fortune 100 Cultures From Policy to Executive Governance',
     subheadline: 'Dismantling systemic workforce barriers through measurable accountability, ERG leadership development, and inclusive corporate governance.',
-    accentColor: '#FF2D55', // iOS Vibrant Pink
+    accentColor: '#EC4899', // Logo Vibrant Pink
     metrics: [
       {
         label: 'Global Policy Inclusivity Audit Score',
@@ -174,7 +174,7 @@ export const IOSInfographicsSection: React.FC = () => {
         {/* Section Pill Badge & Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full ios-glass-pill text-xs font-semibold text-slate-800 mb-4 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#FF2D55] animate-ping" />
+            <span className="w-2 h-2 rounded-full bg-[#EC4899] animate-ping" />
             <span className="ios-pink-blue-text font-bold uppercase tracking-wider">
               Measurable Transformation Matrix
             </span>
@@ -318,7 +318,7 @@ export const IOSInfographicsSection: React.FC = () => {
                         className="h-full rounded-full transition-all duration-700 shadow-sm"
                         style={{ 
                           width: `${metric.afterVal}%`,
-                          background: `linear-gradient(90deg, #FF2D55 0%, ${activeTab.accentColor} 100%)`
+                          background: `linear-gradient(90deg, #EC4899 0%, ${activeTab.accentColor} 100%)`
                         }}
                       />
                     </div>

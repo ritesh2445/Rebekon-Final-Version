@@ -1,8 +1,6 @@
-﻿import React from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { GraduationCap, CheckCircle2, Calendar, Users, Cpu, Heart, ArrowRight } from 'lucide-react';
-import { GradientCTASection } from '../components/GradientCTASection';
-import { ClientMarquee } from '../components/ClientMarquee';
+import { GraduationCap, CheckCircle2, Calendar, Users, Cpu, Heart, ArrowRight, Check } from 'lucide-react';
 
 export const TopicsPage: React.FC = () => {
   const workshopTracks = [
@@ -12,7 +10,7 @@ export const TopicsPage: React.FC = () => {
       description: 'Interactive workshops moving teams from passive awareness to courageous, active allyship. Addresses workplace pronouns, micro-behaviors, safe bathroom and facility norms, and executive sponsorship.',
       icon: Users,
       badge: 'ENTERPRISE & ERG',
-      color: '#FF2D55'
+      color: '#EC4899'
     },
     {
       title: 'Humanizing Healthcare & Affirming Patient Care',
@@ -20,7 +18,7 @@ export const TopicsPage: React.FC = () => {
       description: 'Clinical and administrative workshops focused on Gender-Affirming Care, intersectional disparities, and HIV/AIDS care for LGBTQ+ patients across diverse racial and socio-economic backgrounds.',
       icon: Heart,
       badge: 'CLINICAL & PAYORS',
-      color: '#007AFF'
+      color: '#0066FF'
     },
     {
       title: 'Inclusive Clinical Research & AI / ML Equity',
@@ -28,56 +26,61 @@ export const TopicsPage: React.FC = () => {
       description: 'Examines algorithmic bias, representation gaps in modern machine learning models, and actionable strategies for building diverse, trust-centered clinical trial patient cohorts.',
       icon: Cpu,
       badge: 'TECH & BIOPHARMA',
-      color: '#AF52DE'
+      color: '#EC4899'
     }
   ];
 
   return (
-    <div className="pt-24 sm:pt-28 pb-16 select-none bg-[#080B11] text-slate-100 min-h-screen">
-      {/* Hero */}
-      <section className="py-16 sm:py-20 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#FFFFFF] text-slate-900 font-sans">
+      {/* =========================================================================
+          1. HERO HEADER (ROYAL BLUE BACKDROP)
+         ========================================================================= */}
+      <section className="relative pt-32 sm:pt-40 pb-20 bg-[#001F4D] text-white border-b border-blue-900">
+        <div className="absolute top-0 right-0 w-32 sm:w-64 h-2 bg-[#EC4899] pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full ios-glass-pill text-xs font-bold text-white mb-4 shadow-xs">
-              <GraduationCap className="w-4 h-4 text-[#FF2D55]" />
-              <span className="ios-pink-blue-text font-black uppercase tracking-wider">EDUCATE — TRAININGS & WORKSHOPS</span>
-            </div>
-            <h1 className="font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
-              Trainings, Workshops & Keynotes
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-3">
+              Educate: Trainings & Keynotes
+            </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              Workshops, Masterclasses & Keynotes
             </h1>
-            <p className="text-slate-300 text-base sm:text-lg mt-4 leading-relaxed font-normal">
+            <p className="text-blue-100 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl font-normal">
               Tailored learning experiences that dismantle stereotypes, empower employee resource groups (ERGs), and equip leaders with tactical allyship frameworks from the frontline to the boardroom.
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-6">
+            <div className="flex flex-wrap items-center gap-4 pt-8">
               <Link
                 to="/book-online"
-                className="ios-btn-primary px-7 py-3.5 text-sm flex items-center gap-2 shadow-lg"
+                className="btn-solid-pink text-xs uppercase tracking-wider font-extrabold py-3.5 px-6 shadow-xl shadow-[#EC4899]/30"
               >
-                <Calendar className="w-4 h-4" />
+                <Calendar className="w-4 h-4 mr-1.5" />
                 <span>Book a Workshop / Keynote</span>
               </Link>
               <Link
                 to="/media"
-                className="ios-btn-secondary px-6 py-3.5 text-sm"
+                className="btn-outline-white text-xs uppercase tracking-wider font-extrabold py-3.5 px-6"
               >
-                Watch Speaking Clips
+                <span>Watch Speaking Clips</span>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* THREE WORKSHOP TRACKS */}
-      <section className="py-20 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* =========================================================================
+          2. WORKSHOP TRACKS (CRISP WHITE BACKGROUND)
+         ========================================================================= */}
+      <section className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold tracking-widest text-[#FF2D55] uppercase">
-              EDUCATE WORKSTREAMS
+            <span className="text-xs font-extrabold tracking-widest text-[#0066FF] uppercase block mb-1">
+              Curriculum Tracks
             </span>
-            <h2 className="font-extrabold text-3xl sm:text-4xl text-white mt-2 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
               Transformative Learning for Every Function
             </h2>
-            <p className="text-slate-300 text-base mt-2">
+            <div className="w-16 h-1 bg-[#EC4899] mx-auto mb-4" />
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               All sessions are customized to your organizational maturity, industry compliance, and participant roles.
             </p>
           </div>
@@ -88,40 +91,33 @@ export const TopicsPage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="p-8 rounded-3xl ios-glass-card flex flex-col justify-between"
+                  className="editorial-card-white p-8 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <div 
-                        className="w-13 h-13 rounded-2xl flex items-center justify-center shadow-xs"
-                        style={{ backgroundColor: `${track.color}15`, color: track.color }}
-                      >
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <span className="text-[10px] font-extrabold tracking-wider px-3 py-1 rounded-full bg-white/90 text-slate-100 border border-slate-200/60 ">
-                        {track.badge}
-                      </span>
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 text-white" style={{ backgroundColor: track.color }}>
+                      <Icon className="w-6 h-6" />
                     </div>
-
-                    <h3 className="font-bold text-xl text-white mb-2">
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest block mb-1" style={{ color: track.color }}>
+                      {track.badge}
+                    </span>
+                    <h3 className="text-xl font-bold text-slate-900 mb-3">
                       {track.title}
                     </h3>
-
-                    <div className="text-xs font-bold text-[#007AFF] mb-4">
-                      Target: {track.audience}
+                    <div className="text-xs font-semibold text-slate-500 mb-4">
+                      Target Audience: <span className="text-slate-700">{track.audience}</span>
                     </div>
-
-                    <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       {track.description}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-200/60">
+                  <div className="pt-6 mt-6 border-t border-slate-100">
                     <Link
                       to="/book-online"
-                      className="inline-flex items-center gap-2 text-xs font-bold text-[#FF2D55] hover:text-[#007AFF] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider hover:underline"
+                      style={{ color: track.color }}
                     >
-                      <span>Inquire for Your Team</span>
+                      <span>Inquire Session</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -132,30 +128,42 @@ export const TopicsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* WORKSHOP SPONSORS & CORPORATE CLIENTS */}
-      <section className="py-14 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 text-center">
-          <span className="text-xs font-bold tracking-widest text-[#007AFF] uppercase">
-            TRUSTED PARTNERSHIPS
+      {/* =========================================================================
+          3. CLOSING CTA BANNER WITH CELIA'S REAL SPEAKING PHOTO
+         ========================================================================= */}
+      <section className="py-16 sm:py-20 bg-[#001F4D] text-white border-t border-blue-900">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8 text-center">
+          <div className="flex justify-center mb-6">
+            <div className="relative">
+              <img
+                src="/images/real/celia_official_speaker.jpg"
+                alt="Celia Sandhya Daniels — Keynote Speaker"
+                className="w-24 h-24 rounded-full object-cover object-top border-4 border-[#EC4899] shadow-2xl"
+              />
+              <span className="absolute bottom-1 right-1 w-6 h-6 bg-[#0066FF] rounded-full border-2 border-white flex items-center justify-center text-[10px]">
+                ★
+              </span>
+            </div>
+          </div>
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-2">
+            Elevate Your Organization
           </span>
-          <h3 className="font-extrabold text-2xl sm:text-3xl text-white mt-1 tracking-tight">
-            Workshops Delivered for Leading Enterprises & Health Systems
-          </h3>
+          <h2 className="text-2xl sm:text-4xl font-extrabold mb-4">
+            Bring Celia Sandhya Daniels to Your Next Event
+          </h2>
+          <p className="text-sm sm:text-base text-blue-100 mb-8 max-w-2xl mx-auto">
+            Book an unforgettable executive keynote, panel discussion, or hands-on corporate workshop with an authentic industry pioneer.
+          </p>
+          <Link
+            to="/book-online"
+            className="btn-solid-pink text-xs uppercase tracking-wider font-extrabold px-8 py-3.5 shadow-xl shadow-[#EC4899]/30"
+          >
+            Check Availability & Request Speaking
+          </Link>
         </div>
-        <ClientMarquee />
       </section>
-
-      {/* CLOSING CTA */}
-      <GradientCTASection
-        title="Ready to educate and inspire your teams?"
-        subtitle="Bring Celia Sandhya Daniels to your organization for an unforgettable keynote or intensive workshop."
-        primaryCtaText="Book Workshop Consultation"
-        primaryCtaLink="/book-online"
-      />
     </div>
   );
 };
 
 export default TopicsPage;
-
-

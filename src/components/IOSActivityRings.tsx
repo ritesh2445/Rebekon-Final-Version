@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Award, Mic, Briefcase, HeartPulse, ChevronRight, Sparkles, TrendingUp } from 'lucide-react';
 
 interface MetricDetail {
@@ -20,8 +20,8 @@ const METRICS: MetricDetail[] = [
     stat: '100+',
     badge: 'Worldwide Stages',
     description: 'Transformative keynotes and fireside chats delivered to Fortune 100 summits, academic medical conferences, and global DEI symposiums.',
-    ringColor: '#FF2D55',
-    glowColor: 'rgba(255, 45, 85, 0.45)',
+    ringColor: '#EC4899',
+    glowColor: 'rgba(236, 72, 153, 0.45)',
     percentage: 96,
     icon: Mic
   },
@@ -84,7 +84,7 @@ export const IOSActivityRings: React.FC = () => {
       {/* Header telemetry */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200/60">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#FF2D55] via-[#AF52DE] to-[#007AFF] p-0.5 shadow-md flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#EC4899] to-[#0066FF] p-0.5 shadow-md flex items-center justify-center">
             <div className="w-full h-full bg-white rounded-full flex items-center justify-center">
               <TrendingUp className="w-4 h-4 text-[#007AFF]" />
             </div>
@@ -115,17 +115,17 @@ export const IOSActivityRings: React.FC = () => {
               <defs>
                 {/* Outer Ring Gradient (Pink) */}
                 <linearGradient id="ringGradPink" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#FF2D55" />
-                  <stop offset="100%" stopColor="#FF6482" />
+                  <stop offset="0%" stopColor="#EC4899" />
+                  <stop offset="100%" stopColor="#F472B6" />
                 </linearGradient>
                 {/* Middle Ring Gradient (Purple) */}
                 <linearGradient id="ringGradPurple" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#AF52DE" />
-                  <stop offset="100%" stopColor="#D946EF" />
+                  <stop offset="0%" stopColor="#0066FF" />
+                  <stop offset="100%" stopColor="#60A5FA" />
                 </linearGradient>
                 {/* Inner Ring Gradient (Blue) */}
                 <linearGradient id="ringGradBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#007AFF" />
+                  <stop offset="0%" stopColor="#0066FF" />
                   <stop offset="100%" stopColor="#38BDF8" />
                 </linearGradient>
               </defs>
@@ -135,7 +135,7 @@ export const IOSActivityRings: React.FC = () => {
                 cx={center}
                 cy={center}
                 r={r1}
-                stroke="#FF2D55"
+                stroke="#EC4899"
                 strokeWidth={strokeWidth}
                 strokeOpacity="0.15"
                 fill="none"
