@@ -1,49 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  /* Exact Pink & Blue from the Rebekon Logo (replacing orange & shadow grey) */
-  --color-primary-pink: #EC4899;
-  --color-primary-pink-hover: #DB2777;
-  --color-primary-pink-light: #FDF2F8;
-  --color-primary-pink-subtle: rgba(236, 72, 153, 0.08);
+  /* =========================================================================
+     AUTHORITATIVE US CONSULTANCY DESIGN SYSTEM
+     Crisp White (#FFFFFF) + Rebekon Logo Pink (#EB008B) + Logo Blue (#009FE3) + Ink (#0B1221)
+     ========================================================================= */
+  --color-logo-pink: #EB008B;
+  --color-logo-pink-hover: #C70074;
+  --color-logo-blue: #009FE3;
+  --color-logo-blue-deep: #007BB5;
+  --color-ink: #0B1221;
+  --color-ink-muted: #475569;
+  --color-surface: #F8FAFC;
+  --color-hairline: #E2E8F0;
 
-  --color-primary-blue: #0066FF;
-  --color-primary-blue-hover: #0052CC;
-  --color-primary-blue-light: #EFF6FF;
-  --color-primary-blue-subtle: rgba(0, 102, 255, 0.08);
-
-  --color-navy-dark: #0B132B;
-  --color-navy-deep: #070B19;
-  --color-navy-surface: #0F172A;
-  --color-navy-card: #151F38;
-  --color-navy-border: rgba(255, 255, 255, 0.12);
-
-  /* iOS & Brand compatibility aliases mapped to Exact Logo Pink & Blue */
-  --color-ios-pink: #EC4899;
-  --color-ios-pink-light: #FDF2F8;
-  --color-ios-pink-subtle: rgba(236, 72, 153, 0.08);
-  --color-ios-blue: #0066FF;
-  --color-ios-blue-light: #EFF6FF;
-  --color-ios-blue-subtle: rgba(0, 102, 255, 0.08);
-  --color-ios-purple: #8B5CF6;
-  --color-ios-cyan: #06B6D4;
-  --color-ios-dark: #0B132B;
-  --color-ios-muted: #64748B;
-  --color-ios-bg: #FFFFFF;
-
-  --color-brand-pink: #EC4899;
-  --color-brand-pink-light: #FDF2F8;
-  --color-brand-blue: #0066FF;
-  --color-brand-blue-light: #EFF6FF;
-  --color-brand-lavender: #F1F5F9;
-  --color-brand-purple: #8B5CF6;
-  --color-brand-dark: #0B132B;
-  --color-brand-muted: #64748B;
-  --color-brand-card: #FFFFFF;
-  --color-brand-bg: #FFFFFF;
-
-  --font-serif: 'Fraunces', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-signature: 'Caveat', cursive;
 }
 
 @layer base {
@@ -55,15 +28,14 @@
 
   body {
     font-family: var(--font-sans);
-    color: #0F172A;
-    background-color: #FFFFFF;
+    color: #0B1221;
+    background-color: #EEF2F6;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
-  /* Prevent awkward mobile form auto-zoom */
   input, select, textarea {
     font-size: 16px;
   }
@@ -78,301 +50,122 @@
   }
 }
 
-/* =========================================================================
-   EXACT REBEKON LOGO PINK & BLUE ULTRA-PROFESSIONAL DESIGN SYSTEM
-   ========================================================================= */
-
-/* Signature Folded Architectural Ribbons (from Inspiration Mockup) */
-.folded-ribbon-pink {
-  position: relative;
-  background: #EC4899;
-  color: #FFFFFF;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+.font-serif-editorial {
+  font-family: var(--font-serif);
 }
 
-.folded-ribbon-blue {
-  position: relative;
-  background: #0066FF;
-  color: #FFFFFF;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+.font-signature {
+  font-family: var(--font-signature);
 }
 
-/* Crisp White Section & Card Styling */
-.editorial-card-white {
-  background: #FFFFFF;
+/* Crisp Executive Buttons (Zero AI gradients or glow blobs) */
+.btn-pink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #EB008B;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.8125rem 1.625rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-pink:hover {
+  background-color: #C70074;
+}
+
+.btn-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #009FE3;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.8125rem 1.625rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-blue:hover {
+  background-color: #007BB5;
+}
+
+.btn-outline-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #F8FAFC;
+  color: #0B1221;
+  border: 1px solid #CBD5E1;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.8125rem 1.625rem;
+  border-radius: 6px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-outline-ink:hover {
+  border-color: #0B1221;
+  background-color: #F8FAFC;
+}
+
+/* Clean Architectural Card */
+.editorial-card {
+  background-color: #F8FAFC;
   border: 1px solid #E2E8F0;
-  border-radius: 1.25rem;
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 10px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
-.editorial-card-white:hover {
-  transform: translateY(-4px);
-  border-color: #CBD5E1;
-  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+.editorial-card:hover {
+  border-color: #94A3B8;
+  box-shadow: 0 12px 32px -12px rgba(11, 18, 33, 0.09);
 }
 
-/* Deep Architectural Card Styling */
-.editorial-card-navy {
-  background: #0F172A;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 1.25rem;
-  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.4);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+/* Seamless White-Paper Portrait Blend (eliminates hard edges into #FFFFFF) */
+.portrait-paper-blend {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 82%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 1) 90%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 82%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 1) 90%, rgba(0, 0, 0, 0) 100%);
+  mask-composite: intersect;
 }
 
-.editorial-card-navy:hover {
-  transform: translateY(-4px);
-  border-color: rgba(236, 72, 153, 0.4);
-  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.6);
-}
-
-/* Solid Accent Blocks */
-.solid-pink-block {
-  background: #EC4899;
-  color: #FFFFFF;
-}
-
-.solid-blue-block {
-  background: #0066FF;
-  color: #FFFFFF;
-}
-
-.solid-navy-block {
-  background: #0B132B;
-  color: #FFFFFF;
-}
-
-/* Circular Play Button with Pulse */
-.play-pulse-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  background: #EC4899;
-  color: #FFFFFF;
-  border-radius: 9999px;
-  box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7);
-  animation: pulse-ring 2.5s infinite;
-  transition: all 0.3s ease;
-}
-
-.play-pulse-btn:hover {
-  transform: scale(1.08);
-  background: #DB2777;
-}
-
-@keyframes pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7);
-  }
-  70% {
-    box-shadow: 0 0 0 18px rgba(236, 72, 153, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(236, 72, 153, 0);
-  }
-}
-
-/* Ultra-Professional Solid Buttons */
-.btn-solid-pink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: #EC4899;
-  color: #FFFFFF;
-  font-weight: 700;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.75rem;
-  border-radius: 0.5rem;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
-}
-
-.btn-solid-pink:hover {
-  background: #DB2777;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.45);
-}
-
-.btn-solid-blue {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: #0066FF;
-  color: #FFFFFF;
-  font-weight: 700;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.75rem;
-  border-radius: 0.5rem;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(0, 102, 255, 0.35);
-}
-
-.btn-solid-blue:hover {
-  background: #0052CC;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 102, 255, 0.45);
-}
-
-.btn-outline-navy {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: transparent;
-  color: #0F172A;
-  border: 1.5px solid #0F172A;
-  font-weight: 700;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.75rem;
-  border-radius: 0.5rem;
-  transition: all 0.25s ease;
-}
-
-.btn-outline-navy:hover {
-  background: #0F172A;
-  color: #FFFFFF;
-  transform: translateY(-2px);
-}
-
-.btn-outline-white {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: transparent;
-  color: #FFFFFF;
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
-  font-weight: 700;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.75rem;
-  border-radius: 0.5rem;
-  transition: all 0.25s ease;
-}
-
-.btn-outline-white:hover {
-  border-color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.1);
-  transform: translateY(-2px);
-}
-
-/* Backward compatibility aliases */
-.ios-glass, .ios-glass-card, .ios-glass-card-dark, .card-elevated {
-  background: #0F172A;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 1.25rem;
-  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.5);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ios-glass-card-light {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 1.25rem;
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-}
-
-.ios-btn-primary, .template-pill-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: #0066FF;
-  color: #FFFFFF;
-  font-weight: 700;
-  border-radius: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  transition: all 0.25s ease;
-}
-
-.ios-btn-primary:hover, .template-pill-primary:hover {
-  background: #0052CC;
-  transform: translateY(-2px);
-}
-
-.template-pill-pink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: #EC4899;
-  color: #FFFFFF;
-  font-weight: 700;
-  border-radius: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  transition: all 0.25s ease;
-}
-
-.template-pill-pink:hover {
-  background: #DB2777;
-  transform: translateY(-2px);
-}
-
-.ios-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: #FFFFFF;
-  color: #0F172A;
-  border: 1px solid #E2E8F0;
-  font-weight: 700;
-  border-radius: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  transition: all 0.25s ease;
-}
-
-.ios-btn-secondary:hover {
-  background: #F8FAFC;
-  transform: translateY(-2px);
-}
-
-.brand-gradient-text, .ios-pink-blue-text {
-  color: #EC4899;
-}
-
-/* Marquee infinite scroll */
 @keyframes marquee {
-  0% {
-    transform: translate3d(0%, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
-  will-change: transform;
-  backface-visibility: hidden;
-  transform: translate3d(0, 0, 0);
-  animation: marquee 30s linear infinite;
+  animation: marquee 36s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Clean Scrollbar */
-.scrollbar-none::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-.scrollbar-none {
-  -ms-overflow-style: none !important;
-  scrollbar-width: none !important;
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
 }

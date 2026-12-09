@@ -1,153 +1,120 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FileCheck, CheckCircle2, ArrowRight, Shield, Calendar, Scale, Building, HeartHandshake, Check } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Building, FileCheck, Scale, Check } from 'lucide-react';
 
 export const PoliciesPage: React.FC = () => {
-  const policyFocusAreas = [
+  const policySections = [
     {
-      title: 'Workplace Gender Transition Roadmaps',
-      description: 'Comprehensive, step-by-step guidance supporting transitioning employees, managers, HR partners, and peer teams with privacy, respect, and clear timelines.',
-      icon: HeartHandshake,
-      color: '#EC4899'
+      title: 'Best Practices & Manager Support',
+      icon: ShieldCheck,
+      items: [
+        'Guidance for all employees across your organization',
+        'Guidance for transitioning employees and managers of transitioning employees',
+        'State guidelines and employment rights for TGI individuals',
+        'Foundations of workplace allyship and psychological safety'
+      ]
     },
     {
-      title: 'Restroom, Locker Room & Facilities Guidelines',
-      description: 'Clear, compliant policies ensuring safe, non-discriminatory access to restrooms and gender-neutral facilities across multi-building campuses and plants.',
+      title: 'Privacy, Confidentiality & Facilities',
       icon: Building,
-      color: '#0066FF'
+      items: [
+        'Coming out at work: rights, responsibilities & confidentiality',
+        'Specific policies: names/pronouns, employee records, leave & dress code',
+        'Professional license updates and restroom / locker room access standards',
+        'Creating a safe physical and digital workplace environment'
+      ]
     },
     {
-      title: 'Name, Pronoun & HRIS Systems Governance',
-      description: 'Auditing and reconfiguring enterprise IT directory systems, badges, email aliases, payroll, and background check protocols to protect chosen identities.',
-      icon: FileCheck,
-      color: '#0066FF'
-    },
-    {
-      title: 'Gender-Affirming Healthcare Benefits Review',
-      description: 'Benchmarking employee medical, surgical, mental health, and pharmaceutical benefits to remove arbitrary exclusions for trans and intersex staff.',
+      title: 'Transition-Related Care & Benefits',
       icon: Scale,
-      color: '#EC4899'
+      items: [
+        'Definitions of transition — Social, Legal, and Medical pathways',
+        'Supporting transgender and gender-diverse staff choosing social transition',
+        'Aligning TGI employee benefits with Payors and Healthcare Providers',
+        'HR process workflow, team coordination & official start-day announcements'
+      ]
+    },
+    {
+      title: 'Training & Ongoing Awareness',
+      icon: FileCheck,
+      items: [
+        'Transgender and gender-variant awareness trainings across departments',
+        'Structured Allyship & LGBTQ+ Medical/Mental Health trainings',
+        'Year-round community touchpoints beyond seasonal observances',
+        'Ongoing follow-up and periodic post-transition check-ins'
+      ]
     }
   ];
 
   return (
-    <div className="bg-[#FFFFFF] text-slate-900 font-sans">
-      {/* =========================================================================
-          1. HERO HEADER (ROYAL BLUE BACKDROP)
-         ========================================================================= */}
-      <section className="relative pt-32 sm:pt-40 pb-20 bg-[#001F4D] text-white border-b border-blue-900">
-        <div className="absolute top-0 right-0 w-32 sm:w-64 h-2 bg-[#EC4899] pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+    <div className="bg-white text-[#0B1221]">
+      {/* 1. EDITORIAL HEADER */}
+      <section className="bg-white pt-14 pb-14 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-3">
-              Institutional Governance & Compliance
-            </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-              Inclusion Policies & Transition Guidelines
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#EB008B] mb-4">
+              <span className="h-2 w-2 rounded-full bg-[#009FE3]" />
+              <span>Governance · Policy Guidelines for the TGI Community</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-[1.08]">
+              Policy &amp; Transition Guidelines
             </h1>
-            <p className="text-blue-100 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl font-normal">
-              Implementation of actionable policies and guidelines for Trans, Gender-diverse, and Intersex employees and job seekers — aligning legal compliance, operational safety, and human dignity.
+            <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
+              Does your organization have current policies and transition guidelines for the TGI (Trans, Gender-Expansive, and Intersex) community? Based on current research and terminology, we help move the needle with confidence.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-8">
-              <Link
-                to="/book-online"
-                className="btn-solid-pink text-xs uppercase tracking-wider font-extrabold py-3.5 px-6 shadow-xl shadow-[#EC4899]/30"
-              >
-                <Calendar className="w-4 h-4 mr-1.5" />
+              <Link to="/book-online" className="btn-pink">
                 <span>Request Policy Audit</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link
-                to="/contact"
-                className="btn-outline-white text-xs uppercase tracking-wider font-extrabold py-3.5 px-6"
-              >
-                <span>Connect With Advisory Team</span>
+              <Link to="/contact" className="btn-outline-ink">
+                <span>Get in Touch</span>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          2. CORE POLICY AREAS (CRISP WHITE BACKGROUND)
-         ========================================================================= */}
-      <section className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-extrabold tracking-widest text-[#EC4899] uppercase block mb-1">
-              Structured Advisory
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
-              Actionable Policy Architecture
-            </h2>
-            <div className="w-16 h-1 bg-[#0066FF] mx-auto mb-4" />
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Moving beyond performative declarations into robust, legally defensible, and humane enterprise guidelines.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {policyFocusAreas.map((area, idx) => {
-              const Icon = area.icon;
-              return (
-                <div
-                  key={idx}
-                  className="editorial-card-white p-8 sm:p-10 flex flex-col justify-between"
-                >
-                  <div>
-                    <div 
-                      className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 text-white"
-                      style={{ backgroundColor: area.color }}
-                    >
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
-                      {area.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                      {area.description}
-                    </p>
+      {/* 2. POLICY ARCHITECTURE CARDS */}
+      <section className="bg-[#F8FAFC] py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {policySections.map((sec, idx) => {
+            const Icon = sec.icon;
+            const isPink = idx % 2 === 0;
+            return (
+              <div
+                key={sec.title}
+                className={`editorial-card p-8 flex flex-col justify-between border-t-4 ${
+                  isPink ? 'border-t-[#EB008B]' : 'border-t-[#009FE3]'
+                }`}
+              >
+                <div>
+                  <div
+                    className={`w-11 h-11 rounded-md flex items-center justify-center mb-5 ${
+                      isPink ? 'bg-[#FDF2F8] text-[#EB008B]' : 'bg-[#E6F6FD] text-[#007BB5]'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
                   </div>
-
-                  <div className="pt-6 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
-                      Standardized Protocol
-                    </span>
-                    <Link
-                      to="/book-online"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider hover:underline"
-                      style={{ color: area.color }}
-                    >
-                      <span>Consult Specialist</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B1221] mb-5">
+                    {sec.title}
+                  </h2>
+                  <ul className="space-y-3 text-sm text-slate-600">
+                    {sec.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <Check
+                          className={`w-4 h-4 shrink-0 mt-1 ${
+                            isPink ? 'text-[#EB008B]' : 'text-[#007BB5]'
+                          }`}
+                        />
+                        <span className="leading-relaxed">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          3. CLOSING CTA BANNER
-         ========================================================================= */}
-      <section className="py-16 sm:py-20 bg-[#001F4D] text-white border-t border-blue-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-8 text-center">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-2">
-            Compliance & Culture
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold mb-4">
-            Protect Your Workforce with Defensible Policies
-          </h2>
-          <p className="text-sm sm:text-base text-blue-100 mb-8 max-w-2xl mx-auto">
-            Audit your gender transition policies, bathroom accessibility standards, and employee benefits today.
-          </p>
-          <Link
-            to="/book-online"
-            className="btn-solid-pink text-xs uppercase tracking-wider font-extrabold px-8 py-3.5 shadow-xl shadow-[#EC4899]/30"
-          >
-            Schedule Policy Audit Session
-          </Link>
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>

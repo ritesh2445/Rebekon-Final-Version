@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X, Play } from 'lucide-react';
 import { MediaItem } from '../data/siteData';
 
@@ -8,33 +8,45 @@ interface VideoModalProps {
 }
 
 export const VideoModal: React.FC<VideoModalProps> = ({ item, onClose }) => {
+  useEffect(() => {
+    if (!item) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [item, onClose]);
+
   if (!item) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-2xl animate-in fade-in duration-300"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1221]/85 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl ios-glass-card rounded-[32px] overflow-hidden shadow-[0_30px_70px_rgba(0,122,255,0.25)] border border-white/20 animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-4xl bg-[#0B1221] text-white rounded-lg overflow-hidden shadow-2xl border border-slate-700"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-black/[0.08] dark:border-white/10 bg-white/40 dark:bg-slate-900/60 backdrop-blur-md">
-          <div>
-            <span className="text-xs font-bold text-[#EC4899] uppercase tracking-wider">{item.type}</span>
-            <h3 className="text-slate-900 dark:text-white font-semibold text-base sm:text-lg line-clamp-1">{item.title}</h3>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#0B1221]">
+          <div className="pr-4">
+            <span className="text-[11px] font-bold text-[#EB008B] uppercase tracking-widest block">
+              {item.type}
+            </span>
+            <h3 className="text-white font-semibold text-base sm:text-lg line-clamp-1">
+              {item.title}
+            </h3>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 rounded-full text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+            className="w-9 h-9 rounded-full bg-white/10 text-white/75 hover:text-white hover:bg-[#F00090] flex items-center justify-center transition-colors cursor-pointer shrink-0"
             aria-label="Close video player"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Video Player Embed / Container */}
         <div className="relative aspect-video bg-black flex items-center justify-center">
           {item.embedUrl ? (
             <iframe
@@ -45,24 +57,22 @@ export const VideoModal: React.FC<VideoModalProps> = ({ item, onClose }) => {
               className="w-full h-full border-0"
             />
           ) : (
-            <div className="text-center p-8 text-slate-300">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#EC4899] to-[#0066FF] flex items-center justify-center mx-auto mb-4 text-white shadow-xl shadow-pink-500/25">
+            <div className="text-center p-8 text-white/80">
+              <div className="w-16 h-16 rounded-full bg-[#F00090] flex items-center justify-center mx-auto mb-4 text-white shadow-xl shadow-[#F00090]/35">
                 <Play className="w-8 h-8 ml-1" />
               </div>
               <h4 className="text-lg font-bold text-white mb-2">{item.title}</h4>
-              <p className="text-sm text-slate-300 max-w-md mx-auto">{item.description}</p>
-              <div className="mt-4 inline-block px-3 py-1 rounded-full text-xs font-mono bg-white/10 text-[#EC4899] border border-white/10 backdrop-blur-md">
-                [ADD VIDEO EMBED / PODCAST STREAM]
-              </div>
+              <p className="text-sm text-white/70 max-w-md mx-auto">{item.description}</p>
             </div>
           )}
         </div>
 
-        {/* Footer info */}
-        <div className="p-6 bg-white/40 dark:bg-slate-900/60 backdrop-blur-md text-slate-700 dark:text-slate-300 border-t border-black/[0.08] dark:border-white/10">
+        <div className="p-6 bg-[#0B1221] text-white/75 border-t border-white/10">
           <p className="text-sm leading-relaxed">{item.description}</p>
-          <div className="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span>Source: <strong className="text-slate-900 dark:text-white">{item.source}</strong></span>
+          <div className="mt-3 flex items-center justify-between text-xs text-white/55">
+            <span>
+              Source: <strong className="text-white">{item.source}</strong>
+            </span>
             {item.duration && <span>Duration: {item.duration}</span>}
           </div>
         </div>
@@ -71,3 +81,4 @@ export const VideoModal: React.FC<VideoModalProps> = ({ item, onClose }) => {
   );
 };
 
+export default VideoModal;

@@ -1,83 +1,72 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Award, Calendar, CheckCircle2, ExternalLink, Heart, Sparkles, ArrowRight, ShieldCheck, MapPin, Check } from 'lucide-react';
-import { SITE_CONFIG, ACHIEVEMENTS, CERTIFICATIONS, CLIENT_PARTNERS } from '../data/siteData';
+import { ArrowRight, ExternalLink, Award, Check } from 'lucide-react';
+import { SITE_CONFIG, ACHIEVEMENTS } from '../data/siteData';
 
 export const AboutPage: React.FC = () => {
   return (
-    <div className="bg-[#FFFFFF] text-slate-900 font-sans">
-      {/* =========================================================================
-          1. HERO HEADER (CRISP ULTRA-PROFESSIONAL WHITE/SLATE WITH REAL PORTRAIT)
-         ========================================================================= */}
-      <section className="relative pt-32 sm:pt-40 pb-20 bg-gradient-to-b from-slate-50 via-white to-slate-50 border-b border-slate-200 text-slate-900">
-        <div className="absolute top-0 right-0 w-32 sm:w-64 h-2 bg-[#EC4899] pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+    <div className="bg-white text-[#0B1221]">
+      {/* 1. EDITORIAL BIO SECTION */}
+      <section className="bg-white pt-14 pb-16 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Executive Portrait Frame */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-slate-200 bg-white">
+            <div className="lg:col-span-5 flex flex-col items-center lg:items-start">
+              <div className="w-full max-w-sm bg-white">
                 <img
                   src="/images/real/celia_about.jpg"
-                  alt="Celia Sandhya Daniels — Founder & CEO"
-                  className="w-full aspect-[4/5] object-cover object-top filter contrast-105"
+                  alt="Celia Sandhya Daniels — Founder & Principal"
+                  className="w-full h-auto object-contain portrait-paper-blend"
                 />
-                <div className="p-4 bg-slate-900 text-white flex items-center justify-between">
-                  <div>
-                    <div className="font-bold text-white text-sm">{SITE_CONFIG.founder}</div>
-                    <div className="text-xs text-[#EC4899] font-bold">{SITE_CONFIG.pronouns}</div>
-                  </div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0066FF] px-2.5 py-1 rounded bg-[#0066FF]/20 border border-[#0066FF]/40">
-                    Founder & CEO
-                  </span>
+              </div>
+              <div className="mt-3 flex items-center justify-between w-full max-w-sm pt-3 border-t border-slate-200">
+                <div>
+                  <div className="font-bold text-[#0B1221] text-base">{SITE_CONFIG.founder}</div>
+                  <div className="text-xs text-[#007BB5] font-semibold">{SITE_CONFIG.pronouns}</div>
                 </div>
+                <span className="px-2.5 py-1 rounded bg-[#FDF2F8] text-[#EB008B] text-[11px] font-bold uppercase tracking-wider">
+                  Founder &amp; CEO
+                </span>
               </div>
             </div>
 
-            {/* Profile Intro */}
             <div className="lg:col-span-7 space-y-6">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-2">
-                Executive Profile & Leadership
-              </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#007BB5]">
+                <span className="h-2 w-2 rounded-full bg-[#EB008B]" />
+                <span>Executive Profile &amp; Leadership</span>
+              </div>
+              <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-[1.08]">
                 {SITE_CONFIG.founder}{' '}
                 <span className="text-xl sm:text-2xl text-slate-500 font-normal">
                   {SITE_CONFIG.pronouns}
                 </span>
               </h1>
-              <div className="text-xs sm:text-sm font-bold text-[#0066FF] tracking-wide uppercase">
-                Entrepreneur • Keynote Speaker • DEIB Champion • Healthcare Advisory Leader
-              </div>
+              <p className="text-xs sm:text-sm font-bold text-[#EB008B] uppercase tracking-wider">
+                Entrepreneur · Keynote Speaker · Health Equity Strategist · DEI Champion
+              </p>
 
-              <div className="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <div className="space-y-4 text-base text-slate-600 leading-relaxed">
                 <p>
-                  Celia is an entrepreneur, motivational speaker, DEI champion, blogger, composer, and healthcare equity strategist. She currently resides in Thousand Oaks, California with her family. She is an Asian Indian who identifies as gender non-binary, trans femme.
+                  Celia Sandhya Daniels is an entrepreneur, motivational speaker, DEI champion, blogger, composer, musician, photographer, hiker, and filmmaker residing in Southern California with her family. She is an Asian Indian who identifies as gender non-binary, trans femme.
                 </p>
-
-                <div className="p-4 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 font-medium text-sm">
-                  Recognized as one of the <strong className="text-[#0066FF]">Top 20 LGBTQ leaders in Biopharma</strong> (Endpoints News), <strong className="text-[#EC4899]">Top 10 LGBTQ+ Voices on LinkedIn</strong> in the US & Canada, and <strong>Top 100 LGBTQ+ Women in DEI</strong> worldwide.
-                </div>
-
                 <p>
-                  Growing up as a closeted trans child in Southern India and later spending 25+ years in senior leadership across Fortune 100 technology and life sciences enterprises, Celia bridges lived community realities with boardroom governance.
+                  Growing up as a lonely closeted trans child in Southern India and spending 25–30+ years in senior leadership across Fortune 100 healthcare, life sciences, and technology companies, she brings lived intersectional authenticity to corporate boardrooms.
                 </p>
               </div>
 
-              <div className="pt-4 flex flex-wrap items-center gap-4">
-                <Link
-                  to="/book-online"
-                  className="btn-solid-pink text-xs uppercase tracking-wider font-extrabold py-3.5 px-6 shadow-xl shadow-[#EC4899]/20"
-                >
-                  <Calendar className="w-4 h-4 mr-1.5" />
-                  <span>Schedule Executive Briefing</span>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Link to="/book-online" className="btn-pink">
+                  <span>Schedule Consultation</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
+
                 <a
                   href={SITE_CONFIG.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-outline-navy text-xs uppercase tracking-wider font-extrabold py-3.5 px-6 border-slate-300 hover:border-slate-900"
+                  className="btn-outline-ink"
                 >
-                  <span>Connect on LinkedIn</span>
-                  <ExternalLink className="w-4 h-4 ml-1.5" />
+                  <span>LinkedIn Profile</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
@@ -85,90 +74,66 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* =========================================================================
-          2. 2024 CONGRESSIONAL HONORS SPOTLIGHT (CRISP WHITE BACKGROUND)
-         ========================================================================= */}
-      <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-8">
-          <div className="bg-[#FFFFFF] border border-slate-200 rounded-2xl p-8 sm:p-10 shadow-xl">
+      {/* 2. 2024 CONGRESSIONAL HONORS & CORPORATE PEDIGREE */}
+      <section className="bg-[#F8FAFC] py-16 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          {/* Congressional Award Card */}
+          <div className="editorial-card p-8 sm:p-10">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div className="md:col-span-5">
-                <div className="rounded-xl overflow-hidden border border-slate-200 shadow-md">
+                <div className="rounded-lg overflow-hidden border border-slate-200">
                   <img
                     src="/images/real/award_congressional.png"
-                    alt="2024 Congressional Diversity Spotlight Award"
-                    className="w-full h-auto object-cover filter contrast-110"
+                    alt="2024 Diversity Spotlight Award presented by US Congress"
+                    className="w-full h-auto object-cover"
+                    loading="lazy"
                   />
                 </div>
               </div>
-
               <div className="md:col-span-7 space-y-4">
-                <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#EC4899] px-3 py-1 rounded bg-[#EC4899]/10 inline-block font-mono">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#FDF2F8] text-[#EB008B] text-xs font-bold uppercase tracking-wider">
+                  <Award className="w-3.5 h-3.5" />
                   Congressional Honors
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1221]">
                   2024 Diversity Spotlight Award
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  Presented to Celia Sandhya Daniels by a Member of the United States Congress from Diversity Collective for exemplary, tireless service uplifting the LGBTQ+ and transgender community across Southern California and nationwide.
-                </p>
-                <div className="pt-2 flex items-center gap-2 text-xs text-slate-700 font-bold">
-                  <Check className="w-4 h-4 text-[#0066FF]" />
-                  <span>Recognized by US Congress & California Public Leaders</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          3. PROFESSIONAL BACKGROUND & CREDIBILITY (CRISP WHITE BACKGROUND)
-         ========================================================================= */}
-      <section className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div>
-                <span className="text-xs font-extrabold uppercase tracking-widest text-[#0066FF] block mb-2">
-                  Corporate Pedigree
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-                  Professional Background & Track Record
                 </h2>
-                <div className="w-16 h-1 bg-[#EC4899] mt-4 mb-6" />
-              </div>
-
-              <div className="space-y-4 text-slate-700 text-base leading-relaxed">
-                <p>
-                  Celia is a management consultant with over <strong>30+ years of demonstrated success</strong> in operating, growing, and spearheading media, healthcare, and life sciences engagements for Fortune 100 companies including <strong>Amgen, Genentech, United Health, BlueCross, and Americhoice</strong>.
+                <p className="text-base text-slate-600 leading-relaxed">
+                  Presented to Celia Sandhya Daniels by a Member of the United States Congress alongside Diversity Collective in recognition of exemplary dedication uplifting the LGBTQ+ and transgender community.
                 </p>
-
-                <p>
-                  As a senior regional executive with companies like <strong>IQVIA, Capgemini, Cognizant, and Dun & Bradstreet</strong>, she has managed global cross-functional teams and implemented enterprise IT strategies, maximizing ROI for multi-billion dollar clients. She holds Bachelor's and Master's degrees in computer science.
-                </p>
-
-                <blockquote className="p-5 rounded-xl bg-slate-50 border-l-4 border-[#0066FF] text-base font-semibold text-slate-900 italic my-4">
-                  "She advocates for the LGBTQ+ community with Providers, Payers, Pharmaceuticals, and Policymakers in the U.S. and South Asia. She strives to make LGBTQ+ communities, particularly the trans community, feel welcomed and accepted in all facets of society, from the bathroom to the boardroom."
-                </blockquote>
-
-                <p>
-                  She reaches across divides to navigate complex, fraught, and divisive topics to build consensus among various groups — from Legal, ERGs, DEI council, IT, HR, and Corporate Communications to Senior leadership.
-                </p>
+                <div className="flex items-center gap-2 text-xs font-bold text-[#0B1221]">
+                  <Check className="w-4 h-4 text-[#EB008B]" />
+                  <span>Recognized by US Congress, Endpoints News &amp; LinkedIn Top Voices</span>
+                </div>
               </div>
             </div>
+          </div>
 
-            {/* Celia's Executive Portrait & Credentials */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-2xl overflow-hidden border-2 border-slate-200 shadow-xl bg-slate-100">
-                <img
-                  src="/images/real/celia_portrait_2.jpg?v=3"
-                  alt="Celia Sandhya Daniels — Executive Management Consultant"
-                  className="w-full aspect-[4/5] object-cover object-center filter contrast-105"
-                />
-                <div className="p-4 bg-slate-900 text-white">
-                  <div className="font-bold text-sm">Celia Sandhya Daniels</div>
-                  <div className="text-xs text-[#EC4899] font-medium">30+ Years Enterprise Advisory & Health Equity</div>
+          {/* Corporate Track Record */}
+          <div className="editorial-card p-8 sm:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#007BB5]">
+                  Corporate &amp; Academic Background
+                </div>
+                <h2 className="text-3xl font-extrabold text-[#0B1221]">
+                  25–30+ Years Fortune 100 Consulting &amp; Computer Science
+                </h2>
+                <p className="text-base text-slate-600 leading-relaxed">
+                  Celia holds Bachelor’s and Master’s degrees in Computer Science and has spearheaded media, healthcare, and life sciences engagements for Fortune 100 leaders including <strong>Amgen, Genentech, UnitedHealth, BlueCross, and Americhoice</strong>.
+                </p>
+                <p className="text-base text-slate-600 leading-relaxed">
+                  As a senior regional executive at <strong>IQVIA, Capgemini, Cognizant, and Dun &amp; Bradstreet</strong>, she led global cross-functional teams delivering enterprise IT strategies while building bridges across Legal, ERGs, DEI Councils, HR, IT, and C-Suite leadership.
+                </p>
+              </div>
+              <div className="lg:col-span-5">
+                <div className="rounded-lg overflow-hidden border border-slate-200">
+                  <img
+                    src="/images/real/celia_studio.jpg"
+                    alt="Celia Sandhya Daniels"
+                    className="w-full aspect-[4/4.5] object-cover object-top"
+                    loading="lazy"
+                  />
                 </div>
               </div>
             </div>
@@ -176,64 +141,41 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* =========================================================================
-          4. CIVIC & INSTITUTIONAL ACHIEVEMENTS TIMELINE (ROYAL BLUE ACCENT THEME)
-         ========================================================================= */}
-      <section className="py-20 sm:py-28 bg-[#001F4D] text-white border-b border-blue-900">
-        <div className="max-w-5xl mx-auto px-4 sm:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-2">
-              Recognitions & Appointments
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
-              Achievements & Engagements
-            </h2>
-            <div className="w-16 h-1 bg-[#0066FF] mx-auto mb-4" />
-            <p className="text-sm sm:text-base text-blue-100 leading-relaxed">
-              A chronicle of civic appointments, congressional recognition, and biopharma health equity leadership.
-            </p>
-          </div>
+      {/* 3. ACHIEVEMENTS & APPOINTMENTS */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-lg bg-[#0B1221] text-white p-8 sm:p-12">
+            <div className="max-w-2xl mb-10">
+              <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#009FE3] mb-2">
+                Honors &amp; Governance
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+                Achievements &amp; Advisory Boards
+              </h2>
+            </div>
 
-          <div className="space-y-4">
-            {ACHIEVEMENTS.map((item, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-              >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {ACHIEVEMENTS.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="p-5 rounded-lg bg-white/5 border border-white/10 flex flex-col justify-between gap-2"
+                >
+                  <div className="flex items-center gap-2">
                     {item.year && (
-                      <span className="text-xs font-bold text-[#EC4899] font-mono">
-                        {item.year}
-                      </span>
+                      <span className="text-xs font-mono font-bold text-[#009FE3]">{item.year}</span>
                     )}
                     {item.badge && (
-                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-white px-2 py-0.5 rounded bg-[#0066FF] border border-[#0066FF]">
+                      <span className="px-2.5 py-0.5 rounded bg-[#EB008B]/20 text-[#FF85CC] text-[10px] font-bold uppercase tracking-wider">
                         {item.badge}
                       </span>
                     )}
                   </div>
-                  <h4 className="font-bold text-white text-base leading-snug">
+                  <p className="text-sm font-semibold text-white leading-snug">
                     {item.title}
-                  </h4>
-                  {item.description && (
-                    <p className="text-xs text-blue-200">
-                      {item.description}
-                    </p>
-                  )}
+                  </p>
                 </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link
-              to="/book-online"
-              className="btn-solid-pink text-xs uppercase tracking-wider font-extrabold py-3.5 px-8 shadow-xl shadow-[#EC4899]/30"
-            >
-              <span>Schedule Consultation With Celia</span>
-              <ArrowRight className="w-4 h-4 ml-1.5" />
-            </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

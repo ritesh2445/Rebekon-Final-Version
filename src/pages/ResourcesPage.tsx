@@ -1,203 +1,159 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, Calendar, CheckCircle2, ArrowRight, HeartHandshake, Mic, Sparkles, Briefcase, FileCheck, Check } from 'lucide-react';
+import { ArrowRight, Phone, ExternalLink, HeartHandshake, Briefcase, Sparkles, FileCheck } from 'lucide-react';
 
 export const ResourcesPage: React.FC = () => {
+  const crisisHotlines = [
+    { name: 'The National Suicide Prevention Lifeline', contact: '800-273-TALK (8255) / 988' },
+    { name: 'Trans Lifeline', contact: '877-565-8860' },
+    { name: 'The Trevor Project 24/7/365 Lifeline', contact: '866-4-U-TREVOR (866-488-7386)' }
+  ];
+
   const empowermentPrograms = [
     {
       title: 'Resume Building & Personal Branding',
-      description: 'One-on-one and cohort sessions tailored for transgender, non-binary, and intersectional job seekers navigating career transitions and legal name updates.',
-      icon: FileCheck,
-      color: '#EC4899'
+      description:
+        'Sessions tailored for transgender, gender-diverse, and intersectional job seekers navigating career transitions and inclusive interviewing.',
+      icon: FileCheck
     },
     {
-      title: 'Job Readiness & Interview Coaching',
-      description: 'Preparing candidates with confidence, interviewing strategies, negotiating affirming benefits, and evaluating prospective employer safety.',
-      icon: Briefcase,
-      color: '#0066FF'
+      title: 'Job Readiness & Workplace Toolkits',
+      description:
+        'Preparing candidates and managers using the Trans and Gender Diverse Toolkit for Employers and OSHA restroom best practices.',
+      icon: Briefcase
     },
     {
-      title: 'Diverse Job Fairs & Corporate Matchmaking',
-      description: 'Partnering with certified diversity employers, NGLCC affiliates, and Fortune 100 enterprise ERGs seeking qualified underrepresented talent.',
-      icon: HeartHandshake,
-      color: '#EC4899'
+      title: 'US & Global Trans Economic Empowerment',
+      description:
+        'Connecting talent with supportive networks including Trans Can Work, TransTech Social Enterprises, Sahodari Foundation, Pride Circle, and Peri Ferry.',
+      icon: HeartHandshake
     },
     {
-      title: 'Mentorship & Wrap-Around Services',
-      description: 'Connecting community members with holistic support networks, legal aid referrals, mental health professionals, and gender-affirming healthcare guidance.',
-      icon: Sparkles,
-      color: '#0066FF'
+      title: 'Ventura & California Community Advocacy',
+      description:
+        'Partnering with California vs Hate Hotline, Ventura County Family Justice Center, PFLAG Ventura County, and Stonewall Democrats.',
+      icon: Sparkles
     }
   ];
 
   return (
-    <div className="bg-[#FFFFFF] text-slate-900 font-sans">
-      {/* =========================================================================
-          1. HERO HEADER (ROYAL BLUE BACKDROP)
-         ========================================================================= */}
-      <section className="relative pt-32 sm:pt-40 pb-20 bg-[#001F4D] text-white border-b border-blue-900">
-        <div className="absolute top-0 right-0 w-32 sm:w-64 h-2 bg-[#EC4899] pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+    <div className="bg-white text-[#0B1221]">
+      {/* 1. EDITORIAL HEADER */}
+      <section className="bg-white pt-14 pb-14 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-3">
-              Empower: Community & Advocacy
-            </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-              Resources & Advocacy Initiatives
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#007BB5] mb-4">
+              <span className="h-2 w-2 rounded-full bg-[#EB008B]" />
+              <span>Empower · Resources &amp; Support</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-[1.08]">
+              Resources &amp; Community Support
             </h1>
-            <p className="text-blue-100 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl font-normal">
-              Advancing human dignity through public speaking, community advocacy with policymakers, and grassroots empowerment events that open doors to economic self-sufficiency.
+            <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
+              Curated crisis lifelines, transgender advocacy directories, workplace toolkits, and economic empowerment resources curated by Celia Sandhya Daniels.
             </p>
             <div className="pt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to="/book-online"
-                className="btn-solid-pink text-xs uppercase tracking-wider font-extrabold py-3.5 px-6 shadow-xl shadow-[#EC4899]/30"
-              >
-                <Calendar className="w-4 h-4 mr-1.5" />
+              <Link to="/book-online" className="btn-pink">
                 <span>Book a Speaking Event</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link
-                to="/blogs"
-                className="btn-outline-white text-xs uppercase tracking-wider font-extrabold py-3.5 px-6"
-              >
-                <span>Read Insights & Articles</span>
+              <Link to="/blogs" className="btn-outline-ink">
+                <span>Read Insights &amp; Articles</span>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          2. KEYNOTE & PUBLIC SPEAKING (CRISP WHITE BACKGROUND WITH REAL PHOTOS)
-         ========================================================================= */}
-      <section className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-[#0066FF] block mb-1">
-                Keynotes & Panels
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Community Awareness & Public Speaking
-              </h2>
-              <div className="w-16 h-1 bg-[#EC4899] mb-4" />
-              <p className="text-slate-600 text-base leading-relaxed">
-                Celia Sandhya Daniels delivers inspiring keynote presentations, moderates high-stakes executive panels, and speaks at global corporate conferences, universities, and healthcare symposia.
-              </p>
-              <div className="space-y-3 pt-2">
-                <div className="flex items-center gap-3 p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-900">
-                  <Check className="w-5 h-5 text-[#EC4899] shrink-0" />
-                  <span>"From the Bathroom to the Boardroom: Building Genuine Belonging"</span>
-                </div>
-                <div className="flex items-center gap-3 p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-900">
-                  <Check className="w-5 h-5 text-[#0066FF] shrink-0" />
-                  <span>"Health Equity & Intersectionality in Clinical Research"</span>
-                </div>
-                <div className="flex items-center gap-3 p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-900">
-                  <Check className="w-5 h-5 text-[#0066FF] shrink-0" />
-                  <span>"Courageous Allyship: Moving Beyond Performative Corporate Gestures"</span>
-                </div>
-              </div>
+      {/* 2. CRISIS SUPPORT HOTLINES */}
+      <section className="bg-[#F8FAFC] py-12 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-lg bg-[#0B1221] text-white p-8 sm:p-10">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#009FE3] mb-2">
+              24/7 Crisis Support for LGBTQ+ &amp; TGI Communities
             </div>
-
-            <div className="lg:col-span-6 space-y-4">
-              <div className="rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-100">
-                <img
-                  src="/images/real/conference_stage.jpg"
-                  alt="Celia Daniels Keynote on Stage"
-                  className="w-full aspect-[4/3] object-cover filter contrast-110"
-                />
-              </div>
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-3">
-                <img
-                  src="/images/real/celia_founder_avatar.jpg?v=10"
-                  alt="Celia Sandhya Daniels"
-                  className="w-10 h-10 rounded-full object-cover border border-[#EC4899]"
-                />
-                <div className="text-xs text-slate-700">
-                  <strong className="text-slate-900">Celia Sandhya Daniels</strong> • Keynote Speaker & Executive DEI Strategist
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          3. EMPOWERMENT PROGRAMS (CRISP WHITE BACKGROUND)
-         ========================================================================= */}
-      <section className="py-20 sm:py-28 bg-[#F8FAFC] border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-2">
-              Actionable Initiatives
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
-              Community Empowerment Programs
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-6">
+              Immediate Crisis &amp; Helpline Resources
             </h2>
-            <div className="w-16 h-1 bg-[#0066FF] mx-auto mb-4" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {empowermentPrograms.map((program, idx) => {
-              const Icon = program.icon;
-              return (
-                <div
-                  key={idx}
-                  className="editorial-card-white p-8 flex flex-col justify-between"
-                >
-                  <div>
-                    <div 
-                      className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 text-white"
-                      style={{ backgroundColor: program.color }}
-                    >
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-3">
-                      {program.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                      {program.description}
-                    </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {crisisHotlines.map((line) => (
+                <div key={line.name} className="p-5 rounded-lg bg-white/5 border border-white/10">
+                  <div className="flex items-center gap-2 text-[#EB008B] text-xs font-bold mb-1.5">
+                    <Phone className="w-3.5 h-3.5" />
+                    <span>Direct Helpline</span>
                   </div>
-
-                  <div className="pt-4 border-t border-slate-100 text-right">
-                    <Link
-                      to="/contact"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider hover:underline"
-                      style={{ color: program.color }}
-                    >
-                      <span>Inquire Collaboration</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
+                  <div className="font-bold text-sm text-white">{line.name}</div>
+                  <div className="text-sm font-mono text-[#009FE3] mt-1">{line.contact}</div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          4. CLOSING CTA BANNER
-         ========================================================================= */}
-      <section className="py-16 sm:py-20 bg-[#001F4D] text-white border-t border-blue-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-8 text-center">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] block mb-2">
-            Get Involved
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold mb-4">
-            Partner With Rebekon on Community Initiatives
-          </h2>
-          <p className="text-sm sm:text-base text-blue-100 mb-8 max-w-2xl mx-auto">
-            We collaborate with civic organizations, healthcare clinics, and diverse supplier networks.
-          </p>
-          <Link
-            to="/contact"
-            className="btn-solid-pink text-xs uppercase tracking-wider font-extrabold px-8 py-3.5 shadow-xl shadow-[#EC4899]/30"
-          >
-            Contact Advocacy Office
-          </Link>
+      {/* 3. EMPOWERMENT & ORGANIZATIONAL RESOURCES */}
+      <section className="bg-white py-14 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {empowermentPrograms.map((program, idx) => {
+            const Icon = program.icon;
+            const isPink = idx % 2 === 0;
+            return (
+              <div key={program.title} className="editorial-card p-8 flex flex-col justify-between">
+                <div>
+                  <div
+                    className={`w-11 h-11 rounded-md flex items-center justify-center mb-5 ${
+                      isPink ? 'bg-[#FDF2F8] text-[#EB008B]' : 'bg-[#E6F6FD] text-[#007BB5]'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl font-extrabold text-[#0B1221] mb-3">{program.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                    {program.description}
+                  </p>
+                </div>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#EB008B] hover:text-[#C70074]"
+                >
+                  <span>Collaborate With Rebekon</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 4. KEY DIRECTORIES */}
+      <section className="bg-[#F8FAFC] py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="editorial-card p-8 sm:p-10">
+            <h3 className="text-2xl font-extrabold text-[#0B1221] mb-5">
+              Advocacy &amp; Economic Empowerment Partners Featured on Rebekon.com
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              {[
+                { name: 'Transgender Law Center (TLC)', url: 'https://transgenderlawcenter.org' },
+                { name: 'National Center for Transgender Equality', url: 'https://transequality.org' },
+                { name: 'TransLatina Coalition', url: 'https://www.translatinacoalition.org' },
+                { name: 'Trans Can Work / TransWork', url: 'https://transcanwork.org' },
+                { name: 'Sahodari Foundation (India)', url: 'https://sahodari.org' },
+                { name: 'UCLA Williams Institute Workplace Research', url: 'https://williamsinstitute.law.ucla.edu' }
+              ].map((org) => (
+                <a
+                  key={org.name}
+                  href={org.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-4 rounded-md bg-[#F8FAFC] border border-slate-200 hover:border-[#EB008B] text-[#0B1221] font-semibold transition-colors"
+                >
+                  <span>{org.name}</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-[#EB008B]" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </div>

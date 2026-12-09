@@ -6,6 +6,7 @@ export interface ServicePillar {
   link: string;
   ctaText: string;
   iconName: string;
+  imageUrl: string;
 }
 
 export interface FrameworkStep {
@@ -45,13 +46,13 @@ export interface MediaItem {
 export interface CaseStudy {
   id: string;
   title: string;
-  category: 'Healthcare' | 'Workplace DEI' | 'Policy & Guidelines';
+  category: 'Healthcare' | 'Workplace DEI' | 'Policy & Guidelines' | 'Media & Public Policy';
   clientType: string;
   challenge: string;
   solution: string;
   metrics: { label: string; value: string }[];
-  quote?: string;
-  author?: string;
+  outcomeSummary: string;
+  imageUrl: string;
 }
 
 export interface BlogPost {
@@ -64,16 +65,30 @@ export interface BlogPost {
   excerpt: string;
   content: string[];
   tags: string[];
+  sourceUrl?: string;
+}
+
+export interface WorkshopTopic {
+  id: string;
+  title: string;
+  category: 'Most Popular' | 'AI & Clinical Equity' | 'Workplace & Policy' | 'Personal & Motivational';
+  description: string;
+  audience: string;
+  popular?: boolean;
 }
 
 export const SITE_CONFIG = {
   companyName: 'Rebekon Consulting LLC',
+  shortName: 'Rebekon',
   founder: 'Celia Sandhya Daniels',
   pronouns: '(she/they)',
   foundedYear: '2018',
-  location: 'Thousand Oaks, California',
+  address: '2471 Portola Rd Suite 100, Ventura, CA 93003',
+  location: 'Thousand Oaks & Ventura, California',
   phone: '805 222 0502',
+  phoneFormatted: '(805) 222-0502',
   email: 'info@rebekon.com',
+  website: 'https://www.rebekon.com',
   tagline: 'Educate. Engage. Empower.',
   positioningLine: 'Organizations to be truly inclusive — from the Bathroom to the Boardroom.',
   socials: {
@@ -86,31 +101,48 @@ export const SITE_CONFIG = {
 
 export const SERVICE_PILLARS: ServicePillar[] = [
   {
+    id: 'ai-strategy',
+    badge: 'HUMANIZING BUSINESS',
+    title: 'Strategic AI Planning and Execution',
+    description:
+      'Looking to develop your business but not sure where to turn in the age of AI? Need help planning or executing your next project? Let us guide you. Building for the future in today’s rapidly evolving environment with diverse teams means helping organizations regain their business value by focusing on human value.',
+    link: '/services',
+    ctaText: 'Explore AI Planning',
+    iconName: 'Sparkles',
+    imageUrl: '/images/real/corporate_training.jpeg',
+  },
+  {
     id: 'healthcare',
     badge: 'HUMANIZING HEALTHCARE',
     title: 'Health Equity Consultation',
-    description: 'Healthcare organizations require expertise in developing and executing strategic plans to address challenges faced by underrepresented communities like racial, sexual, gender minorities including people with disabilities. We can provide inclusive healthcare and clinical trials consulting services based on market analysis, strategic planning, and implementation support.',
+    description:
+      'Healthcare organizations require expertise in developing and executing strategic plans to address challenges faced by underrepresented communities like racial, sexual, gender minorities including people with disabilities. We provide inclusive healthcare and clinical trials consulting based on market analysis, strategic planning, and implementation support.',
     link: '/healthcare',
     ctaText: 'More Info',
-    iconName: 'HeartHandshake'
+    iconName: 'HeartHandshake',
+    imageUrl: '/images/real/healthcare_workshop.jpeg',
   },
   {
     id: 'deib',
     badge: 'HUMANIZING WORKPLACE',
     title: 'Diversity and Inclusion Consulting',
-    description: 'With years of experience, we have the capabilities and expertise to take your organizational change from the Bathroom to the Boardroom. We combine our insights and skills to transform your People, Processes, and IT strategies, into an inclusive company. With lived experiences, we are proud to help shape and improve your organizational outcome.',
+    description:
+      'With years of experience, we have the capabilities and expertise to take your organizational change from the Bathroom to the Boardroom. We combine our insights and skills to transform your People, Processes, and IT strategies into an inclusive company backed by lived experiences.',
     link: '/deib',
     ctaText: 'More Info',
-    iconName: 'Users'
+    iconName: 'Users',
+    imageUrl: '/images/real/panel_discussion.jpg',
   },
   {
-    id: 'ai-strategy',
-    badge: 'HUMANIZING BUSINESS',
-    title: 'Strategic AI Planning and Execution',
-    description: 'Looking to develop your business but not sure where to turn in the age of AI? Need help planning or executing your next project? Let us guide you. Any organization can move forward with small incremental changes, but building for the future in today\'s rapidly evolving environment with diverse teams means helping organizations regain their business value by focusing on human value.',
-    link: 'mailto:info@rebekon.com?subject=Lets%20Humanizing%20your%20Business',
-    ctaText: 'Get in Touch',
-    iconName: 'Sparkles'
+    id: 'policies-training',
+    badge: 'EDUCATE · ENGAGE · EMPOWER',
+    title: 'TGI Policies & Executive Workshops',
+    description:
+      'Transforming organizations with Behavioral, Structural, and Operational DEI gap assessments, Transgender & Gender-Diverse transition toolkits, AI/ML bias mitigation workshops, and leadership alignment across Legal, HR, ERGs, and IT.',
+    link: '/policies',
+    ctaText: 'View Guidelines',
+    iconName: 'ShieldCheck',
+    imageUrl: '/images/real/celia_official_speaker.jpg',
   }
 ];
 
@@ -157,21 +189,98 @@ export const FRAMEWORK_STEPS: FrameworkStep[] = [
 export const SERVICES_INCLUDE = {
   healthcare: [
     'Trainings, workshops, and consultation for healthcare professionals, medical insurance, and life sciences companies, focused on Gender Affirming Care for trans, gender-diverse, and intersex patients from various intersections.',
-    'Diversity in Clinical Trials Consultation for LGBTQ+ patients.',
-    'Management Consulting in Healthcare and Life Sciences.',
-    'Diversity in Healthcare and Clinical Trials workshop and consultation for Medical Providers, Payors, Pharmaceuticals and Policy makers.'
+    'Diversity in Clinical Trials Consultation for LGBTQ+ patients (decentralized clinical trials, Real World Data analysis, inclusive informed consent & case report forms, and degendering studies).',
+    'SOGI (Sexual Orientation & Gender Identity) and disability data collection workflows & EHR system optimization.',
+    'Diversity in Healthcare and Clinical Trials workshop and consultation for Medical Providers, Payors, Pharmaceuticals and Policy makers (4Ps Framework).'
   ],
   workplace: [
-    'DEI Consultation and Project Management services.',
-    'Conduct behavioral, structural, and operational DEI gap assessment for Talent Acquisition, HR, Marketing, Legal, Finance, and Business functions.',
-    'Implement policies and guidelines for Trans and Gender-diverse and Intersex employees and Job seekers.',
-    'Job fairs, Industry-specific training, and allyship workshops.',
-    'Racial, Gender and Health Equity workshops.'
+    'DEI Consultation and Project Management services — including Strategic AI Planning & Execution for diverse teams.',
+    'Conduct behavioral, structural, and operational DEI gap assessment for Talent Acquisition, HR, Marketing, Legal, Finance, IT, and Business functions.',
+    'Implement policies and guidelines for Trans and Gender-diverse and Intersex (TGI) employees and job seekers.',
+    'Job fairs, industry-specific training, and Pride 365 meaningful allyship workshops.',
+    'Racial, Gender, and Health Equity workshops including AI/ML bias mitigation.'
   ]
 };
 
-export const CERTIFICATIONS = [
-  { name: 'NGLCC Certified Business', code: 'NGLCC (30210)', issuer: 'National LGBT Chamber of Commerce', logoUrl: '/images/real/cert_nglcc.png' },
+export const WORKSHOP_TOPICS: WorkshopTopic[] = [
+  {
+    id: 'ai-ml-equity',
+    title: 'Transforming AI/ML for Equity and Empowerment in Trans, Gender Diverse, and Intersex Communities',
+    category: 'Most Popular',
+    popular: true,
+    audience: 'AI/ML Engineers, Biopharma Data Scientists, Enterprise Tech Leaders & DEI Councils',
+    description:
+      'How to integrate AI/ML in ways that respect human diversity and dignity while addressing key challenges like removing bias and minimizing hallucinations to create more reliable and empathetic systems.'
+  },
+  {
+    id: 'health-equity-4ps',
+    title: 'Advancing Health Equity for Underserved Population',
+    category: 'Most Popular',
+    popular: true,
+    audience: 'Medical Providers, Payors, Pharmaceutical Companies & Policymakers',
+    description:
+      'How to influence change and reduce bias across the Four Pillars of Healthcare (Provider, Payor, Pharmaceutical, and Policymakers) toward Racial, Sexual, Gender minorities and Disabled people.'
+  },
+  {
+    id: 'bathroom-to-boardroom',
+    title: 'Humanizing Workplaces from the Bathroom to the Boardroom',
+    category: 'Most Popular',
+    popular: true,
+    audience: 'C-Suite Executives, HR, Facilities, Legal, IT & Employee Resource Groups',
+    description:
+      'Empowering Trans, Gender Variant and Intersex (TGI) and Gender Non-binary individuals in the workplace from the Bathroom to the Boardroom. Influencing the ecosystem to eradicate conscious and unconscious bias.'
+  },
+  {
+    id: 'clinical-trials-diversity',
+    title: 'Diversity in Clinical Research and Trials',
+    category: 'AI & Clinical Equity',
+    audience: 'Clinical Operations, Investigators, Protocol Writers & BioPharma Sponsors',
+    description:
+      'Best practices for Pharmaceuticals to include and retain Trans and Gender Diverse patients from various intersectionalities, ethnicities, and demographics to bring real meaning to diversity in clinical research.'
+  },
+  {
+    id: 'meaningful-allies',
+    title: 'Building Meaningful Allies Within Your Company',
+    category: 'Workplace & Policy',
+    audience: 'DEI Champions, People Managers, ERGs & Corporate Communications',
+    description:
+      'How to create a PRIDE 365 culture instead of pinkwashing — moving beyond optical DEI metrics to substantive executive sponsorship and psychological safety.'
+  },
+  {
+    id: 'hr-recruiting-policy',
+    title: 'Policy Changes in HR, Recruiting, Training, and Development',
+    category: 'Workplace & Policy',
+    audience: 'Talent Acquisition, Recruiting Agencies, HR Operations & Legal',
+    description:
+      'Why it is paramount for HR, recruiters, and staffing agencies to modernize Self-ID, background check workflows, and inclusive interviewing for TGI job seekers.'
+  },
+  {
+    id: 'transcending-patriarchy',
+    title: 'TRANScending Patriarchy & Intersectional Mental Health',
+    category: 'Workplace & Policy',
+    audience: 'Executive Leadership, Wellbeing Programs & Millennial/Gen-Z Teams',
+    description:
+      'Why the future is intersectional, how generational expectations shape belonging, and why mental health protections matter deeply for transgender professionals.'
+  },
+  {
+    id: 'neurodiversity-gender',
+    title: 'At the Intersection of Neurodiversity and Gender Diversity',
+    category: 'AI & Clinical Equity',
+    audience: 'Healthcare Providers, Employers & Inclusion Strategists',
+    description:
+      'Understanding how neurodiverse individuals experience gender identity and how employers and clinicians can deliver holistic, affirming support.'
+  },
+  {
+    id: 'five-pieces-puzzle',
+    title: 'Five Pieces of My Puzzle: Dream · Doubt · Denial · Discovery · Destiny',
+    category: 'Personal & Motivational',
+    audience: 'Global Conferences, Universities, Pride Summits & Executive Offsites',
+    description:
+      'Celia Sandhya Daniels’ deeply personal keynote tracing her journey from Southern India to Fortune 100 boardrooms — shifting the lens from advocacy to universal human dignity.'
+  }
+];
+
+export const CERTIFICATIONS: Certification[] = [
   { name: 'California Public Utilities Commission', code: 'VON: 24000841', issuer: 'CPUC Supplier Diversity', logoUrl: '/images/real/cert_cpuc.png' },
   { name: 'CA/LA SBE (Proprietary)', code: '2034333', issuer: 'Small Business Enterprise', logoUrl: '/images/real/cert_sbe.png' },
   { name: 'EBE Certification', code: '203433', issuer: 'Emerging Business Enterprise', logoUrl: '/images/real/cert_ebe.png' },
@@ -180,11 +289,10 @@ export const CERTIFICATIONS = [
 ];
 
 export const ESTABLISHED_STATS = [
-  { value: '30+', label: 'Years Experience', subtext: 'Serving Fortune 100 Companies' },
-  { value: '2018', label: 'Year Founded', subtext: 'Thousand Oaks, California' },
-  { value: 'Top 10', label: 'LinkedIn Voices', subtext: 'LGBTQ+ Leader in US & Canada' },
-  { value: 'Top 20', label: 'Biopharma Leader', subtext: "Endpoints News Top LGBTQ+ Leaders" },
-  { value: 'Top 100', label: 'Trailblazing Women', subtext: 'Global Impact in DEI' }
+  { value: '30+', label: 'Years Experience', subtext: 'Fortune 100 Tech & Life Sciences' },
+  { value: 'Top 20', label: 'Biopharma Leader', subtext: 'Endpoints News LGBTQ+ Leaders' },
+  { value: 'Top 10', label: 'LinkedIn Voices', subtext: 'LGBTQ+ Leaders in US & Canada' },
+  { value: '2018', label: 'Year Founded', subtext: 'CPUC Certified (VON: 24000841)' }
 ];
 
 export const NAICS_CODES = [
@@ -211,8 +319,7 @@ export const CLIENT_PARTNERS: ClientPartner[] = [
   { name: 'Syneos Health', category: 'Clinical Research', logoUrl: '/images/logos/syneos.svg' },
   { name: 'Dun & Bradstreet', category: 'Enterprise Data', logoUrl: '/images/logos/dnb.svg' },
   { name: 'Microsoft', category: 'Enterprise Tech', logoUrl: '/images/logos/microsoft.svg' },
-  { name: 'Amazon', category: 'Cloud & Tech', logoUrl: '/images/logos/amazon.svg' },
-  { name: 'NGLCC', category: 'Diversity Chamber', logoUrl: '/images/real/screenshot_23404.png' }
+  { name: 'Amazon', category: 'Cloud & Tech', logoUrl: '/images/logos/amazon.svg' }
 ];
 
 export const ACHIEVEMENTS: Achievement[] = [
@@ -229,11 +336,11 @@ export const ACHIEVEMENTS: Achievement[] = [
     badge: 'Health Equity Council'
   },
   {
-    title: "LinkedIn's Top LGBTQ+ Voices in the U.S. and Canada",
+    title: "LinkedIn's Top 10 LGBTQ+ Voices in the U.S. and Canada",
     badge: 'Top Voice'
   },
   {
-    title: 'DEI Advisor for Commission on Peace Officer Standards and Training (POST)',
+    title: 'DEI Advisor for Commission on Peace Officer Standards and Training (POST), California',
     badge: 'Public Policy'
   },
   {
@@ -288,7 +395,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   },
   {
     year: '2019',
-    title: 'Contributed to policy changes in 2019 alongside the TransLatino Coalition in LA to make recommendations to the State for the trans and gender non-binary community in California',
+    title: 'Contributed to policy changes in 2019 alongside the TransLatina Coalition in LA to make recommendations to the State for the trans and gender non-binary community in California',
     badge: 'State Policy Impact'
   }
 ];
@@ -357,7 +464,7 @@ export const MEDIA_ITEMS: MediaItem[] = [
   {
     id: 'media-7',
     title: '#EquityMatters: D&I Policy Which Really Work',
-    source: 'Inclusify io',
+    source: 'Inclusify.io',
     type: 'Keynote',
     embedUrl: 'https://www.youtube.com/embed/4CZzt2KrYjE',
     thumbnailUrl: '/images/real/yt_thumb_equity_matters.jpg',
@@ -399,95 +506,188 @@ export const MEDIA_ITEMS: MediaItem[] = [
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'cs-1',
-    title: 'Enterprise Gender Transition Guidelines & Bathroom-to-Boardroom Policy Rollout',
-    category: 'Policy & Guidelines',
-    clientType: 'Fortune 100 Technology & Life Sciences Enterprise',
-    challenge: 'A multi-national corporation needed comprehensive gender transition guidelines, bathroom policy updates, and executive training across 12,000+ employees.',
-    solution: 'Rebekon conducted behavioral and operational gap assessments, drafted compliant transition policies, and delivered tailored allyship workshops for HR and leadership.',
+    title: 'DEI Consulting: Global Self-ID & Pronouns Transformation',
+    category: 'Workplace DEI',
+    clientType: 'Large Biotech in Southern California (SoCal)',
+    challenge: 'Underutilized Self-ID workflows across LGBTQ+, Disabilities, and Veteran ERGs alongside inconsistent global pronoun practices across IT and HR systems.',
+    solution: 'Improved Self-ID architecture for LGBTQ+, Disabilities, and Veteran ERGs, implemented standardized pronoun fields globally across enterprise platforms, and strengthened executive leadership trust.',
+    outcomeSummary: 'Improved Self-ID for LGBTQ+, Disabilities and Veteran ERGs. Implemented Pronouns Globally and Improved Leadership Trust.',
     metrics: [
-      { label: 'Employees Trained', value: '12,000+' },
-      { label: 'Policy Satisfaction', value: '98%' },
-      { label: 'ERG Participation Increase', value: '+64%' }
+      { label: 'ERGs Transformed', value: '3+ Groups' },
+      { label: 'Pronoun Rollout', value: 'Global' },
+      { label: 'Impact Area', value: 'People & IT' }
     ],
-    quote: 'Celia helped our leadership team navigate delicate questions with empathy, clarity, and enterprise rigor.',
-    author: 'Chief Diversity Officer, F100 BioPharma'
+    imageUrl: '/images/real/corporate_training.jpeg'
   },
   {
     id: 'cs-2',
-    title: 'Inclusive Clinical Trials Recruitment & Protocol Optimization',
+    title: 'Inclusive Clinical Trials R&D Advisory',
     category: 'Healthcare',
-    clientType: 'Global Clinical Research Organization',
-    challenge: 'Underrepresentation of transgender, non-binary, and intersectional racial minorities in Phase II and Phase III oncology and immunology clinical trials.',
-    solution: 'Designed an inclusive patient engagement framework, updated consent protocols with culturally competent terminology, and trained clinical investigators.',
+    clientType: 'Large Biotech in Southern California (SoCal)',
+    challenge: 'R&D clinical development protocols lacked affirming patient pathways, inclusive consent terminology, and SOGI alignment for diverse populations.',
+    solution: 'Delivered comprehensive recommendations on inclusive clinical development in R&D, spanning trial site readiness, decentralized access, and intersectional patient engagement.',
+    outcomeSummary: 'Delivered strategic recommendations on Inclusive clinical development in R&D across protocol design and clinical execution.',
     metrics: [
-      { label: 'Underrepresented Enrollment', value: '+42%' },
-      { label: 'Investigator Sites Trained', value: '35+' },
-      { label: 'Protocol Retention Rate', value: '94%' }
+      { label: 'Focus', value: 'Clinical R&D' },
+      { label: 'Region', value: 'SoCal' },
+      { label: 'Scope', value: 'Protocol Equity' }
     ],
-    quote: 'The framework transformed our trial site readiness and created genuine trust with patient communities.',
-    author: 'VP Clinical Operations'
+    imageUrl: '/images/real/healthcare_workshop.jpeg'
   },
   {
     id: 'cs-3',
-    title: 'Holistic DEIB Behavioral Gap Assessment & Supplier Diversity',
-    category: 'Workplace DEI',
-    clientType: 'Regional Healthcare & Insurance Provider',
-    challenge: 'Disconnect between corporate DEIB commitments and day-to-day employee experience in customer support, facilities, and regional clinics.',
-    solution: 'Implemented end-to-end 360-degree assessment across HR, Legal, Facilities, and Diverse Supplier pipelines, accompanied by executive coaching.',
+    title: 'Inclusive Restroom Strategy Across North America',
+    category: 'Policy & Guidelines',
+    clientType: 'National Law Firm in the U.S.',
+    challenge: 'Multi-office legal practice needed standardized, dignified inclusive restroom facilities and compliant signage policies across North American offices.',
+    solution: 'Successfully designed and implemented the inclusive restroom strategy from policy auditing to facilities rollout across all North American locations.',
+    outcomeSummary: 'Successfully implemented the inclusive restroom strategy across all the locations in North America.',
     metrics: [
-      { label: 'Inclusion Index Score', value: '+31 pts' },
-      { label: 'Diverse Supplier Spend', value: '+28%' },
-      { label: 'Employee Turnover Reduction', value: '-19%' }
+      { label: 'Rollout Scope', value: 'North America' },
+      { label: 'Sector', value: 'National Law' },
+      { label: 'Standard', value: '100% Sites' }
     ],
-    quote: 'From facilities and rest facilities to senior management, the cultural shift was immediate and measurable.',
-    author: 'Head of Human Resources'
+    imageUrl: '/images/real/panel_discussion.jpg'
+  },
+  {
+    id: 'cs-4',
+    title: 'TGI Workplace Transition Toolkit & Guidelines',
+    category: 'Policy & Guidelines',
+    clientType: 'Large Energy and Power Company, California',
+    challenge: 'Needed an actionable, empathetic workplace transition framework supporting managers, HR, and transitioning TGI employees.',
+    solution: 'Authored a comprehensive Transgender Transition Toolkit and Guidelines for Trans, Gender Diverse, and Intersex individuals covering legal, social, and medical transitions.',
+    outcomeSummary: 'Delivered Transgender Transition Toolkit and Guidelines for Trans, Gender Diverse and Intersex individuals across California operations.',
+    metrics: [
+      { label: 'Deliverable', value: 'TGI Toolkit' },
+      { label: 'Location', value: 'California' },
+      { label: 'Coverage', value: 'Enterprise' }
+    ],
+    imageUrl: '/images/real/celia_studio.jpg'
+  },
+  {
+    id: 'cs-5',
+    title: 'Inclusive Clinical Care Recommendations',
+    category: 'Healthcare',
+    clientType: 'Clinical Facility in Ventura, California',
+    challenge: 'Regional clinical facility sought trauma-informed, gender-affirming front-desk and provider care protocols for TGI and intersectional patients.',
+    solution: 'Assessed clinical patient touchpoints and delivered tailored recommendations on Inclusive Clinical Care and affirming intake standards.',
+    outcomeSummary: 'Gave actionable clinical workflow and patient-intake recommendations on Inclusive Clinical Care.',
+    metrics: [
+      { label: 'Setting', value: 'Clinical Care' },
+      { label: 'Location', value: 'Ventura, CA' },
+      { label: 'Focus', value: 'Patient Dignity' }
+    ],
+    imageUrl: '/images/real/healthcare_workshop.jpeg'
+  },
+  {
+    id: 'cs-6',
+    title: 'California TGI Health Equity State Policy Recommendations',
+    category: 'Media & Public Policy',
+    clientType: 'California Endowment & TransLatina Coalition',
+    challenge: 'Systemic gaps in California healthcare access for Trans, Gender Diverse, and Intersex individuals required coordinated statewide policy recommendations.',
+    solution: 'Delivered strategic recommendations to TransLatina Coalition on Health Equity policy for TGI communities, directly informing statewide transgender healthcare policy.',
+    outcomeSummary: 'Gave recommendations to TransLatina Coalition on Health Equity policy for TGI, used in creating California transgender healthcare policy.',
+    metrics: [
+      { label: 'Partner', value: 'CA Endowment' },
+      { label: 'Scope', value: 'State Policy' },
+      { label: 'Community', value: 'TGI Equity' }
+    ],
+    imageUrl: '/images/real/award_congressional.png'
+  },
+  {
+    id: 'cs-7',
+    title: 'Racial & Identity Profiling Inclusive Training (POST)',
+    category: 'Media & Public Policy',
+    clientType: 'Commission on Peace Officer Standards & Training (POST), CA',
+    challenge: 'Required subject-matter consulting to build equitable, accurate curriculum addressing racial and gender identity profiling across California law enforcement.',
+    solution: 'Served in an expert consulting capacity creating inclusive Peace Officers Training curricula for the State of California.',
+    outcomeSummary: 'Expert consulting role in creating inclusive Peace Officers Training for the State of California.',
+    metrics: [
+      { label: 'Agency', value: 'CA POST' },
+      { label: 'Focus', value: 'Public Safety' },
+      { label: 'Reach', value: 'Statewide CA' }
+    ],
+    imageUrl: '/images/real/community_empowerment.jpg'
+  },
+  {
+    id: 'cs-8',
+    title: 'LGBTQ+ Representation in Streaming Media (PRIDE)',
+    category: 'Media & Public Policy',
+    clientType: 'HULU, Los Angeles, CA',
+    challenge: 'Ensuring authentic, non-performative LGBTQ+ representation across flagship PRIDE programming and talent engagement.',
+    solution: 'Provided editorial and cultural advisory recommendations for PRIDE segments featuring LGBTQ+ actors and stories.',
+    outcomeSummary: 'Provided authentic editorial recommendations for Hulu PRIDE segments featuring LGBTQ+ actors.',
+    metrics: [
+      { label: 'Partner', value: 'Hulu LA' },
+      { label: 'Domain', value: 'Media & Film' },
+      { label: 'Campaign', value: 'PRIDE Equity' }
+    ],
+    imageUrl: '/images/real/celia_official_speaker.jpg'
   }
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
   {
     id: 'blog-1',
-    slug: 'humanizing-healthcare-trans-patients',
-    title: 'Humanizing Healthcare: Beyond the Checkbox for Trans & Gender-Expansive Patients',
+    slug: 'sogi-erasure',
+    title: 'SOGI Data Erasure: Why LGBTQ+ Data & Protections Matter More Than Ever',
     category: 'Health Equity',
-    date: 'February 18, 2026',
-    readTime: '6 min read',
-    excerpt: 'Why standard medical intake forms, clinical trial criteria, and EHR systems continue to misgender patients — and how healthcare leaders can build truly affirming care pathways.',
+    date: 'January 31, 2025',
+    readTime: '4 min read',
+    excerpt: 'The dangerous erasure of LGBTQ+ Sexual Orientation and Gender Identity (SOGI) data and protections across healthcare systems and public agencies — and what ethical leaders must do.',
     content: [
-      'In healthcare, true equity is never about checking an administrative box. When a transgender or gender-diverse individual enters a hospital, clinic, or clinical trial site, their dignity depends on every point of contact — from the initial digital intake portal and reception desk to the triage nurse and treating physician.',
-      'Historically, electronic health record (EHR) systems have enforced binary sex-assigned-at-birth fields without room for chosen names, pronouns, anatomical inventories, or lived experience. The clinical and emotional consequence is pervasive mistrust and delayed care.',
-      'At Rebekon Consulting, we work directly with medical providers, payors, and clinical researchers to redesign both the systems and the human interactions. Affirming care reduces mortality, enhances clinical trial retention, and restores faith in medicine.'
+      'When Sexual Orientation and Gender Identity (SOGI) metrics are removed from health surveys, clinical trials, and federal registries, entire communities become statistically invisible — and what goes unmeasured goes unfunded and untreated.',
+      'In healthcare and biomedical AI, omitting SOGI and intersectional demographic variables compromises Real World Data (RWD) accuracy, creating dangerous blind spots in diagnostics, drug safety, and mental health intervention.',
+      'At Rebekon Consulting LLC, we advise healthcare providers, payors, biopharma R&D teams, and enterprise IT architects on preserving ethical, privacy-first SOGI data governance so every patient is counted with dignity.'
     ],
-    tags: ['Health Equity', 'Transgender Care', 'Clinical Trials', 'BioPharma']
+    tags: ['SOGI Data', 'Health Equity', 'Clinical Trials', 'AI Data Integrity'],
+    sourceUrl: 'https://www.rebekon.com/post/sogi-erasure'
   },
   {
     id: 'blog-2',
-    slug: 'bathroom-to-the-boardroom-meaning',
-    title: 'From the Bathroom to the Boardroom: What Genuine Inclusion Looks Like in 2026',
-    category: 'DEI',
-    date: 'January 24, 2026',
-    readTime: '5 min read',
-    excerpt: 'Inclusion cannot exist only at 30,000 feet in corporate mission statements if frontline employees fear basic day-to-day safety and dignity.',
+    slug: 'ai-diversity-health-equity-intersections',
+    title: 'Transforming AI/ML for Equity: Eliminating Algorithmic Bias & Hallucinations',
+    category: 'AI & Technology',
+    date: 'February 12, 2026',
+    readTime: '6 min read',
+    excerpt: 'How to integrate Artificial Intelligence and Machine Learning in ways that respect human diversity, eliminate bias toward marginalized communities, and minimize costly clinical and HR hallucinations.',
     content: [
-      '"From the Bathroom to the Boardroom" is not merely a catchy slogan. It is a fundamental truth born out of 25+ years in Fortune 100 enterprise environments and lived experience as a trans woman of color.',
-      'If an employee must walk across three office buildings just to find a safe, gender-affirming restroom, all the corporate keynote speeches in the world become performative.',
-      'To build a culture of belonging, organizations must align their structural infrastructure, IT identity systems, insurance benefits, and executive governance. When dignity is guaranteed at the most basic level, innovation and loyalty naturally follow.'
+      'Artificial intelligence is reshaping healthcare diagnostics, clinical trial patient matching, and enterprise talent acquisition. Yet models trained on skewed historical datasets inevitably inherit and amplify exclusion.',
+      'Strategic AI Planning and Execution means uniting engineering rigor with lived human context — auditing training pipelines for intersectional blind spots, evaluating clinical terminology, and embedding human-in-the-loop accountability.',
+      'Helping organizations thrive in the age of AI with diverse teams means regaining lasting business value by focusing on human value.'
     ],
-    tags: ['Workplace Inclusion', 'Executive Leadership', 'Culture', 'HR Policy']
+    tags: ['Strategic AI Planning', 'AI/ML Bias', 'Healthcare Ecosystem', 'Enterprise IT']
   },
   {
     id: 'blog-3',
-    slug: 'ai-diversity-health-equity-intersections',
-    title: 'AI in Clinical Research: Navigating Algorithmic Bias and Minority Health Equity',
-    category: 'AI & Technology',
-    date: 'December 12, 2025',
-    readTime: '7 min read',
-    excerpt: 'As artificial intelligence and machine learning automate clinical trial matching and patient diagnostics, who ensures that marginalized communities are not erased?',
+    slug: 'bathroom-to-boardroom',
+    title: 'From the Bathroom to the Boardroom: True Inclusion Across People, Processes & IT',
+    category: 'DEI',
+    date: 'November 17, 2024',
+    readTime: '5 min read',
+    excerpt: 'Why genuine organizational inclusion must bridge everyday physical safety, chosen-name HR/IT architecture, and executive boardroom accountability.',
     content: [
-      'Artificial intelligence is advancing at unprecedented velocity across healthcare and life sciences. From automated diagnostic models to predictive clinical trial patient recruitment, algorithms are making decisions that directly dictate human survival.',
-      'Yet AI models are trained on historical data. If historical data excluded racial, gender, and sexual minorities, the AI will systematically replicate and accelerate those exclusions.',
-      'Building for the future requires combining technological sophistication with human lived experience. Organizations must audit datasets for intersectional gaps and involve diverse clinical consultants from the inception of model design.'
+      '"From the Bathroom to the Boardroom" is born out of 25+ years inside Fortune 100 environments and lived experience as an Asian-Indian transgender woman.',
+      'If an employee or job seeker navigates broken background check workflows, deadnaming HRIS databases, or unsafe facility access, surface-level Pride branding cannot sustain trust.',
+      'Using Rebekon’s Behavioral, Structural, and Operational assessment framework, organizations build resilient environments where every employee can innovate authentically.'
     ],
-    tags: ['Artificial Intelligence', 'Algorithmic Bias', 'Health Equity', 'Clinical Research']
+    tags: ['Bathroom to Boardroom', 'TGI Guidelines', 'Workplace DEIB', 'Leadership'],
+    sourceUrl: 'https://www.rebekon.com/post/bathroom-to-boardroom'
+  },
+  {
+    id: 'blog-4',
+    slug: 'transgender-misunderstanding',
+    title: 'Navigating Misunderstandings & Advancing Trans-Affirming Healthcare Ecosystems',
+    category: 'Trans Advocacy',
+    date: 'January 31, 2025',
+    readTime: '7 min read',
+    excerpt: 'Addressing societal, cultural, and systemic misconceptions facing transgender and gender-expansive individuals across the 4Ps of Healthcare.',
+    content: [
+      'Transgender and gender-diverse people are frequently misunderstood due to converging cultural, clinical, and institutional gaps.',
+      'Across the 4Ps of Healthcare — Providers, Payors, Pharmaceuticals, and Policymakers — factual education grounded in science and lived humanity dismantles fear and saves lives.',
+      'Through keynotes, clinical workshops, and transition policy consulting, Rebekon Consulting turns misunderstanding into actionable institutional allyship.'
+    ],
+    tags: ['4Ps of Healthcare', 'Transgender Care', 'Cultural Competency', 'Advisory'],
+    sourceUrl: 'https://www.rebekon.com/post/transgender-misunderstanding'
   }
 ];

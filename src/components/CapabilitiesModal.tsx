@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { X, Download, FileText, CheckCircle2, ShieldCheck, Building, Award, Phone, Mail, MapPin, Check } from 'lucide-react';
-import { SITE_CONFIG, CERTIFICATIONS, NAICS_CODES, SERVICES_INCLUDE } from '../data/siteData';
+import React, { useState, useEffect } from 'react';
+import { X, Download, FileText, Check } from 'lucide-react';
+import { CERTIFICATIONS, NAICS_CODES, SITE_CONFIG } from '../data/siteData';
 
 interface CapabilitiesModalProps {
   isOpen: boolean;
@@ -10,63 +10,54 @@ interface CapabilitiesModalProps {
 export const CapabilitiesModal: React.FC<CapabilitiesModalProps> = ({ isOpen, onClose }) => {
   const [downloadSuccess, setDownloadSuccess] = useState(false);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handleDownload = () => {
     const content = `=====================================================
 REBEKON CONSULTING LLC — CAPABILITIES STATEMENT
-"Educate. Engage. Empower."
-"Organizations to be truly inclusive — from the Bathroom to the Boardroom."
+"${SITE_CONFIG.tagline}"
+"${SITE_CONFIG.positioningLine}"
 =====================================================
 
 FOUNDER & PRINCIPAL:
-Celia Sandhya Daniels (she/they)
-Location: Thousand Oaks, California
-Phone: 805 222 0502
-Email: info@rebekon.com
-Website: https://rebekon.com
+${SITE_CONFIG.founder} ${SITE_CONFIG.pronouns}
+Address: ${SITE_CONFIG.address}
+Phone: ${SITE_CONFIG.phoneFormatted}
+Email: ${SITE_CONFIG.email}
+Website: ${SITE_CONFIG.website}
 
 COMPANY PROFILE:
-Founded in 2018 in Thousand Oaks, CA, Rebekon Consulting LLC is a boutique DEI, Health Equity, and Racial & Gender Equity consultancy built on 30+ years of Fortune 100 enterprise consulting experience.
+Founded in ${SITE_CONFIG.foundedYear}, Rebekon Consulting LLC is a certified boutique consultancy specializing in Strategic AI Planning and Execution, Health Equity & Clinical Trials Consultation, and Workplace DEIB from the Bathroom to the Boardroom — built on 30+ years of Fortune 100 enterprise consulting experience.
 
 CORE COMPETENCIES:
-1. Health Equity & Inclusive Clinical Trials
+1. Strategic AI Planning & Execution (Humanizing Business)
+   - Ethical AI/ML integration, bias mitigation & hallucination minimization
+   - Regaining business value by focusing on human value with diverse teams
+
+2. Health Equity & Inclusive Clinical Trials (Humanizing Healthcare)
    - Gender-Affirming Care consultation for LGBTQ+ and intersex patients
-   - Diversity in Clinical Trials protocol design and patient engagement
-   - Market analysis, strategic planning, and implementation support
+   - Diversity in Clinical Trials protocol design, decentralized trials & RWD
+   - SOGI & disability data collection across Providers, Payors, Pharma & Policymakers
 
-2. Workplace Diversity & Inclusion Consulting
+3. Workplace Diversity & Inclusion Consulting (Humanizing Workplace)
    - Behavioral, structural, and operational DEI gap assessments
-   - "From the Bathroom to the Boardroom" end-to-end transformation
-   - People, Processes, and IT strategy alignment
-
-3. Policy & Guidelines
-   - Trans and Gender-diverse employee policies & transition roadmaps
-   - Benefit review, gender-neutral facility guidelines, and self-ID frameworks
-
-4. Trainings & Workshops
-   - ERG, HR, Recruiter, and Executive Allyship workshops
-   - Health equity workshops for clinicians and payors
+   - "From the Bathroom to the Boardroom" People, Processes & IT transformation
+   - Transgender & Gender-Diverse (TGI) policy & transition guidelines
 
 GOVERNMENT & CORPORATE CERTIFICATIONS:
-- NGLCC Certified LGBT Business Enterprise (LGBTBE): 30210
-- California Public Utilities Commission (CPUC) Supplier Diversity: VON 24000841
-- CA/LA SBE (Proprietary): 2034333
-- EBE (Emerging Business Enterprise): 203433
-- VSBE (Very Small Business Enterprise - Harbor): 2034333
-- Dun & Bradstreet D-U-N-S: 010274745
+${CERTIFICATIONS.map((c) => `- ${c.name}: ${c.code}`).join('\n')}
 
 PRIMARY NAICS CODES:
-- 611430: Professional and Management Development Training
-- 541612: Human Resource Consulting Services
-- 541512: Computer Software Consulting Services or Consultants
-- 541611: Administrative Management and General Management Consulting Services
-
-DIFFERENTIATORS:
-- 30+ Years enterprise IT, life sciences, and management consulting experience
-- Recognized Top 10 LGBTQ+ Voice on LinkedIn (US & Canada)
-- Endpoints News Top 20 LGBTQ+ Leaders in Biopharma
-- Member, Syneos Health DEI and Health Equity Advisory Council
+${NAICS_CODES.map((n) => `- ${n.code}: ${n.name}`).join('\n')}
 
 © Rebekon Consulting LLC. All rights reserved.
 `;
@@ -87,99 +78,100 @@ DIFFERENTIATORS:
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1221]/80 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl bg-[#FFFFFF] text-slate-900 rounded-2xl shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-3xl bg-white text-[#0B1221] rounded-lg shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-slate-200 bg-slate-50">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-slate-200 bg-[#F8FAFC]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#EC4899] text-white flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-md bg-[#EB008B] text-white flex items-center justify-center shrink-0">
               <FileText className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0066FF] block font-mono">
-                Official Capability Documentation
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#007BB5] block">
+                Official Procurement Documentation
               </span>
-              <h3 className="font-extrabold text-slate-900 text-lg sm:text-xl">
+              <h3 className="font-bold text-[#0B1221] text-lg sm:text-xl">
                 Rebekon Capabilities Statement
               </h3>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 rounded-md text-slate-400 hover:text-slate-900 hover:bg-slate-200 transition-colors"
+            className="w-9 h-9 rounded-md text-slate-500 hover:text-[#0B1221] hover:bg-slate-200/70 flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Modal Body */}
         <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-xs sm:text-sm text-slate-600">
-          {/* Executive Overview */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <h4 className="font-bold text-slate-900 text-sm mb-1">Company Profile</h4>
+          <div className="p-4 rounded-2xl bg-[#F6F9FC] border border-[#DCE6F2]">
+            <h4 className="font-bold text-[#050C1D] text-sm mb-1">Company Profile</h4>
             <p className="leading-relaxed">
-              Founded in 2018 by Celia Sandhya Daniels, <strong>Rebekon Consulting LLC</strong> is a certified minority-owned consultancy specializing in Health Equity, Transgender Workplace Guidelines, and Clinical Trials protocol optimization.
+              Founded in 2018 by <strong>Celia Sandhya Daniels</strong>, <strong>Rebekon Consulting LLC</strong> is a certified enterprise consultancy specializing in Strategic AI Planning, Health Equity, Clinical Trials Inclusion, and TGI Workplace Policy.
             </p>
           </div>
 
-          {/* Certifications Grid */}
           <div>
-            <h4 className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899] mb-3">
-              Government & Corporate Accreditations
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#F00090] mb-3">
+              Government &amp; Corporate Accreditations
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {CERTIFICATIONS.map((cert) => (
-                <div key={cert.code} className="p-3 rounded-lg border border-slate-200 bg-white flex items-center justify-between">
-                  <span className="font-semibold text-slate-900">{cert.name}</span>
-                  <span className="font-mono text-[11px] font-bold text-[#0066FF]">{cert.code}</span>
+                <div
+                  key={cert.name}
+                  className="p-3 rounded-xl border border-[#DCE6F2] bg-white flex items-center justify-between gap-2"
+                >
+                  <span className="font-semibold text-[#050C1D]">{cert.name}</span>
+                  <span className="font-mono text-[11px] font-bold text-[#0086C4] shrink-0">{cert.code}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* NAICS Codes */}
           <div>
-            <h4 className="text-xs font-extrabold uppercase tracking-widest text-[#0066FF] mb-3">
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#0086C4] mb-3">
               NAICS Classification Codes
             </h4>
             <div className="space-y-1.5">
               {NAICS_CODES.map((item) => (
-                <div key={item.code} className="flex items-center gap-3 p-2.5 rounded bg-slate-50 border border-slate-200 text-xs">
-                  <span className="font-mono font-extrabold text-slate-900 bg-white px-2 py-0.5 rounded border border-slate-200">
+                <div
+                  key={item.code}
+                  className="flex items-center gap-3 p-2.5 rounded-xl bg-[#F6F9FC] border border-[#DCE6F2] text-xs"
+                >
+                  <span className="font-mono font-bold text-[#F00090] bg-white px-2.5 py-0.5 rounded-lg border border-[#DCE6F2]">
                     {item.code}
                   </span>
-                  <span className="text-slate-700">{item.name}</span>
+                  <span className="text-[#050C1D]">{item.name}</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-xs text-slate-500">
+        <div className="px-6 py-4 bg-[#F8FAFC] border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="text-xs text-slate-600">
             {downloadSuccess ? (
-              <span className="text-[#EC4899] font-bold flex items-center gap-1.5">
+              <span className="text-[#EB008B] font-bold flex items-center gap-1.5">
                 <Check className="w-4 h-4" /> Capabilities Statement Downloaded
               </span>
             ) : (
-              <span>Available in ASCII / Print Format</span>
+              <span>Includes Federal NAICS &amp; Supplier Diversity Credentials</span>
             )}
           </div>
 
           <button
             type="button"
             onClick={handleDownload}
-            className="btn-solid-pink text-xs uppercase tracking-wider font-extrabold py-2.5 px-6 shadow-md shadow-[#EC4899]/20 cursor-pointer w-full sm:w-auto"
+            className="btn-pink text-xs cursor-pointer"
           >
-            <Download className="w-4 h-4 mr-1.5" />
             <span>Download Statement</span>
+            <Download className="w-4 h-4" />
           </button>
         </div>
       </div>
