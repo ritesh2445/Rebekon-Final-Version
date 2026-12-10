@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 
-const AUTO_HIDE_MS = 3400;
+const AUTO_HIDE_MS = 2500;
 
 export const Preloader: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -20,6 +20,7 @@ export const Preloader: React.FC = () => {
   const backdropOpacity = useTransform(smoothProgress, [0, 0.85, 1], [0.35, 0.1, 0]);
 
   const triggerOpen = useCallback(() => {
+    window.dispatchEvent(new Event('rebekon:curtain-lifted'));
     rawProgress.set(1);
   }, [rawProgress]);
 
@@ -27,10 +28,12 @@ export const Preloader: React.FC = () => {
   useEffect(() => {
     if (dismissed) return;
     if (prefersReducedMotion) {
+      window.dispatchEvent(new Event('rebekon:curtain-lifted'));
       setDismissed(true);
       return;
     }
     const timer = setTimeout(() => {
+      window.dispatchEvent(new Event('rebekon:curtain-lifted'));
       rawProgress.set(1);
     }, AUTO_HIDE_MS);
     return () => clearTimeout(timer);

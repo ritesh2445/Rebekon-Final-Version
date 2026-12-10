@@ -19,7 +19,7 @@ export const MaskedReveal: React.FC<MaskedRevealProps> = ({
   const inView = useInView(outerRef, { once: true, amount: 0.1 });
 
   return (
-    <div ref={outerRef} className={`overflow-hidden ${className}`}>
+    <div ref={outerRef} className={`overflow-hidden pb-2 -mb-2 ${className}`}>
       <motion.div
         initial={{ y: '100%', opacity: 0 }}
         animate={inView ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0 }}
