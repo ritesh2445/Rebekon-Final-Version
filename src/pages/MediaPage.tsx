@@ -61,7 +61,7 @@ export const MediaPage: React.FC = () => {
               <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-[1.08]">
                 Media &amp; Publications
               </h1>
-              <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+              <p className="text-[#162238] text-base sm:text-lg leading-relaxed max-w-2xl">
                 Listen to “Celia Sandhya Daniels” or “Celia Daniels” on Apple Podcasts, Spotify, Google, Amazon, and YouTube.
               </p>
               <div className="pt-3 flex flex-wrap items-center gap-4">
@@ -90,7 +90,7 @@ export const MediaPage: React.FC = () => {
                 <div>
                   <div className="font-bold text-[#0B1221] text-sm">{SITE_CONFIG.founder}</div>
                   <div className="text-xs text-[#007BB5] font-semibold">Keynote Speaker &amp; Host</div>
-                  <div className="text-[11px] text-slate-500">Syneos Health Advisory Council</div>
+                  <div className="text-[11px] text-[#162238]">Syneos Health Advisory Council</div>
                 </div>
               </div>
             </div>
@@ -129,10 +129,10 @@ export const MediaPage: React.FC = () => {
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
                     {featuredVideo.title}
                   </h2>
-                  <p className="text-sm text-slate-300 leading-relaxed">
+                  <p className="text-sm text-[#E2EEFA] leading-relaxed">
                     {featuredVideo.description}
                   </p>
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-[#007BB5]">
                     Source: <strong className="text-white">{featuredVideo.source}</strong> · {featuredVideo.duration}
                   </div>
                 </div>
@@ -144,7 +144,7 @@ export const MediaPage: React.FC = () => {
               <span className="text-xs font-bold uppercase tracking-wider text-[#0B1221]">
                 Syndicated Podcast Platforms
               </span>
-              <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-slate-600">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-[#162238]">
                 <span className="px-3 py-1 rounded bg-[#F8FAFC] border border-slate-200">Apple Podcasts</span>
                 <span className="px-3 py-1 rounded bg-[#F8FAFC] border border-slate-200">Spotify</span>
                 <span className="px-3 py-1 rounded bg-[#F8FAFC] border border-slate-200">Amazon Music</span>
@@ -177,7 +177,7 @@ export const MediaPage: React.FC = () => {
                   className={`px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
                     filterType === type
                       ? 'bg-[#0B1221] text-white border-[#0B1221]'
-                      : 'bg-white text-slate-600 border-slate-200 hover:border-[#009FE3]'
+                      : 'bg-white text-[#162238] border-slate-200 hover:border-[#009FE3]'
                   }`}
                 >
                   {type}
@@ -211,18 +211,18 @@ export const MediaPage: React.FC = () => {
                   <div className="p-6">
                     <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider mb-2">
                       <span className="text-[#EB008B]">{item.type}</span>
-                      {item.duration && <span className="text-slate-500 tabular-nums">{item.duration}</span>}
+                      {item.duration && <span className="text-[#162238] tabular-nums">{item.duration}</span>}
                     </div>
                     <h3 className="text-base font-extrabold text-[#0B1221] line-clamp-2 mb-2 group-hover:text-[#007BB5] transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                    <p className="text-xs text-[#162238] line-clamp-3 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-6 pb-5 text-[11px] font-semibold text-slate-500">
+                <div className="px-6 pb-5 text-[11px] font-semibold text-[#162238]">
                   {item.source}
                 </div>
               </div>
@@ -249,7 +249,7 @@ export const MediaPage: React.FC = () => {
                     {press.type} · {press.publication}
                   </span>
                   <h3 className="text-lg font-extrabold text-[#0B1221] mb-2">{press.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                  <p className="text-sm text-[#162238] leading-relaxed mb-5">
                     {press.description}
                   </p>
                 </div>

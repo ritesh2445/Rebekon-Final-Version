@@ -87,7 +87,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ pillar, index }) => {
         </h3>
 
         {/* Description */}
-        <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+        <p className="text-[#162238] text-sm sm:text-base leading-relaxed mb-6">
           {pillar.description}
         </p>
       </div>
@@ -97,7 +97,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ pillar, index }) => {
         {isExternal ? (
           <a
             href={pillar.link}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 group-hover:text-[#007AFF] transition-colors"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0B1221] group-hover:text-[#007AFF] transition-colors"
           >
             <span>{pillar.ctaText}</span>
             <div className="w-6 h-6 rounded-full bg-white/80 border border-slate-200/60 flex items-center justify-center group-hover:bg-[#007AFF] group-hover:text-white transition-all">
@@ -107,7 +107,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ pillar, index }) => {
         ) : (
           <Link
             to={pillar.link}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 group-hover:text-[#007AFF] transition-colors"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0B1221] group-hover:text-[#007AFF] transition-colors"
           >
             <span>{pillar.ctaText}</span>
             <div className="w-6 h-6 rounded-full bg-white/80 border border-slate-200/60 flex items-center justify-center group-hover:bg-[#007AFF] group-hover:text-white transition-all">

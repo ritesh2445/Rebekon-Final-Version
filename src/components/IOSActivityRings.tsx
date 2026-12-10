@@ -90,12 +90,12 @@ export const IOSActivityRings: React.FC = () => {
             </div>
           </div>
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Apple Activity Metrics</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#007BB5]">Apple Activity Metrics</h4>
             <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Rebekon Executive Telemetry</h3>
           </div>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/80 border border-slate-200/80 text-slate-700 shadow-2xs">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/80 border border-slate-200/80 text-[#162238] shadow-2xs">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span>Verified Track Record</span>
         </div>
@@ -220,13 +220,13 @@ export const IOSActivityRings: React.FC = () => {
               <span className="text-2xl font-black text-slate-900 tracking-tight">
                 {activeMetric.stat}
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#007BB5]">
                 {activeMetric.label}
               </span>
             </div>
           </div>
 
-          <p className="text-[11px] text-slate-500 font-medium text-center mt-3">
+          <p className="text-[11px] text-[#162238] font-medium text-center mt-3">
             Tap or hover metric cards to inspect ring progress
           </p>
         </div>
@@ -262,7 +262,7 @@ export const IOSActivityRings: React.FC = () => {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-base font-bold text-slate-900">{metric.stat}</span>
-                        <span className="text-xs font-semibold text-slate-600">{metric.label}</span>
+                        <span className="text-xs font-semibold text-[#162238]">{metric.label}</span>
                         <span 
                           className="text-[10px] font-bold px-2 py-0.5 rounded-full"
                           style={{
@@ -273,7 +273,7 @@ export const IOSActivityRings: React.FC = () => {
                           {metric.badge}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-500 mt-1 line-clamp-2">
+                      <p className="text-xs text-[#162238] mt-1 line-clamp-2">
                         {metric.description}
                       </p>
                     </div>

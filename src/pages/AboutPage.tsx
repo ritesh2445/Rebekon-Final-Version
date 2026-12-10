@@ -36,7 +36,7 @@ export const AboutPage: React.FC = () => {
               </div>
               <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-[1.08]">
                 {SITE_CONFIG.founder}{' '}
-                <span className="text-xl sm:text-2xl text-slate-500 font-normal">
+                <span className="text-xl sm:text-2xl text-[#162238] font-normal">
                   {SITE_CONFIG.pronouns}
                 </span>
               </h1>
@@ -44,7 +44,7 @@ export const AboutPage: React.FC = () => {
                 Entrepreneur · Keynote Speaker · Health Equity Strategist · DEI Champion
               </p>
 
-              <div className="space-y-4 text-base text-slate-600 leading-relaxed">
+              <div className="space-y-4 text-base text-[#162238] leading-relaxed">
                 <p>
                   Celia Sandhya Daniels is an entrepreneur, motivational speaker, DEI champion, blogger, composer, musician, photographer, hiker, and filmmaker residing in Southern California with her family. She is an Asian Indian who identifies as gender non-binary, trans femme.
                 </p>
@@ -98,7 +98,7 @@ export const AboutPage: React.FC = () => {
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1221]">
                   2024 Diversity Spotlight Award
                 </h2>
-                <p className="text-base text-slate-600 leading-relaxed">
+                <p className="text-base text-[#162238] leading-relaxed">
                   Presented to Celia Sandhya Daniels by a Member of the United States Congress alongside Diversity Collective in recognition of exemplary dedication uplifting the LGBTQ+ and transgender community.
                 </p>
                 <div className="flex items-center gap-2 text-xs font-bold text-[#0B1221]">
@@ -119,10 +119,10 @@ export const AboutPage: React.FC = () => {
                 <h2 className="text-3xl font-extrabold text-[#0B1221]">
                   25–30+ Years Fortune 100 Consulting &amp; Computer Science
                 </h2>
-                <p className="text-base text-slate-600 leading-relaxed">
+                <p className="text-base text-[#162238] leading-relaxed">
                   Celia holds Bachelor’s and Master’s degrees in Computer Science and has spearheaded media, healthcare, and life sciences engagements for Fortune 100 leaders including <strong>Amgen, Genentech, UnitedHealth, BlueCross, and Americhoice</strong>.
                 </p>
-                <p className="text-base text-slate-600 leading-relaxed">
+                <p className="text-base text-[#162238] leading-relaxed">
                   As a senior regional executive at <strong>IQVIA, Capgemini, Cognizant, and Dun &amp; Bradstreet</strong>, she led global cross-functional teams delivering enterprise IT strategies while building bridges across Legal, ERGs, DEI Councils, HR, IT, and C-Suite leadership.
                 </p>
               </div>

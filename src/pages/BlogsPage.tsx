@@ -32,7 +32,7 @@ export const BlogsPage: React.FC = () => {
               <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-[1.08]">
                 Executive Insights &amp; Blogs
               </h1>
-              <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
+              <p className="text-[#162238] text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
                 Articles by {SITE_CONFIG.founder} on SOGI data erasure, AI/ML bias mitigation, health equity, and Bathroom-to-Boardroom DEIB.
               </p>
             </div>
@@ -47,7 +47,7 @@ export const BlogsPage: React.FC = () => {
                 <div>
                   <div className="font-bold text-[#0B1221] text-sm">{SITE_CONFIG.founder}</div>
                   <div className="text-xs text-[#007BB5] font-semibold">Author &amp; Strategist</div>
-                  <div className="text-[11px] text-slate-500">LinkedIn Top LGBTQ+ Voice</div>
+                  <div className="text-[11px] text-[#162238]">LinkedIn Top LGBTQ+ Voice</div>
                 </div>
               </div>
             </div>
@@ -73,7 +73,7 @@ export const BlogsPage: React.FC = () => {
                 className={`px-4 py-2 rounded-md text-xs font-bold border transition-all cursor-pointer ${
                   selectedCategory === cat.id
                     ? 'bg-[#0B1221] text-white border-[#0B1221]'
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-[#009FE3]'
+                    : 'bg-white text-[#162238] border-slate-200 hover:border-[#009FE3]'
                 }`}
               >
                 {cat.label}
@@ -90,7 +90,7 @@ export const BlogsPage: React.FC = () => {
                     <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#FDF2F8] text-[#EB008B]">
                       Featured · {filteredPosts[0].category}
                     </span>
-                    <span className="text-xs text-slate-500 flex items-center gap-1.5 font-medium">
+                    <span className="text-xs text-[#162238] flex items-center gap-1.5 font-medium">
                       <Clock className="w-3.5 h-3.5 text-[#007BB5]" />
                       {filteredPosts[0].readTime}
                     </span>
@@ -100,13 +100,13 @@ export const BlogsPage: React.FC = () => {
                     {filteredPosts[0].title}
                   </h3>
 
-                  <p className="text-base text-slate-600 leading-relaxed mb-6">
+                  <p className="text-base text-[#162238] leading-relaxed mb-6">
                     {filteredPosts[0].excerpt}
                   </p>
                 </div>
 
                 <div className="pt-5 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-xs text-slate-500 flex items-center gap-1.5">
+                  <span className="text-xs text-[#162238] flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5" />
                     {filteredPosts[0].date}
                   </span>
@@ -131,25 +131,25 @@ export const BlogsPage: React.FC = () => {
                       onClick={() => setReadingPost(post)}
                       className="py-6 group cursor-pointer flex items-start gap-5"
                     >
-                      <span className="text-xl font-extrabold font-mono text-slate-300 group-hover:text-[#EB008B] transition-colors pt-0.5">
+                      <span className="text-xl font-extrabold font-mono text-[#E2EEFA] group-hover:text-[#EB008B] transition-colors pt-0.5">
                         {String(idx + 2).padStart(2, '0')}
                       </span>
                       <div className="flex-1 space-y-2">
                         <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-wider">
                           <span className="text-[#007BB5]">{post.category}</span>
-                          <span className="text-slate-300">·</span>
-                          <span className="text-slate-500">{post.date}</span>
-                          <span className="text-slate-300">·</span>
-                          <span className="text-slate-500">{post.readTime}</span>
+                          <span className="text-[#E2EEFA]">·</span>
+                          <span className="text-[#162238]">{post.date}</span>
+                          <span className="text-[#E2EEFA]">·</span>
+                          <span className="text-[#162238]">{post.readTime}</span>
                         </div>
                         <h3 className="text-lg font-extrabold text-[#0B1221] group-hover:text-[#EB008B] transition-colors leading-snug">
                           {post.title}
                         </h3>
-                        <p className="text-sm text-slate-600 leading-relaxed line-clamp-2">
+                        <p className="text-sm text-[#162238] leading-relaxed line-clamp-2">
                           {post.excerpt}
                         </p>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#EB008B] shrink-0 mt-1" />
+                      <ArrowRight className="w-4 h-4 text-[#007BB5] group-hover:text-[#EB008B] shrink-0 mt-1" />
                     </article>
                   ))}
                 </div>
@@ -185,7 +185,7 @@ export const BlogsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setReadingPost(null)}
-                  className="w-8 h-8 rounded text-slate-500 hover:text-[#0B1221] hover:bg-slate-200/70 flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 rounded text-[#162238] hover:text-[#0B1221] hover:bg-slate-200/70 flex items-center justify-center cursor-pointer"
                   aria-label="Close article"
                 >
                   <X className="w-4 h-4" />
@@ -197,11 +197,11 @@ export const BlogsPage: React.FC = () => {
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1221] leading-tight">
                 {readingPost.title}
               </h2>
-              <div className="text-xs text-slate-500">
+              <div className="text-xs text-[#162238]">
                 By <strong className="text-[#0B1221]">{SITE_CONFIG.founder}</strong> · {readingPost.readTime}
               </div>
 
-              <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed pt-2">
+              <div className="space-y-4 text-sm sm:text-base text-[#162238] leading-relaxed pt-2">
                 {readingPost.content.map((para, i) => (
                   <p key={i}>{para}</p>
                 ))}

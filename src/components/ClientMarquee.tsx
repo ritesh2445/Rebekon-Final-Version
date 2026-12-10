@@ -29,10 +29,10 @@ export const ClientMarquee: React.FC = () => {
               />
             </div>
             <div className="border-l border-white/10 pl-3">
-              <div className="font-bold text-xs sm:text-sm text-slate-200 tracking-tight whitespace-nowrap group-hover:text-[#007AFF] transition-colors">
+              <div className="font-bold text-xs sm:text-sm text-[#E2EEFA] tracking-tight whitespace-nowrap group-hover:text-[#007AFF] transition-colors">
                 {item.name}
               </div>
-              <div className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+              <div className="text-[10px] text-[#007BB5] font-semibold uppercase tracking-wider">
                 {item.category}
               </div>
             </div>

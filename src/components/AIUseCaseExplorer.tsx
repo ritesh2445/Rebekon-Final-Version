@@ -145,11 +145,11 @@ export const AIUseCaseExplorer: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
               Configure Your Advisory &amp; AI Strategy Scope
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              Select your practice domain, industry sector, and priority deliverables to prepare a tailored consultation brief for Celia Sandhya Daniels.
+            <p className="mt-3 text-sm sm:text-base text-[#E2EEFA] leading-relaxed">
+              Select your domain, sector, and deliverables to build a consultation brief.
             </p>
           </div>
-          <div className="text-xs font-mono uppercase tracking-widest text-slate-400">
+          <div className="text-xs font-mono uppercase tracking-widest text-[#009FE3]">
             Instant Scope Brief · Export Ready
           </div>
         </div>
@@ -160,7 +160,7 @@ export const AIUseCaseExplorer: React.FC = () => {
           <div className="lg:col-span-7 p-6 sm:p-10 space-y-8 border-b lg:border-b-0 lg:border-r border-slate-200">
             {/* Step 1: Domain */}
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#162238] mb-3">
                 1. Practice Domain
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -189,7 +189,7 @@ export const AIUseCaseExplorer: React.FC = () => {
 
             {/* Step 2: Sector */}
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#162238] mb-3">
                 2. Industry Sector
               </div>
               <div className="flex flex-wrap gap-2">
@@ -203,7 +203,7 @@ export const AIUseCaseExplorer: React.FC = () => {
                       className={`px-3.5 py-2 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
                         active
                           ? 'bg-[#009FE3] text-white border-[#009FE3]'
-                          : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
+                          : 'bg-white text-[#162238] border-slate-200 hover:border-slate-400'
                       }`}
                     >
                       {sec.label}
@@ -215,7 +215,7 @@ export const AIUseCaseExplorer: React.FC = () => {
 
             {/* Step 3: Deliverables */}
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#162238] mb-3">
                 3. Priority Deliverables
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -229,7 +229,7 @@ export const AIUseCaseExplorer: React.FC = () => {
                       className={`flex items-start gap-3 p-3.5 rounded-lg border text-left transition-colors cursor-pointer ${
                         selected
                           ? 'bg-[#FFF5FA] border-[#EB008B] text-[#0B1221]'
-                          : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'
+                          : 'bg-white border-slate-200 text-[#162238] hover:border-slate-300'
                       }`}
                     >
                       <span
@@ -256,25 +256,25 @@ export const AIUseCaseExplorer: React.FC = () => {
                 <span className="text-xs font-bold uppercase tracking-wider text-[#009FE3]">
                   Consultation Brief
                 </span>
-                <span className="text-xs text-slate-400 font-medium">
+                <span className="text-xs text-[#009FE3] font-medium">
                   {selectedDeliverables.length} Selected
                 </span>
               </div>
 
               <div>
-                <div className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                <div className="text-[11px] uppercase tracking-wider text-[#009FE3] font-semibold">
                   Recommended Track
                 </div>
                 <h3 className="text-xl font-bold text-white mt-1">
                   {currentDomain.engagementTrack}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mt-2">
+                <p className="text-xs sm:text-sm text-[#E2EEFA] leading-relaxed mt-2">
                   {currentDomain.summary}
                 </p>
               </div>
 
               <div className="pt-4 border-t border-white/10">
-                <div className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                <div className="text-[11px] uppercase tracking-wider text-[#009FE3] font-semibold">
                   Sector Alignment
                 </div>
                 <div className="text-sm font-semibold text-white mt-1">
@@ -283,7 +283,7 @@ export const AIUseCaseExplorer: React.FC = () => {
               </div>
 
               <div className="pt-4 border-t border-white/10">
-                <div className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                <div className="text-[11px] uppercase tracking-wider text-[#009FE3] font-semibold">
                   Recommended Workshop
                 </div>
                 <div className="text-xs sm:text-sm font-semibold text-[#EB008B] mt-1 leading-snug">

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, useScroll, useSpring } from 'framer-motion';
-import { ChevronDown, Menu, X, Phone, Search } from 'lucide-react';
+import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
+import { ChevronDown, Menu, X, Search, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteData';
 import CommandSearch from './CommandSearch';
 
@@ -25,6 +25,9 @@ export const Navbar: React.FC = () => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setSearchOpen((prev) => !prev);
+      } else if (e.key === 'Escape') {
+        setServicesDropdownOpen(false);
+        setMobileMenuOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -54,30 +57,39 @@ export const Navbar: React.FC = () => {
 
   const practiceAreas = [
     {
-      title: 'Practice Overview & Strategic AI',
+      title: 'Strategic AI Planning',
       path: '/services',
-      desc: 'Educate · Engage · Empower framework & AI planning'
+      desc: 'AI governance, bias mitigation & Educate · Engage · Empower',
     },
     {
       title: 'Health Equity & Clinical Trials',
       path: '/healthcare',
-      desc: '4Ps of Healthcare, SOGI data & inclusive R&D'
+      desc: '4Ps of Healthcare, SOGI data & inclusive R&D',
     },
     {
       title: 'Workplace DEIB Consulting',
       path: '/deib',
-      desc: 'Bathroom-to-Boardroom People, Processes & IT'
+      desc: 'Bathroom-to-Boardroom People, Processes & IT',
     },
     {
       title: 'Workshops & Keynotes',
       path: '/topics',
-      desc: 'AI/ML equity, allyship & executive speaking'
+      desc: 'AI/ML equity, allyship & executive speaking',
     },
     {
       title: 'TGI Policy & Guidelines',
       path: '/policies',
-      desc: 'Transition toolkits, restroom access & HR compliance'
-    }
+      desc: 'Transition toolkits, restroom access & HR compliance',
+    },
+  ];
+
+  const navLinks = [
+    { label: 'Home', path: '/' },
+    { label: 'About', path: '/about' },
+    { label: 'Case Studies', path: '/case-studies' },
+    { label: 'Media', path: '/media' },
+    { label: 'Insights', path: '/blogs' },
+    { label: 'Contact', path: '/contact' },
   ];
 
   const isCurrent = (path: string) => {
@@ -95,234 +107,249 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-200 bg-[#F1F4F8]/95 backdrop-blur-md border-b ${
-        isScrolled ? 'border-slate-300/80 shadow-xs' : 'border-slate-200/80'
-      }`}
-    >
-      {/* Thin top dual-color brand bar */}
-      <div className="h-[3px] w-full bg-gradient-to-r from-[#009FE3] via-[#009FE3] to-[#EB008B]" />
-
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-18 flex items-center justify-between gap-6">
-        {/* 1. LEFT: OFFICIAL REBEKON LOGO */}
-        <Link
-          to="/"
-          className="inline-flex items-center gap-3 shrink-0 focus:outline-none"
-          aria-label={SITE_CONFIG.companyName}
-        >
-          <img
-            src="/images/real/rebekon_emblem.png"
-            alt="Rebekon Consulting LLC"
-            className="h-9 w-9 object-contain"
-          />
-          <div className="flex flex-col leading-none">
-            <span className="text-[16px] font-extrabold tracking-tight text-[#0B1221]">
-              Rebekon
-            </span>
-            <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-[#007BB5] mt-0.5">
-              Consulting LLC
-            </span>
-          </div>
-        </Link>
-
-        {/* 2. CENTER: CLEAN ARCHITECTURAL NAV */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-[#F5F6F8]/92 backdrop-blur-xl border-b ${
+          isScrolled ? 'border-[#0B1221]/15' : 'border-[#0B1221]/8'
+        }`}
+      >
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-[74px] flex items-center justify-between gap-6">
+          {/* 1. LEFT: CRISP LOGO */}
           <Link
             to="/"
-            className={`text-[13px] font-semibold transition-colors whitespace-nowrap ${
-              isCurrent('/') ? 'text-[#EB008B]' : 'text-slate-600 hover:text-[#0B1221]'
-            }`}
+            className="inline-flex items-center gap-3 shrink-0 focus:outline-none group"
+            aria-label={SITE_CONFIG.companyName}
           >
-            Home
+            <img
+              src="/images/real/rebekon_emblem.png"
+              alt="Rebekon Consulting LLC"
+              className="h-8 w-8 object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+            />
+            <span className="text-[16px] font-extrabold tracking-tight text-[#0B1221]">
+              REBEKON
+            </span>
           </Link>
 
-          <Link
-            to="/about"
-            className={`text-[13px] font-semibold transition-colors whitespace-nowrap ${
-              isCurrent('/about') ? 'text-[#EB008B]' : 'text-slate-600 hover:text-[#0B1221]'
-            }`}
-          >
-            About
-          </Link>
+          {/* 2. CENTER: CLEAN ARCHITECTURAL NAVIGATION (NO PILL CLUTTER) */}
+          <nav className="hidden lg:flex items-center gap-7">
+            {navLinks.slice(0, 2).map((item) => {
+              const active = isCurrent(item.path);
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`relative py-2 text-[13px] font-bold tracking-tight transition-colors whitespace-nowrap ${
+                    active ? 'text-[#0B1221]' : 'text-[#162238] hover:text-[#EB008B]'
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active-line"
+                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                      className="absolute bottom-0 inset-x-0 h-[2px] bg-[#EB008B]"
+                    />
+                  )}
+                </Link>
+              );
+            })}
 
-          <div className="relative" ref={dropdownRef}>
-            <button
-              type="button"
-              onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
-              className={`flex items-center gap-1 text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                isServiceActive ? 'text-[#EB008B]' : 'text-slate-600 hover:text-[#0B1221]'
-              }`}
-              aria-expanded={servicesDropdownOpen}
-            >
-              <span>Practice Areas</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                  servicesDropdownOpen ? 'rotate-180 text-[#EB008B]' : 'text-slate-400'
-                }`}
-              />
-            </button>
-
-            {servicesDropdownOpen && (
-              <div className="absolute top-full left-0 mt-3 w-80 bg-white border border-slate-200 rounded-lg shadow-xl p-2 z-50">
-                <div className="px-3 py-2 border-b border-slate-100 mb-1">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                    Advisory &amp; Practice Areas
-                  </span>
-                </div>
-                <div className="space-y-0.5">
-                  {practiceAreas.map((item) => (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      onClick={() => setServicesDropdownOpen(false)}
-                      className="block px-3 py-2.5 rounded-md hover:bg-slate-50 transition-colors group"
-                    >
-                      <div className="text-xs font-bold text-[#0B1221] group-hover:text-[#007BB5]">
-                        {item.title}
-                      </div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">
-                        {item.desc}
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          <Link
-            to="/case-studies"
-            className={`text-[13px] font-semibold transition-colors whitespace-nowrap ${
-              isCurrent('/case-studies') ? 'text-[#EB008B]' : 'text-slate-600 hover:text-[#0B1221]'
-            }`}
-          >
-            Case Studies
-          </Link>
-
-          <Link
-            to="/media"
-            className={`text-[13px] font-semibold transition-colors whitespace-nowrap ${
-              isCurrent('/media') ? 'text-[#EB008B]' : 'text-slate-600 hover:text-[#0B1221]'
-            }`}
-          >
-            Media
-          </Link>
-
-          <Link
-            to="/blogs"
-            className={`text-[13px] font-semibold transition-colors whitespace-nowrap ${
-              isCurrent('/blogs') ? 'text-[#EB008B]' : 'text-slate-600 hover:text-[#0B1221]'
-            }`}
-          >
-            Insights
-          </Link>
-
-          <Link
-            to="/contact"
-            className={`text-[13px] font-semibold transition-colors whitespace-nowrap ${
-              isCurrent('/contact') ? 'text-[#EB008B]' : 'text-slate-600 hover:text-[#0B1221]'
-            }`}
-          >
-            Contact
-          </Link>
-        </nav>
-
-        {/* 3. RIGHT: SEARCH + DIRECT PHONE + BOOK CTA */}
-        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            aria-label="Search Rebekon directory"
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-slate-200 bg-[#F8FAFC] hover:border-[#009FE3] text-xs font-semibold text-slate-600 hover:text-[#0B1221] transition-colors cursor-pointer"
-          >
-            <Search className="w-3.5 h-3.5 text-[#007BB5]" />
-            <span className="hidden sm:inline">Search</span>
-            <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white border border-slate-200 rounded text-slate-400">
-              ⌘K
-            </kbd>
-          </button>
-
-          <a
-            href="tel:8052220502"
-            className="hidden xl:inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-[#007BB5] transition-colors whitespace-nowrap"
-          >
-            <Phone className="w-3.5 h-3.5 text-[#009FE3]" />
-            <span>{SITE_CONFIG.phoneFormatted}</span>
-          </a>
-
-          <Link
-            to="/book-online"
-            className="bg-[#EB008B] hover:bg-[#C70074] text-white text-xs font-semibold py-2.5 px-5 rounded-[6px] transition-colors whitespace-nowrap"
-          >
-            Book Consultation
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-md border border-slate-200 text-[#0B1221] hover:bg-slate-50 transition-colors cursor-pointer"
-            aria-label="Toggle navigation menu"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* MOBILE MENU */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-slate-200 px-5 py-5 space-y-4 shadow-lg">
-          <div className="grid grid-cols-2 gap-2">
-            {[
-              { label: 'Home', to: '/' },
-              { label: 'About Celia', to: '/about' },
-              { label: 'Services & AI', to: '/services' },
-              { label: 'Healthcare', to: '/healthcare' },
-              { label: 'DEIB Advisory', to: '/deib' },
-              { label: 'Workshops', to: '/topics' },
-              { label: 'TGI Policies', to: '/policies' },
-              { label: 'Case Studies', to: '/case-studies' },
-              { label: 'Media', to: '/media' },
-              { label: 'Resources', to: '/resources' },
-              { label: 'Insights', to: '/blogs' },
-              { label: 'Contact', to: '/contact' }
-            ].map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`px-3 py-2 rounded-md text-xs font-semibold ${
-                  isCurrent(item.to)
-                    ? 'bg-[#EB008B] text-white'
-                    : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
+            {/* Practice Areas Dropdown */}
+            <div ref={dropdownRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setServicesDropdownOpen((v) => !v)}
+                aria-expanded={servicesDropdownOpen}
+                className={`relative inline-flex items-center gap-1.5 py-2 text-[13px] font-bold tracking-tight transition-colors whitespace-nowrap cursor-pointer ${
+                  isServiceActive || servicesDropdownOpen
+                    ? 'text-[#0B1221]'
+                    : 'text-[#162238] hover:text-[#EB008B]'
                 }`}
               >
-                {item.label}
-              </Link>
-            ))}
-          </div>
+                <span>Practice Areas</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    servicesDropdownOpen ? 'rotate-180 text-[#EB008B]' : ''
+                  }`}
+                />
+                {(isServiceActive || servicesDropdownOpen) && (
+                  <motion.span
+                    layoutId="nav-active-line"
+                    transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                    className="absolute bottom-0 inset-x-0 h-[2px] bg-[#EB008B]"
+                  />
+                )}
+              </button>
 
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-            <a href="tel:8052220502" className="text-xs font-semibold text-[#007BB5]">
-              {SITE_CONFIG.phoneFormatted}
-            </a>
+              <AnimatePresence>
+                {servicesDropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[600px] bg-[#F5F6F8] border border-[#0B1221]/15 shadow-2xl overflow-hidden grid grid-cols-12"
+                  >
+                    <div className="col-span-7 p-4 divide-y divide-[#0B1221]/8">
+                      {practiceAreas.map((area) => (
+                        <Link
+                          key={area.path}
+                          to={area.path}
+                          onClick={() => setServicesDropdownOpen(false)}
+                          className="group block py-3 px-2 hover:pl-3 transition-all"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="text-[13px] font-extrabold text-[#0B1221] group-hover:text-[#EB008B] transition-colors">
+                              {area.title}
+                            </span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-[#007BB5] group-hover:text-[#EB008B]" />
+                          </div>
+                          <div className="text-[11px] font-medium text-[#162238] mt-0.5">
+                            {area.desc}
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+
+                    <div className="col-span-5 bg-[#0B1221] text-white p-6 flex flex-col justify-between">
+                      <div className="space-y-3">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#009FE3] block">
+                          Direct Advisory
+                        </span>
+                        <h4 className="font-serif-editorial italic text-lg text-white leading-snug">
+                          From the Bathroom to the Boardroom.
+                        </h4>
+                        <p className="text-xs text-[#E2EEFA] leading-relaxed">
+                          Work directly with Celia Sandhya Daniels on Strategic AI, Health Equity, and Workplace DEIB.
+                        </p>
+                      </div>
+                      <Link
+                        to="/book-online"
+                        onClick={() => setServicesDropdownOpen(false)}
+                        className="btn-pink w-full justify-center text-xs mt-6"
+                      >
+                        <span>Book Briefing</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {navLinks.slice(2).map((item) => {
+              const active = isCurrent(item.path);
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`relative py-2 text-[13px] font-bold tracking-tight transition-colors whitespace-nowrap ${
+                    active ? 'text-[#0B1221]' : 'text-[#162238] hover:text-[#EB008B]'
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active-line"
+                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                      className="absolute bottom-0 inset-x-0 h-[2px] bg-[#EB008B]"
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* 3. RIGHT: MINIMAL SEARCH + CRISP BOOK CTA */}
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search Rebekon directory"
+              className="inline-flex items-center gap-2 px-3 py-2 text-xs font-bold text-[#0B1221] hover:text-[#007BB5] transition-colors cursor-pointer"
+            >
+              <Search className="w-4 h-4" />
+              <span className="hidden sm:inline">Search</span>
+            </button>
+
             <Link
               to="/book-online"
-              onClick={() => setMobileMenuOpen(false)}
-              className="bg-[#EB008B] text-white text-xs font-semibold py-2 px-4 rounded-md"
+              className="hidden sm:inline-flex group items-center gap-2 bg-[#0B1221] hover:bg-[#EB008B] text-white text-xs font-bold py-2.5 px-5 transition-colors whitespace-nowrap"
             >
-              Book Consultation
+              <span>Book Consultation</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2 text-[#0B1221] hover:text-[#EB008B] transition-colors cursor-pointer"
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
-      )}
-      {/* Scroll Progress Hairline */}
-      <motion.div
-        style={{ scaleX }}
-        className="h-[2px] w-full origin-left bg-gradient-to-r from-[#009FE3] to-[#EB008B]"
-      />
-    </header>
-    <CommandSearch isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
-  </>
+
+        {/* MOBILE MENU */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="lg:hidden bg-[#F5F6F8] border-t border-[#0B1221]/12 px-6 py-5 space-y-4 overflow-hidden"
+            >
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { label: 'Home', path: '/' },
+                  { label: 'About', path: '/about' },
+                  { label: 'Services & AI', path: '/services' },
+                  { label: 'Healthcare', path: '/healthcare' },
+                  { label: 'Workplace DEIB', path: '/deib' },
+                  { label: 'Workshops', path: '/topics' },
+                  { label: 'TGI Policies', path: '/policies' },
+                  { label: 'Case Studies', path: '/case-studies' },
+                  { label: 'Media', path: '/media' },
+                  { label: 'Insights', path: '/blogs' },
+                  { label: 'Resources', path: '/resources' },
+                  { label: 'Contact', path: '/contact' },
+                ].map((link) => (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`py-2.5 px-3 text-xs font-extrabold border-b border-[#0B1221]/10 ${
+                      isCurrent(link.path) ? 'text-[#EB008B]' : 'text-[#0B1221]'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+              <div className="pt-2 flex items-center justify-between">
+                <a href="tel:8052220502" className="text-xs font-extrabold text-[#007BB5]">
+                  {SITE_CONFIG.phoneFormatted}
+                </a>
+                <Link
+                  to="/book-online"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="bg-[#EB008B] text-white text-xs font-bold py-2 px-4"
+                >
+                  Book Consultation
+                </Link>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Scroll Progress Hairline */}
+        <motion.div
+          style={{ scaleX }}
+          className="h-[2px] w-full origin-left bg-gradient-to-r from-[#009FE3] to-[#EB008B]"
+        />
+      </header>
+      <CommandSearch isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+    </>
   );
 };
 

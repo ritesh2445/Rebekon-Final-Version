@@ -97,7 +97,7 @@ export const ReadinessCheck: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0B1221]">
               Organizational AI &amp; Equity Readiness Pulse
             </h2>
-            <p className="mt-3 text-base text-slate-600">
+            <p className="mt-3 text-base text-[#162238]">
               Benchmark your organization across four core Rebekon pillars to visualize gaps and identify your highest-leverage advisory focus.
             </p>
           </div>
@@ -118,12 +118,12 @@ export const ReadinessCheck: React.FC = () => {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1 max-w-md">
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-mono font-bold text-slate-400">
+                        <span className="text-[11px] font-mono font-bold text-[#007BB5]">
                           0{idx + 1}
                         </span>
                         <span className="text-sm font-extrabold text-[#0B1221]">{dim.label}</span>
                       </div>
-                      <p className="text-xs text-slate-600 leading-relaxed">{dim.question}</p>
+                      <p className="text-xs text-[#162238] leading-relaxed">{dim.question}</p>
                     </div>
 
                     <div className="flex items-center gap-1 shrink-0 bg-[#E7ECF2] p-1 rounded-lg border border-slate-300/60">
@@ -139,7 +139,7 @@ export const ReadinessCheck: React.FC = () => {
                                 ? isPink
                                   ? 'bg-[#EB008B] text-white shadow-xs'
                                   : 'bg-[#009FE3] text-white shadow-xs'
-                                : 'text-slate-600 hover:text-[#0B1221]'
+                                : 'text-[#162238] hover:text-[#0B1221]'
                             }`}
                           >
                             {lvl.label}
@@ -158,7 +158,7 @@ export const ReadinessCheck: React.FC = () => {
             <div className="space-y-6">
               <div className="flex items-center justify-between border-b border-white/10 pb-5">
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                  <div className="text-xs font-bold uppercase tracking-widest text-[#E2EEFA]">
                     Readiness Index
                   </div>
                   <div className={`text-sm font-bold mt-1 ${tier.color}`}>{tier.name}</div>
@@ -192,6 +192,8 @@ export const ReadinessCheck: React.FC = () => {
 
                   {/* Animated Score Polygon */}
                   <motion.polygon
+                    points={polygonPoints}
+                    initial={{ points: polygonPoints }}
                     animate={{ points: polygonPoints }}
                     transition={{ type: 'spring', stiffness: 140, damping: 18 }}
                     fill="rgba(235, 0, 139, 0.22)"
@@ -201,16 +203,16 @@ export const ReadinessCheck: React.FC = () => {
                   />
 
                   {/* Axis Labels */}
-                  <text x={cx} y={cy - maxR - 12} textAnchor="middle" className="fill-slate-300 text-[10px] font-bold uppercase tracking-wider">
+                  <text x={cx} y={cy - maxR - 12} textAnchor="middle" className="fill-[#E2EEFA] text-[10px] font-bold uppercase tracking-wider">
                     AI Gov
                   </text>
-                  <text x={cx + maxR + 10} y={cy + 3} textAnchor="start" className="fill-slate-300 text-[10px] font-bold uppercase tracking-wider">
+                  <text x={cx + maxR + 10} y={cy + 3} textAnchor="start" className="fill-[#E2EEFA] text-[10px] font-bold uppercase tracking-wider">
                     Health
                   </text>
-                  <text x={cx} y={cy + maxR + 18} textAnchor="middle" className="fill-slate-300 text-[10px] font-bold uppercase tracking-wider">
+                  <text x={cx} y={cy + maxR + 18} textAnchor="middle" className="fill-[#E2EEFA] text-[10px] font-bold uppercase tracking-wider">
                     TGI Policy
                   </text>
-                  <text x={cx - maxR - 10} y={cy + 3} textAnchor="end" className="fill-slate-300 text-[10px] font-bold uppercase tracking-wider">
+                  <text x={cx - maxR - 10} y={cy + 3} textAnchor="end" className="fill-[#E2EEFA] text-[10px] font-bold uppercase tracking-wider">
                     Leaders
                   </text>
                 </svg>
@@ -221,7 +223,7 @@ export const ReadinessCheck: React.FC = () => {
                   Priority Focus Area
                 </div>
                 <div className="text-base font-extrabold text-white">{lowestDim.label}</div>
-                <div className="flex items-start gap-2 text-xs text-slate-300 pt-1">
+                <div className="flex items-start gap-2 text-xs text-[#E2EEFA] pt-1">
                   <CheckCircle2 className="w-4 h-4 text-[#009FE3] shrink-0 mt-0.5" />
                   <span>Recommended engagement: {lowestDim.recommendation}</span>
                 </div>

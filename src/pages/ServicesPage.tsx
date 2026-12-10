@@ -23,7 +23,7 @@ export const ServicesPage: React.FC = () => {
               <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-[1.08]">
                 Our Practice &amp; Services
               </h1>
-              <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
+              <p className="text-[#162238] text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
                 Transforming organizations to be truly inclusive from the Bathroom to the Boardroom — uniting Strategic AI Planning, Health Equity Consultation, and Enterprise DEIB.
               </p>
             </div>
@@ -64,7 +64,7 @@ export const ServicesPage: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B1221] mb-3">
               Educate. Engage. Empower.
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#162238] leading-relaxed">
               Interactive phased consulting architecture moving teams from foundational awareness to measurable structural equity.
             </p>
           </div>
@@ -86,7 +86,7 @@ export const ServicesPage: React.FC = () => {
                   <div className="flex items-center justify-between mb-3">
                     <span
                       className={`text-[11px] font-bold tracking-wider px-2.5 py-0.5 rounded ${
-                        isActive ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-600'
+                        isActive ? 'bg-white/15 text-white' : 'bg-slate-100 text-[#162238]'
                       }`}
                     >
                       Phase {step.stepNumber}
@@ -128,7 +128,7 @@ export const ServicesPage: React.FC = () => {
                   <span className="w-6 h-6 rounded-full bg-[#EB008B] text-white flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3.5 h-3.5" />
                   </span>
-                  <p className="text-sm text-slate-700 leading-relaxed">{b}</p>
+                  <p className="text-sm text-[#162238] leading-relaxed">{b}</p>
                 </div>
               ))}
             </div>
@@ -148,7 +148,7 @@ export const ServicesPage: React.FC = () => {
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B1221]">
                 Strategic AI Planning &amp; Execution
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed">
+              <p className="text-base text-[#162238] leading-relaxed">
                 Looking to develop your business in the age of AI? Rebekon helps executive leadership align AI/ML deployment with diverse teams—mitigating algorithmic bias, minimizing hallucinations, and ensuring human dignity remains central to business value.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
@@ -192,7 +192,7 @@ export const ServicesPage: React.FC = () => {
             </div>
             <ul className="space-y-3 mt-5">
               {SERVICES_INCLUDE.healthcare.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-sm text-slate-600 leading-relaxed">
+                <li key={idx} className="flex items-start gap-3 text-sm text-[#162238] leading-relaxed">
                   <Check className="w-4 h-4 text-[#007BB5] shrink-0 mt-1" />
                   <span>{item}</span>
                 </li>
@@ -218,7 +218,7 @@ export const ServicesPage: React.FC = () => {
             </div>
             <ul className="space-y-3 mt-5">
               {SERVICES_INCLUDE.workplace.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-sm text-slate-600 leading-relaxed">
+                <li key={idx} className="flex items-start gap-3 text-sm text-[#162238] leading-relaxed">
                   <Check className="w-4 h-4 text-[#EB008B] shrink-0 mt-1" />
                   <span>{item}</span>
                 </li>

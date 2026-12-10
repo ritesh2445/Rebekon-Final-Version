@@ -53,7 +53,7 @@ export const CertificationsMarquee: React.FC<CertificationsMarqueeProps> = ({
                 <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#007AFF] bg-[#007AFF]/15 px-2 py-0.5 rounded-md border border-[#007AFF]/30 whitespace-nowrap">
                   {cert.code}
                 </span>
-                <span className="text-[10px] text-slate-400 whitespace-nowrap hidden sm:inline">
+                <span className="text-[10px] text-[#007BB5] whitespace-nowrap hidden sm:inline">
                   {cert.issuer}
                 </span>
               </div>

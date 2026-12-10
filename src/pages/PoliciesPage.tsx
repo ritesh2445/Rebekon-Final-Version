@@ -59,7 +59,7 @@ export const PoliciesPage: React.FC = () => {
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-[1.08]">
               Policy &amp; Transition Guidelines
             </h1>
-            <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
+            <p className="text-[#162238] text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
               Does your organization have current policies and transition guidelines for the TGI (Trans, Gender-Expansive, and Intersex) community? Based on current research and terminology, we help move the needle with confidence.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-8">
@@ -99,7 +99,7 @@ export const PoliciesPage: React.FC = () => {
                   <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B1221] mb-5">
                     {sec.title}
                   </h2>
-                  <ul className="space-y-3 text-sm text-slate-600">
+                  <ul className="space-y-3 text-sm text-[#162238]">
                     {sec.items.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <Check

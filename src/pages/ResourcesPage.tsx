@@ -49,7 +49,7 @@ export const ResourcesPage: React.FC = () => {
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-[1.08]">
               Resources &amp; Community Support
             </h1>
-            <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
+            <p className="text-[#162238] text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
               Curated crisis lifelines, transgender advocacy directories, workplace toolkits, and economic empowerment resources curated by Celia Sandhya Daniels.
             </p>
             <div className="pt-8 flex flex-wrap items-center gap-4">
@@ -108,7 +108,7 @@ export const ResourcesPage: React.FC = () => {
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="text-xl font-extrabold text-[#0B1221] mb-3">{program.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                  <p className="text-sm text-[#162238] leading-relaxed mb-6">
                     {program.description}
                   </p>
                 </div>

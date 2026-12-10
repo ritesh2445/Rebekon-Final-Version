@@ -106,7 +106,7 @@ export const BookOnlinePage: React.FC = () => {
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221]">
             Schedule a Consultation
           </h1>
-          <p className="text-slate-600 text-base sm:text-lg mt-3 max-w-2xl mx-auto">
+          <p className="text-[#162238] text-base sm:text-lg mt-3 max-w-2xl mx-auto">
             Book a 30-minute strategic consultation directly with {SITE_CONFIG.founder} for AI Planning, Health Equity, or Workplace DEIB.
           </p>
         </div>
@@ -123,7 +123,7 @@ export const BookOnlinePage: React.FC = () => {
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1221]">
                 Consultation Request Received
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#162238] leading-relaxed">
                 Thank you, <strong>{fullName}</strong> ({organization}). Your request for{' '}
                 <strong>{selectedService}</strong> on <strong>{selectedDate}</strong> at{' '}
                 <strong>{selectedTime}</strong> has been logged. We will confirm via <strong>{email}</strong>.
@@ -160,12 +160,12 @@ export const BookOnlinePage: React.FC = () => {
                         >
                           <div>
                             <div className="font-bold text-sm">{srv.title}</div>
-                            <div className={`text-xs mt-0.5 ${active ? 'text-slate-300' : 'text-slate-500'}`}>
+                            <div className={`text-xs mt-0.5 ${active ? 'text-[#E2EEFA]' : 'text-[#162238]'}`}>
                               {srv.subtitle}
                             </div>
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
-                            <span className={`text-[11px] font-medium flex items-center gap-1 ${active ? 'text-[#009FE3]' : 'text-slate-500'}`}>
+                            <span className={`text-[11px] font-medium flex items-center gap-1 ${active ? 'text-[#009FE3]' : 'text-[#162238]'}`}>
                               <Clock className="w-3 h-3" />
                               30m
                             </span>
@@ -179,7 +179,7 @@ export const BookOnlinePage: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#162238] mb-1.5">
                       2. Preferred Date
                     </label>
                     <input
@@ -190,7 +190,7 @@ export const BookOnlinePage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#162238] mb-1.5">
                       3. Time Slot (PST)
                     </label>
                     <select
@@ -213,7 +213,7 @@ export const BookOnlinePage: React.FC = () => {
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-600 mb-1">Full Name *</label>
+                      <label className="block text-xs font-semibold text-[#162238] mb-1">Full Name *</label>
                       <input
                         type="text"
                         value={fullName}
@@ -224,7 +224,7 @@ export const BookOnlinePage: React.FC = () => {
                       {errors.fullName && <p className="text-xs text-[#EB008B] mt-1">{errors.fullName}</p>}
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-600 mb-1">Work Email *</label>
+                      <label className="block text-xs font-semibold text-[#162238] mb-1">Work Email *</label>
                       <input
                         type="email"
                         value={email}
@@ -237,7 +237,7 @@ export const BookOnlinePage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Organization *</label>
+                    <label className="block text-xs font-semibold text-[#162238] mb-1">Organization *</label>
                     <input
                       type="text"
                       value={organization}
@@ -249,7 +249,7 @@ export const BookOnlinePage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Consultation Notes (Optional)</label>
+                    <label className="block text-xs font-semibold text-[#162238] mb-1">Consultation Notes (Optional)</label>
                     <textarea
                       rows={3}
                       value={notes}
@@ -274,15 +274,15 @@ export const BookOnlinePage: React.FC = () => {
                   </div>
                   <div className="space-y-2.5 text-sm">
                     <div className="flex justify-between py-2 border-b border-white/10">
-                      <span className="text-slate-400">Session</span>
+                      <span className="text-[#007BB5]">Session</span>
                       <span className="font-bold text-right">{selectedService}</span>
                     </div>
                     <div className="flex justify-between py-2 border-b border-white/10">
-                      <span className="text-slate-400">Date</span>
+                      <span className="text-[#007BB5]">Date</span>
                       <span className="font-bold">{selectedDate}</span>
                     </div>
                     <div className="flex justify-between py-2 border-b border-white/10">
-                      <span className="text-slate-400">Time</span>
+                      <span className="text-[#007BB5]">Time</span>
                       <span className="font-bold text-[#EB008B]">{selectedTime}</span>
                     </div>
                   </div>

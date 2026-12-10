@@ -173,7 +173,7 @@ export const IOSInfographicsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Pill Badge & Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full ios-glass-pill text-xs font-semibold text-slate-800 mb-4 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full ios-glass-pill text-xs font-semibold text-[#0B1221] mb-4 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-[#EC4899] animate-ping" />
             <span className="ios-pink-blue-text font-bold uppercase tracking-wider">
               Measurable Transformation Matrix
@@ -185,7 +185,7 @@ export const IOSInfographicsSection: React.FC = () => {
             <span className="ios-pink-blue-text">Proven Across Industries.</span>
           </h2>
 
-          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+          <p className="mt-4 text-base sm:text-lg text-[#162238] leading-relaxed font-normal">
             Real organizational transformation requires verified metrics, systemic policy reform, and accountable execution. Explore how Rebekon elevates benchmarks.
           </p>
         </div>
@@ -204,7 +204,7 @@ export const IOSInfographicsSection: React.FC = () => {
                   className={`flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap ${
                     isSelected
                       ? 'bg-white text-slate-900 shadow-md scale-102 border border-slate-100'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                      : 'text-[#162238] hover:text-slate-900 hover:bg-white/50'
                   }`}
                 >
                   <TabIcon 
@@ -241,7 +241,7 @@ export const IOSInfographicsSection: React.FC = () => {
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
                 {activeTab.headline}
               </h3>
-              <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-3xl leading-relaxed">
+              <p className="text-sm sm:text-base text-[#162238] mt-2 max-w-3xl leading-relaxed">
                 {activeTab.subheadline}
               </p>
             </div>
@@ -264,7 +264,7 @@ export const IOSInfographicsSection: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    <span className="text-xs font-semibold text-[#162238] uppercase tracking-wider">
                       Metric 0{idx + 1}
                     </span>
                     <span 
@@ -283,7 +283,7 @@ export const IOSInfographicsSection: React.FC = () => {
                     {metric.label}
                   </h4>
 
-                  <p className="text-xs text-slate-500 mb-4 leading-relaxed">
+                  <p className="text-xs text-[#162238] mb-4 leading-relaxed">
                     {metric.caption}
                   </p>
                 </div>
@@ -292,7 +292,7 @@ export const IOSInfographicsSection: React.FC = () => {
                 <div className="space-y-3 pt-3 border-t border-slate-100">
                   {/* Before */}
                   <div>
-                    <div className="flex justify-between text-[11px] font-medium text-slate-400 mb-1">
+                    <div className="flex justify-between text-[11px] font-medium text-[#007BB5] mb-1">
                       <span>Industry Baseline</span>
                       <span>{metric.beforeVal}{metric.unit}</span>
                     </div>
@@ -331,13 +331,13 @@ export const IOSInfographicsSection: React.FC = () => {
           {/* Bottom Certified Highlights Pill Bar */}
           <div className="pt-6 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#162238] uppercase tracking-wider">
                 Strategic Assurance:
               </span>
               {activeTab.keyHighlights.map((highlight, hIdx) => (
                 <div 
                   key={hIdx}
-                  className="inline-flex items-center gap-1.5 text-xs text-slate-700 bg-white/80 px-3 py-1.5 rounded-full border border-slate-200/60"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#162238] bg-white/80 px-3 py-1.5 rounded-full border border-slate-200/60"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                   <span>{highlight}</span>
@@ -345,7 +345,7 @@ export const IOSInfographicsSection: React.FC = () => {
               ))}
             </div>
 
-            <div className="text-[11px] text-slate-400 font-medium">
+            <div className="text-[11px] text-[#007BB5] font-medium">
               Data compiled from real enterprise & clinical consulting engagements (2018–2025)
             </div>
           </div>

@@ -56,7 +56,7 @@ export const ContactPage: React.FC = () => {
               <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221]">
                 Let’s Connect
               </h1>
-              <p className="text-slate-600 text-base sm:text-lg mt-3 leading-relaxed">
+              <p className="text-[#162238] text-base sm:text-lg mt-3 leading-relaxed">
                 Reach out for capability briefings, Strategic AI Planning, RFP submissions, and confidential consultations.
               </p>
             </div>
@@ -86,7 +86,7 @@ export const ContactPage: React.FC = () => {
                 <h2 className="text-2xl font-extrabold text-[#0B1221]">
                   Inquiry Received
                 </h2>
-                <p className="text-sm text-slate-600 max-w-md mx-auto">
+                <p className="text-sm text-[#162238] max-w-md mx-auto">
                   Thank you, <strong>{name}</strong>. We have logged your inquiry regarding{' '}
                   <strong>{interestArea}</strong> and will respond to <strong>{email}</strong> shortly.
                 </p>
@@ -104,14 +104,14 @@ export const ContactPage: React.FC = () => {
                   <h2 className="font-extrabold text-2xl text-[#0B1221] mb-1">
                     Send a Confidential Inquiry
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#162238]">
                     We look forward to partnering with your organization. Complete the details below.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Your Name *</label>
+                    <label className="block text-xs font-semibold text-[#162238] mb-1">Your Name *</label>
                     <input
                       type="text"
                       value={name}
@@ -122,7 +122,7 @@ export const ContactPage: React.FC = () => {
                     {errors.name && <p className="text-xs text-[#EB008B] mt-1">{errors.name}</p>}
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Organization *</label>
+                    <label className="block text-xs font-semibold text-[#162238] mb-1">Organization *</label>
                     <input
                       type="text"
                       value={organization}
@@ -136,7 +136,7 @@ export const ContactPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Work Email *</label>
+                    <label className="block text-xs font-semibold text-[#162238] mb-1">Work Email *</label>
                     <input
                       type="email"
                       value={email}
@@ -147,7 +147,7 @@ export const ContactPage: React.FC = () => {
                     {errors.email && <p className="text-xs text-[#EB008B] mt-1">{errors.email}</p>}
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Phone (Optional)</label>
+                    <label className="block text-xs font-semibold text-[#162238] mb-1">Phone (Optional)</label>
                     <input
                       type="tel"
                       value={phone}
@@ -159,7 +159,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Area of Interest</label>
+                  <label className="block text-xs font-semibold text-[#162238] mb-1">Area of Interest</label>
                   <select
                     value={interestArea}
                     onChange={(e) => setInterestArea(e.target.value)}
@@ -175,7 +175,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Message *</label>
+                  <label className="block text-xs font-semibold text-[#162238] mb-1">Message *</label>
                   <textarea
                     rows={4}
                     value={message}
@@ -203,7 +203,7 @@ export const ContactPage: React.FC = () => {
               <h3 className="text-xl font-extrabold text-white">
                 {SITE_CONFIG.companyName}
               </h3>
-              <div className="space-y-4 text-sm text-slate-300">
+              <div className="space-y-4 text-sm text-[#E2EEFA]">
                 <a
                   href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, '')}`}
                   className="flex items-start gap-3 hover:text-white transition-colors"
@@ -236,7 +236,7 @@ export const ContactPage: React.FC = () => {
                       <Check className="w-3.5 h-3.5 text-[#007BB5]" />
                       {c.name}
                     </span>
-                    <span className="font-mono text-slate-500">{c.code}</span>
+                    <span className="font-mono text-[#162238]">{c.code}</span>
                   </div>
                 ))}
               </div>

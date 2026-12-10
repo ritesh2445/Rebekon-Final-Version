@@ -102,14 +102,14 @@ ${NAICS_CODES.map((n) => `- ${n.code}: ${n.name}`).join('\n')}
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-md text-slate-500 hover:text-[#0B1221] hover:bg-slate-200/70 flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-md text-[#162238] hover:text-[#0B1221] hover:bg-slate-200/70 flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-xs sm:text-sm text-slate-600">
+        <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-xs sm:text-sm text-[#162238]">
           <div className="p-4 rounded-2xl bg-[#F6F9FC] border border-[#DCE6F2]">
             <h4 className="font-bold text-[#050C1D] text-sm mb-1">Company Profile</h4>
             <p className="leading-relaxed">
@@ -155,7 +155,7 @@ ${NAICS_CODES.map((n) => `- ${n.code}: ${n.name}`).join('\n')}
         </div>
 
         <div className="px-6 py-4 bg-[#F8FAFC] border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-xs text-slate-600">
+          <div className="text-xs text-[#162238]">
             {downloadSuccess ? (
               <span className="text-[#EB008B] font-bold flex items-center gap-1.5">
                 <Check className="w-4 h-4" /> Capabilities Statement Downloaded

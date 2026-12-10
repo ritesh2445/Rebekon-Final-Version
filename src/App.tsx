@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Preloader } from './components/Preloader';
+import { SmoothScroll } from './components/SmoothScroll';
 
 import { HomePage } from './pages/HomePage';
 
@@ -32,10 +33,11 @@ export const App: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <Router>
         <ScrollToTop />
+        <SmoothScroll />
         <Preloader />
         <div className="min-h-screen flex flex-col bg-[#EEF2F6] text-[#0B1221] relative">
           <Navbar />
-          <main className="flex-grow">
+          <main className="flex-grow pt-[77px]">
             <Suspense fallback={<PageLoader />}>
               <Routes>
                 <Route path="/" element={<HomePage />} />

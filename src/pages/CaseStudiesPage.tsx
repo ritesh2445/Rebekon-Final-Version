@@ -32,7 +32,7 @@ export const CaseStudiesPage: React.FC = () => {
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-[1.08]">
               Enterprise Case Studies
             </h1>
-            <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
+            <p className="text-[#162238] text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
               Verified transformations across SoCal Biotechnology, National Law Firms, California Energy &amp; Power, Clinical Facilities, California POST, California Endowment, and Hulu LA.
             </p>
           </div>
@@ -51,7 +51,7 @@ export const CaseStudiesPage: React.FC = () => {
                 className={`px-4 py-2 rounded-md text-xs font-bold border transition-all cursor-pointer ${
                   selectedCategory === cat.id
                     ? 'bg-[#0B1221] text-white border-[#0B1221]'
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-[#009FE3]'
+                    : 'bg-white text-[#162238] border-slate-200 hover:border-[#009FE3]'
                 }`}
               >
                 {cat.label}
@@ -91,7 +91,7 @@ export const CaseStudiesPage: React.FC = () => {
                     {study.title}
                   </h3>
 
-                  <div className="space-y-3 text-xs text-slate-600 mb-5">
+                  <div className="space-y-3 text-xs text-[#162238] mb-5">
                     <div>
                       <strong className="text-[#0B1221] block mb-0.5 uppercase tracking-wider text-[10px]">
                         Challenge
@@ -112,7 +112,7 @@ export const CaseStudiesPage: React.FC = () => {
                     {study.metrics.map((m) => (
                       <div key={m.label} className="bg-[#F8FAFC] p-2 rounded border border-slate-200/70">
                         <div className="text-xs font-extrabold text-[#0B1221]">{m.value}</div>
-                        <div className="text-[10px] text-slate-500 leading-tight">{m.label}</div>
+                        <div className="text-[10px] text-[#162238] leading-tight">{m.label}</div>
                       </div>
                     ))}
                   </div>

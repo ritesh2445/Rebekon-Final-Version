@@ -67,7 +67,7 @@ export const HealthcarePage: React.FC = () => {
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-[1.08]">
               Influencing the Healthcare Ecosystem
             </h1>
-            <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
+            <p className="text-[#162238] text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
               Addressing healthcare disparities facing Racial, Sexual, Gender minorities, and people with disabilities — through inclusive clinical trials, SOGI &amp; disability data strategy, and affirming clinical training.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-8">
@@ -111,7 +111,7 @@ export const HealthcarePage: React.FC = () => {
                       <span className="w-6 h-6 rounded-full bg-[#009FE3] text-white flex items-center justify-center shrink-0 mt-0.5">
                         <Check className="w-3.5 h-3.5" />
                       </span>
-                      <p className="text-sm text-slate-700 leading-relaxed">{item}</p>
+                      <p className="text-sm text-[#162238] leading-relaxed">{item}</p>
                     </div>
                   ))}
                 </div>
@@ -140,11 +140,11 @@ export const HealthcarePage: React.FC = () => {
                   idx % 2 === 0 ? 'border-t-[#EB008B]' : 'border-t-[#009FE3]'
                 }`}
               >
-                <div className="text-xs font-bold font-mono text-slate-400 mb-3">
+                <div className="text-xs font-bold font-mono text-[#007BB5] mb-3">
                   PILLAR {p.num}
                 </div>
                 <h3 className="text-lg font-extrabold text-[#0B1221] mb-2.5">{p.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{p.desc}</p>
+                <p className="text-sm text-[#162238] leading-relaxed">{p.desc}</p>
               </div>
             ))}
           </div>
@@ -162,7 +162,7 @@ export const HealthcarePage: React.FC = () => {
                 </h3>
                 <ul className="space-y-3">
                   {track.bullets.map((b, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-sm text-slate-600 leading-relaxed">
+                    <li key={i} className="flex items-start gap-2.5 text-sm text-[#162238] leading-relaxed">
                       <Check className="w-4 h-4 text-[#EB008B] shrink-0 mt-1" />
                       <span>{b}</span>
                     </li>

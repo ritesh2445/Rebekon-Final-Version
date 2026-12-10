@@ -17,7 +17,7 @@ export const DeibPage: React.FC = () => {
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-[1.08]">
               Humanizing Workplace from the Bathroom to the Boardroom
             </h1>
-            <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
+            <p className="text-[#162238] text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
               We combine market insights, current trends, and your organization’s behavioral, structural, and operational model to transform People, Processes, and IT strategies into an inclusive company.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-8">
@@ -43,7 +43,7 @@ export const DeibPage: React.FC = () => {
             <h2 className="text-3xl font-extrabold text-[#0B1221] tracking-tight">
               Behavioral, Structural &amp; Operational Assessments
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#162238] leading-relaxed">
               Our methodology examines every layer of organizational culture to uncover hidden gaps and deliver an actionable roadmap across People, Processes, and IT:
             </p>
 
@@ -75,21 +75,21 @@ export const DeibPage: React.FC = () => {
             <div className="space-y-4">
               <div className="p-4 rounded-lg bg-white/5 border border-white/10">
                 <strong className="text-[#009FE3] text-sm block font-bold mb-1">1. People</strong>
-                <span className="text-xs text-slate-300 leading-relaxed block">
+                <span className="text-xs text-[#E2EEFA] leading-relaxed block">
                   Psychological safety, executive allyship, Pride 365 culture, and empowering ERGs.
                 </span>
               </div>
 
               <div className="p-4 rounded-lg bg-white/5 border border-white/10">
                 <strong className="text-[#EB008B] text-sm block font-bold mb-1">2. Processes</strong>
-                <span className="text-xs text-slate-300 leading-relaxed block">
+                <span className="text-xs text-[#E2EEFA] leading-relaxed block">
                   TGI Transition Guidelines, restroom &amp; locker room dignity, inclusive recruiting, and affirming benefits.
                 </span>
               </div>
 
               <div className="p-4 rounded-lg bg-white/5 border border-white/10">
                 <strong className="text-[#009FE3] text-sm block font-bold mb-1">3. IT Strategies</strong>
-                <span className="text-xs text-slate-300 leading-relaxed block">
+                <span className="text-xs text-[#E2EEFA] leading-relaxed block">
                   Global Self-ID, chosen-name &amp; pronoun alignment across HRIS, badges, email aliases, and AI/ML models.
                 </span>
               </div>

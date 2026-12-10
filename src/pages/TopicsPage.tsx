@@ -23,7 +23,7 @@ export const TopicsPage: React.FC = () => {
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B1221] leading-[1.08]">
               Workshops, Masterclasses &amp; Keynotes
             </h1>
-            <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
+            <p className="text-[#162238] text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
               Featuring our most-requested talks on AI/ML equity, eliminating hallucinations, the 4Ps of Healthcare, and transforming workplaces from the Bathroom to the Boardroom.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-8">
@@ -51,7 +51,7 @@ export const TopicsPage: React.FC = () => {
                 className={`px-4 py-2 rounded-md text-xs font-bold border transition-all cursor-pointer ${
                   filter === c
                     ? 'bg-[#0B1221] text-white border-[#0B1221]'
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-[#009FE3]'
+                    : 'bg-white text-[#162238] border-slate-200 hover:border-[#009FE3]'
                 }`}
               >
                 {c}
@@ -85,13 +85,13 @@ export const TopicsPage: React.FC = () => {
                     {topic.title}
                   </h3>
 
-                  <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                  <p className="text-sm text-[#162238] leading-relaxed mb-5">
                     {topic.description}
                   </p>
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 space-y-4">
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs text-[#162238]">
                     <span className="font-bold text-[#0B1221] uppercase tracking-wider block mb-0.5">
                       Target Audience
                     </span>

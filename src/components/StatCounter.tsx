@@ -37,10 +37,10 @@ export const StatCounter: React.FC<StatCounterProps> = ({ value, label, subtext 
       <div className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl brand-gradient-text tracking-tight mb-2 shrink-0">
         {value}
       </div>
-      <div className="font-semibold text-slate-800 text-xs sm:text-sm leading-snug min-h-[2.5rem] flex items-center justify-center">
+      <div className="font-semibold text-[#0B1221] text-xs sm:text-sm leading-snug min-h-[2.5rem] flex items-center justify-center">
         {label}
       </div>
-      <div className="text-[11px] sm:text-xs text-slate-500 mt-1 min-h-[2.25rem] flex items-center justify-center max-w-[190px] mx-auto leading-tight">
+      <div className="text-[11px] sm:text-xs text-[#162238] mt-1 min-h-[2.25rem] flex items-center justify-center max-w-[190px] mx-auto leading-tight">
         {subtext || ''}
       </div>
     </div>
