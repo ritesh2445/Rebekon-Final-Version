@@ -30,7 +30,7 @@ import { MaskedReveal, AnimatedStatValue } from '../components/MotionPrimitives'
 export function HomePage() {
   const [selectedVideo, setSelectedVideo] = useState<MediaItem | null>(null);
   const [activePillarIdx, setActivePillarIdx] = useState(0);
-  const [activeMediaIdx, setActiveMediaIdx] = useState(0);
+  const [activeMediaIdx, setActiveMediaIdx] = useState(1);
   const [readingPost, setReadingPost] = useState<BlogPost | null>(null);
   const [capModalOpen, setCapModalOpen] = useState(false);
   const [caseIdx, setCaseIdx] = useState(0);
@@ -651,13 +651,13 @@ export function HomePage() {
       <section className="bg-gradient-to-b from-[#F5F6F8] to-[#EDF5FB] py-20 lg:py-28">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left 7 Cols: Cinema Broadcast & Podcast Stage */}
+            {/* Left 7 Cols: Sophisticated Uncluttered Broadcast Showcase */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-end justify-between gap-4">
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#007BB5] mb-2">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#E6F6FD] text-[#007BB5] text-[11px] font-extrabold uppercase tracking-[0.2em] mb-3">
                     05 / Broadcasts &amp; Keynotes
-                  </p>
+                  </span>
                   <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B1221]">
                     Media &amp; Podcasts
                   </h2>
@@ -670,108 +670,105 @@ export function HomePage() {
                 </Link>
               </div>
 
-              {/* Integrated Dark Studio Player + Episode Strip */}
-              <div className="rounded-2xl overflow-hidden bg-[#0B1221] text-white shadow-xl border border-[#0B1221]/10">
-                {/* Full-Bleed Cropped Video Frame (No Black Letterbox Bars) */}
+              {/* Clean Editorial Video Card (Zero Cramped Strip) */}
+              <div className="rounded-2xl overflow-hidden bg-white border border-[#0B1221]/10 shadow-lg">
+                {/* Clean 16:9 Stage */}
                 <div
                   onClick={() => setSelectedVideo(spotlightMedia)}
-                  className="relative aspect-[16/9.5] w-full overflow-hidden bg-[#0B1221] cursor-pointer group"
+                  className="relative aspect-video w-full overflow-hidden bg-[#0B1221] cursor-pointer group"
                 >
-                  <img
-                    src={spotlightMedia.thumbnailUrl}
-                    alt={spotlightMedia.title}
-                    loading="eager"
-                    decoding="async"
-                    className="w-full h-full object-cover scale-[1.15] group-hover:scale-[1.2] transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1221] via-[#0B1221]/35 to-[#0B1221]/15" />
-
-                  {/* Top Badges */}
-                  <div className="absolute top-5 left-5 flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-[#EB008B] text-white text-[10px] font-extrabold uppercase tracking-[0.16em]">
-                      {spotlightMedia.type}
-                    </span>
-                    {spotlightMedia.duration && (
-                      <span className="px-3 py-1 rounded-full bg-[#0B1221]/80 backdrop-blur-sm text-white text-[11px] font-mono font-bold tabular-nums border border-white/15">
-                        {spotlightMedia.duration}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Center Play Button */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-[#EB008B] text-white ring-4 ring-white/25 shadow-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={spotlightMedia.id}
+                      src={spotlightMedia.thumbnailUrl}
+                      alt={spotlightMedia.title}
+                      initial={{ opacity: 0.4, scale: 1.04 }}
+                      animate={{ opacity: 1, scale: 1.02 }}
+                      exit={{ opacity: 0.4 }}
+                      transition={{ duration: 0.2 }}
+                      loading="eager"
+                      decoding="async"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </AnimatePresence>
+                  <div className="absolute inset-0 bg-[#0B1221]/25 group-hover:bg-[#0B1221]/15 transition-colors flex items-center justify-center">
+                    <span className="w-16 h-16 rounded-full bg-white text-[#EB008B] shadow-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                       <Play className="w-6 h-6 fill-current ml-0.5" />
                     </span>
                   </div>
-
-                  {/* Bottom Title Overlay */}
-                  <div className="absolute bottom-5 inset-x-6 flex items-end justify-between gap-4">
-                    <div className="min-w-0">
-                      <div className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#009FE3] mb-1">
-                        {spotlightMedia.source}
-                      </div>
-                      <h3 className="text-lg sm:text-xl font-extrabold text-white leading-snug line-clamp-2">
-                        {spotlightMedia.title}
-                      </h3>
-                    </div>
-                  </div>
                 </div>
 
-                {/* Built-in 3-Episode Interactive Selector */}
-                <div className="p-4 sm:p-5 bg-[#0F172A] border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {MEDIA_ITEMS.slice(0, 3).map((item, idx) => {
-                    const active = idx === activeMediaIdx;
-                    return (
+                {/* Spacious, Sophisticated Metadata + Minimal Switcher */}
+                <div className="p-6 sm:p-8 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.16em]">
+                      <span className="px-2.5 py-1 rounded-full bg-[#FDF2F8] text-[#EB008B]">
+                        {spotlightMedia.type}
+                      </span>
+                      <span className="text-[#007BB5]">{spotlightMedia.source}</span>
+                      {spotlightMedia.duration && (
+                        <span className="font-mono text-[#162238]">{spotlightMedia.duration}</span>
+                      )}
+                    </div>
+
+                    {/* Minimal Next / Prev Episode Controls */}
+                    <div className="flex items-center gap-2">
                       <button
-                        key={item.id}
                         type="button"
-                        onClick={() => setActiveMediaIdx(idx)}
-                        className={`text-left p-3 rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
-                          active
-                            ? 'bg-white/10 border-[#EB008B]'
-                            : 'bg-white/[0.03] border-white/10 hover:border-[#009FE3]/60'
-                        }`}
+                        onClick={() =>
+                          setActiveMediaIdx((prev) => (prev - 1 + 3) % 3)
+                        }
+                        aria-label="Previous episode"
+                        className="w-8 h-8 rounded-full border border-[#0B1221]/15 hover:border-[#009FE3] hover:bg-[#009FE3] hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
                       >
-                        <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-[#0B1221]">
-                          <img
-                            src={item.thumbnailUrl}
-                            alt={item.title}
-                            loading="eager"
-                            decoding="async"
-                            className="w-full h-full object-cover scale-125"
-                          />
-                          {active && (
-                            <div className="absolute inset-0 bg-[#0B1221]/55 flex items-center justify-center gap-0.5">
-                              <motion.span
-                                animate={{ height: ['5px', '13px', '5px'] }}
-                                transition={{ duration: 0.75, repeat: Infinity }}
-                                className="w-0.5 bg-[#EB008B] rounded-full"
-                              />
-                              <motion.span
-                                animate={{ height: ['12px', '5px', '12px'] }}
-                                transition={{ duration: 0.65, repeat: Infinity }}
-                                className="w-0.5 bg-[#009FE3] rounded-full"
-                              />
-                              <motion.span
-                                animate={{ height: ['7px', '14px', '7px'] }}
-                                transition={{ duration: 0.85, repeat: Infinity }}
-                                className="w-0.5 bg-white rounded-full"
-                              />
-                            </div>
-                          )}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#009FE3] truncate">
-                            {item.type} · {item.duration}
-                          </div>
-                          <div className="text-xs font-bold text-white line-clamp-2 leading-snug mt-0.5">
-                            {item.title}
-                          </div>
-                        </div>
+                        <ChevronLeft className="w-4 h-4" />
                       </button>
-                    );
-                  })}
+                      <span className="text-xs font-mono font-extrabold text-[#0B1221] px-1 tabular-nums">
+                        0{activeMediaIdx + 1} / 03
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveMediaIdx((prev) => (prev + 1) % 3)
+                        }
+                        aria-label="Next episode"
+                        className="w-8 h-8 rounded-full border border-[#0B1221]/15 hover:border-[#EB008B] hover:bg-[#EB008B] hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <h3 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#0B1221] leading-snug">
+                    {spotlightMedia.title}
+                  </h3>
+
+                  <div className="pt-4 border-t border-[#0B1221]/10 flex items-center justify-between gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedVideo(spotlightMedia)}
+                      className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#EB008B] hover:text-[#007BB5] transition-colors cursor-pointer"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>Watch Full Conversation</span>
+                    </button>
+
+                    <div className="flex items-center gap-1.5">
+                      {[0, 1, 2].map((i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          onClick={() => setActiveMediaIdx(i)}
+                          aria-label={`Select episode ${i + 1}`}
+                          className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                            activeMediaIdx === i
+                              ? 'w-7 bg-gradient-to-r from-[#009FE3] to-[#EB008B]'
+                              : 'w-2 bg-[#0B1221]/20 hover:bg-[#009FE3]'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

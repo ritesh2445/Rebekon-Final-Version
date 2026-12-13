@@ -78,8 +78,6 @@ export const Preloader: React.FC = () => {
 
   if (dismissed) return null;
 
-  const brandLetters = 'REBEKON'.split('');
-
   return (
     <>
       {/* Soft shadow scrim behind curtain */}
@@ -97,137 +95,82 @@ export const Preloader: React.FC = () => {
       >
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="relative flex flex-col items-center justify-center"
+          className="relative flex flex-col items-center justify-center gap-7"
         >
-          {/* Horizontal Video Title Lockup */}
+          {/* Official Logo Animated Reveal (Zero Duplicate Text) */}
           <motion.div
-            layout
-            className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10"
+            initial={{ opacity: 0, scale: 0.82, y: 14 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="relative flex items-center justify-center"
           >
-            {/* Animated Logo Stage */}
             <motion.div
-              layout
-              initial={{ opacity: 0, scale: 0.45, rotate: -18 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center shrink-0"
-            >
-              <motion.div
-                initial={{ scale: 0.6, opacity: 0 }}
-                animate={{ scale: [0.75, 1.35, 1.55], opacity: [0, 0.28, 0] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut', delay: 0.3 }}
-                className="absolute inset-0 rounded-full bg-[#009FE3]/25 blur-xl pointer-events-none"
-              />
-              <motion.div
-                initial={{ scale: 0.6, opacity: 0 }}
-                animate={{ scale: [0.75, 1.35, 1.55], opacity: [0, 0.24, 0] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut', delay: 1.3 }}
-                className="absolute inset-0 rounded-full bg-[#EB008B]/25 blur-xl pointer-events-none"
-              />
-
-              <motion.div
-                className="relative z-10 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#F1F4F8] p-4 shadow-[0_0_50px_rgba(0,159,227,0.22)] flex items-center justify-center"
-                animate={{
-                  scale: [1, 1.055, 1],
-                  y: [0, -5, 0],
-                  rotate: [0, 1.8, -1.2, 0],
-                }}
-                transition={{
-                  duration: 2.8,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: 0.85,
-                }}
-              >
-                <img
-                  src="/images/real/rebekon_emblem.png"
-                  alt="Rebekon Consulting"
-                  className="w-full h-full object-contain mix-blend-multiply"
-                />
-              </motion.div>
-            </motion.div>
-
-            {/* Brand Typography Arriving Smoothly Beside the Animated Logo */}
+              initial={{ scale: 0.7, opacity: 0 }}
+              animate={{ scale: [0.85, 1.2, 1.35], opacity: [0, 0.25, 0] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut', delay: 0.2 }}
+              className="absolute inset-0 rounded-2xl bg-[#009FE3]/25 blur-2xl pointer-events-none"
+            />
             <motion.div
-              initial={{ width: 0, opacity: 0 }}
-              animate={{ width: 'auto', opacity: 1 }}
-              transition={{
-                width: { delay: 0.85, duration: 0.75, ease: [0.22, 1, 0.36, 1] },
-                opacity: { delay: 0.95, duration: 0.4 },
-              }}
-              className="overflow-hidden"
+              initial={{ scale: 0.7, opacity: 0 }}
+              animate={{ scale: [0.85, 1.2, 1.35], opacity: [0, 0.22, 0] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut', delay: 1.2 }}
+              className="absolute inset-0 rounded-2xl bg-[#EB008B]/25 blur-2xl pointer-events-none"
+            />
+
+            <motion.div
+              animate={{ y: [0, -4, 0] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+              className="relative z-10 bg-white px-7 py-5 sm:px-10 sm:py-6 rounded-2xl shadow-2xl"
             >
-              <div className="text-center sm:text-left whitespace-nowrap py-2">
-                <div className="flex items-center justify-center sm:justify-start overflow-hidden">
-                  {brandLetters.map((char, idx) => (
-                    <motion.span
-                      key={idx}
-                      initial={{ y: '115%', opacity: 0 }}
-                      animate={{ y: '0%', opacity: 1 }}
-                      transition={{
-                        delay: 1.05 + idx * 0.07,
-                        duration: 0.5,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="inline-block text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-[0.14em] text-[#F8FAFC] leading-none"
-                    >
-                      {char}
-                    </motion.span>
-                  ))}
-                </div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1.75, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className="mt-3 text-xs sm:text-sm font-bold uppercase tracking-[0.32em] text-[#E2EEFA]"
-                >
-                  Consulting LLC
-                </motion.div>
-
-                <div className="mt-4 flex items-center justify-center sm:justify-start gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em]">
-                  <motion.span
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 2.05, duration: 0.4, ease: 'easeOut' }}
-                    className="text-[#009FE3]"
-                  >
-                    Educate
-                  </motion.span>
-                  <motion.span
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 0.4 }}
-                    transition={{ delay: 2.25 }}
-                  >
-                    ·
-                  </motion.span>
-                  <motion.span
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 2.35, duration: 0.4, ease: 'easeOut' }}
-                    className="text-white"
-                  >
-                    Engage
-                  </motion.span>
-                  <motion.span
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 0.4 }}
-                    transition={{ delay: 2.55 }}
-                  >
-                    ·
-                  </motion.span>
-                  <motion.span
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 2.65, duration: 0.4, ease: 'easeOut' }}
-                    className="text-[#EB008B]"
-                  >
-                    Empower
-                  </motion.span>
-                </div>
-              </div>
+              <img
+                src="/images/real/rebekon_official_logo.jpg"
+                alt="Rebekon Consulting LLC"
+                className="h-14 sm:h-20 w-auto object-contain block"
+              />
             </motion.div>
           </motion.div>
+
+          {/* Subtle Tagline Beneath */}
+          <div className="flex items-center justify-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.24em]">
+            <motion.span
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.85, duration: 0.45 }}
+              className="text-[#009FE3]"
+            >
+              Educate
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.4 }}
+              transition={{ delay: 1.05 }}
+            >
+              ·
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.15, duration: 0.45 }}
+              className="text-white"
+            >
+              Engage
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.4 }}
+              transition={{ delay: 1.35 }}
+            >
+              ·
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.45, duration: 0.45 }}
+              className="text-[#EB008B]"
+            >
+              Empower
+            </motion.span>
+          </div>
         </motion.div>
 
         {/* Subtle Skip button for immediate entry */}
