@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#0B1221] text-white border-t border-white/10">
+    <footer className="footer-animated-gradient text-white border-t border-white/15">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-16 pb-10">
         {/* Main 4-Column Minimal Architectural Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/12">

@@ -152,6 +152,24 @@
   animation-play-state: paused;
 }
 
+@keyframes footer-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.footer-animated-gradient {
+  background: linear-gradient(125deg, #0b1221 0%, #07375c 32%, #8f0056 68%, #0b1221 100%);
+  background-size: 260% 260%;
+  animation: footer-gradient-shift 12s ease-in-out infinite;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }

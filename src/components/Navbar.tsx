@@ -130,26 +130,25 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
+      {/* Edge-to-Edge Top Scroll Progress Bar (Never Clipped by Rounded Corners) */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 inset-x-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-[#009FE3] via-[#EB008B] to-[#009FE3] pointer-events-none"
+      />
+
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-          isScrolled ? 'px-3 sm:px-6 lg:px-8 pt-2.5' : 'px-0 pt-0'
+          isScrolled ? 'px-3 sm:px-6 lg:px-8 pt-3' : 'px-0 pt-0'
         }`}
       >
         <div
-          className={`mx-auto transition-all duration-300 bg-[#0B1221]/92 backdrop-blur-xl text-white overflow-visible ${
+          className={`mx-auto transition-all duration-300 bg-[#0B1221]/94 backdrop-blur-xl text-white ${
             isScrolled
-              ? 'max-w-[1400px] rounded-2xl border border-white/15 shadow-[0_14px_45px_rgba(11,18,33,0.35)]'
-              : 'w-full border-b border-white/10'
+              ? 'max-w-[1400px] rounded-2xl border border-white/15 shadow-[0_16px_48px_rgba(11,18,33,0.4)]'
+              : 'w-full border-b border-white/12'
           }`}
         >
-          {/* Top Signature Brand Gradient Bar */}
-          <div
-            className={`h-[3px] w-full bg-gradient-to-r from-[#009FE3] via-[#EB008B] to-[#009FE3] ${
-              isScrolled ? 'rounded-t-2xl' : ''
-            }`}
-          />
-
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[68px] flex items-center justify-between gap-4">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
             {/* 1. LEFT: OFFICIAL LOGO (IMAGE ONLY — NO DUPLICATE TEXT) */}
             <Link
               to="/"
@@ -400,12 +399,6 @@ export const Navbar: React.FC = () => {
               </motion.div>
             )}
           </AnimatePresence>
-
-          {/* Scroll Progress Hairline */}
-          <motion.div
-            style={{ scaleX }}
-            className="h-[2px] w-full origin-left bg-gradient-to-r from-[#009FE3] via-[#EB008B] to-[#009FE3]"
-          />
         </div>
       </header>
       <CommandSearch isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
