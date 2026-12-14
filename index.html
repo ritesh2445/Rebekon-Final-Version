@@ -53,8 +53,35 @@
       }
     </script>
   </head>
-  <body class="bg-[#FFFFFF] text-[#0B1221] font-sans antialiased selection:bg-[#EB008B]/15 selection:text-[#C70074] overflow-x-hidden min-h-screen">
+  <body class="bg-[#F5F6F8] text-[#0B1221] font-sans antialiased selection:bg-[#EB008B]/15 selection:text-[#C70074] overflow-x-hidden min-h-screen">
     <div id="root"></div>
+
+    <!-- Hidden Google Translate Host (Never Visually Rendered) -->
+    <div
+      id="google_translate_element"
+      class="notranslate"
+      aria-hidden="true"
+      style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"
+    ></div>
+    <script>
+      window.googleTranslateElementInit = function () {
+        if (window.google && window.google.translate) {
+          new window.google.translate.TranslateElement(
+            {
+              pageLanguage: 'en',
+              includedLanguages:
+                'en,es,fr,de,pt,it,nl,ru,uk,pl,tr,ar,fa,he,hi,bn,ta,te,ur,pa,zh-CN,zh-TW,ja,ko,vi,th,id,tl,sw',
+              autoDisplay: false,
+            },
+            'google_translate_element'
+          );
+        }
+      };
+    </script>
+    <script
+      src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+      async
+    ></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteData';
 import CommandSearch from './CommandSearch';
+import LanguageSelector from './LanguageSelector';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -23,6 +24,7 @@ export const Navbar: React.FC = () => {
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const mobileMenuScrollRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   const { scrollYProgress } = useScroll();
@@ -66,6 +68,88 @@ export const Navbar: React.FC = () => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  // Lock page & Lenis scroll while the mobile hamburger menu is open (prevents scroll bleeding / chaining)
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const html = document.documentElement;
+    const body = document.body;
+    const scrollbarGap = window.innerWidth - html.clientWidth;
+
+    const prevHtmlOverflow = html.style.overflow;
+    const prevHtmlOverscroll = html.style.overscrollBehavior;
+    const prevBodyOverflow = body.style.overflow;
+    const prevBodyOverscroll = body.style.overscrollBehavior;
+    const prevBodyPaddingRight = body.style.paddingRight;
+
+    html.dataset.menuOpen = 'true';
+    html.style.overflow = 'hidden';
+    html.style.overscrollBehavior = 'none';
+    body.style.overflow = 'hidden';
+    body.style.overscrollBehavior = 'none';
+    if (scrollbarGap > 0) {
+      body.style.paddingRight = `${scrollbarGap}px`;
+    }
+
+    let lastTouchY = 0;
+
+    const shouldBlockScroll = (target: EventTarget | null, deltaY: number) => {
+      const scroller = mobileMenuScrollRef.current;
+      if (!scroller || !(target instanceof Node) || !scroller.contains(target)) {
+        return true;
+      }
+      const canScrollInternally = scroller.scrollHeight > scroller.clientHeight + 1;
+      if (!canScrollInternally) {
+        return true;
+      }
+      const atTop = scroller.scrollTop <= 0;
+      const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+      return (deltaY < 0 && atTop) || (deltaY > 0 && atBottom);
+    };
+
+    const handleWheel = (e: WheelEvent) => {
+      if (shouldBlockScroll(e.target, e.deltaY)) {
+        if (e.cancelable) e.preventDefault();
+      }
+    };
+
+    const handleTouchStart = (e: TouchEvent) => {
+      lastTouchY = e.touches[0]?.clientY ?? 0;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      const currentY = e.touches[0]?.clientY ?? lastTouchY;
+      const deltaY = lastTouchY - currentY;
+      lastTouchY = currentY;
+      if (shouldBlockScroll(e.target, deltaY)) {
+        if (e.cancelable) e.preventDefault();
+      }
+    };
+
+    window.addEventListener('wheel', handleWheel, { passive: false, capture: true });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true, capture: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: false, capture: true });
+
+    const desktopMq = window.matchMedia('(min-width: 1024px)');
+    const handleViewportChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setMobileMenuOpen(false);
+    };
+    desktopMq.addEventListener('change', handleViewportChange);
+
+    return () => {
+      window.removeEventListener('wheel', handleWheel, { capture: true });
+      window.removeEventListener('touchstart', handleTouchStart, { capture: true });
+      window.removeEventListener('touchmove', handleTouchMove, { capture: true });
+      desktopMq.removeEventListener('change', handleViewportChange);
+      delete html.dataset.menuOpen;
+      html.style.overflow = prevHtmlOverflow;
+      html.style.overscrollBehavior = prevHtmlOverscroll;
+      body.style.overflow = prevBodyOverflow;
+      body.style.overscrollBehavior = prevBodyOverscroll;
+      body.style.paddingRight = prevBodyPaddingRight;
+    };
+  }, [mobileMenuOpen]);
 
   const practiceAreas = [
     {
@@ -136,6 +220,22 @@ export const Navbar: React.FC = () => {
         className="fixed top-0 inset-x-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-[#009FE3] via-[#EB008B] to-[#009FE3] pointer-events-none"
       />
 
+      {/* Backdrop Overlay when Mobile Hamburger Menu is Open (Blocks background interaction & scroll bleed) */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            data-lenis-prevent
+            aria-hidden="true"
+            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-0 z-40 lg:hidden bg-[#0B1221]/60 backdrop-blur-[2px] overscroll-none touch-none"
+          />
+        )}
+      </AnimatePresence>
+
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
           isScrolled ? 'px-3 sm:px-6 lg:px-8 pt-3' : 'px-0 pt-0'
@@ -148,7 +248,7 @@ export const Navbar: React.FC = () => {
               : 'w-full border-b border-white/12'
           }`}
         >
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10 min-h-[70px] py-1.5 flex items-center justify-between gap-3">
             {/* 1. LEFT: OFFICIAL LOGO (IMAGE ONLY — NO DUPLICATE TEXT) */}
             <Link
               to="/"
@@ -165,14 +265,14 @@ export const Navbar: React.FC = () => {
             </Link>
 
             {/* 2. CENTER: INTERACTIVE NAV LINKS WITH GRADIENT ACTIVE PILL */}
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
               {navLinks.slice(0, 2).map((item) => {
                 const active = isCurrent(item.path);
                 return (
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`relative px-3 py-1.5 rounded-full text-[13px] font-bold transition-colors whitespace-nowrap ${
+                    className={`relative px-2.5 xl:px-3 py-1.5 rounded-full text-[13px] font-bold transition-colors whitespace-nowrap ${
                       active ? 'text-white' : 'text-[#E2EEFA] hover:text-white'
                     }`}
                   >
@@ -295,7 +395,7 @@ export const Navbar: React.FC = () => {
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`relative px-3 py-1.5 rounded-full text-[13px] font-bold transition-colors whitespace-nowrap ${
+                    className={`relative px-2.5 xl:px-3 py-1.5 rounded-full text-[13px] font-bold transition-colors whitespace-nowrap ${
                       active ? 'text-white' : 'text-[#E2EEFA] hover:text-white'
                     }`}
                   >
@@ -312,24 +412,30 @@ export const Navbar: React.FC = () => {
               })}
             </nav>
 
-            {/* 3. RIGHT: GLASS SEARCH + GRADIENT CTA */}
-            <div className="flex items-center gap-2.5 shrink-0">
+            {/* 3. RIGHT: LANGUAGE SELECTOR + GLASS SEARCH + GRADIENT CTA */}
+            <div className="flex items-center gap-2 shrink-0">
+              <LanguageSelector compact />
+
               <button
                 type="button"
-                onClick={() => setSearchOpen(true)}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setServicesDropdownOpen(false);
+                  setSearchOpen(true);
+                }}
                 aria-label="Search Rebekon directory"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition-colors cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5 text-[#009FE3]" />
-                <span className="hidden sm:inline">Search</span>
-                <kbd className="hidden xl:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[#0B1221]/80 border border-white/15 rounded text-[#E2EEFA]">
+                <span className="hidden xl:inline">Search</span>
+                <kbd className="notranslate hidden 2xl:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[#0B1221]/80 border border-white/15 rounded text-[#E2EEFA]">
                   ⌘K
                 </kbd>
               </button>
 
               <Link
                 to="/book-online"
-                className="hidden sm:inline-flex group items-center gap-2 rounded-full bg-gradient-to-r from-[#EB008B] to-[#C70074] hover:from-[#009FE3] hover:to-[#EB008B] text-white text-xs font-extrabold py-2.5 px-5 shadow-lg shadow-[#EB008B]/25 transition-all whitespace-nowrap"
+                className="hidden sm:inline-flex group items-center gap-1.5 rounded-full bg-gradient-to-r from-[#EB008B] to-[#C70074] hover:from-[#009FE3] hover:to-[#EB008B] text-white text-xs font-extrabold py-2 px-4 xl:px-5 shadow-lg shadow-[#EB008B]/25 transition-all whitespace-nowrap"
               >
                 <span>Book Consultation</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -350,51 +456,62 @@ export const Navbar: React.FC = () => {
           <AnimatePresence>
             {mobileMenuOpen && (
               <motion.div
+                data-lenis-prevent
+                onWheel={(e) => e.stopPropagation()}
+                onTouchMove={(e) => e.stopPropagation()}
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                className="lg:hidden bg-[#0F172A] border-t border-white/10 px-6 py-5 space-y-4 overflow-hidden rounded-b-2xl"
+                className="lg:hidden bg-[#0F172A] border-t border-white/10 overflow-hidden rounded-b-2xl"
               >
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { label: 'Home', path: '/' },
-                    { label: 'About', path: '/about' },
-                    { label: 'Services & AI', path: '/services' },
-                    { label: 'Healthcare', path: '/healthcare' },
-                    { label: 'Workplace DEIB', path: '/deib' },
-                    { label: 'Workshops', path: '/topics' },
-                    { label: 'TGI Policies', path: '/policies' },
-                    { label: 'Case Studies', path: '/case-studies' },
-                    { label: 'Media', path: '/media' },
-                    { label: 'Insights', path: '/blogs' },
-                    { label: 'Resources', path: '/resources' },
-                    { label: 'Contact', path: '/contact' },
-                  ].map((link) => (
+                <div
+                  ref={mobileMenuScrollRef}
+                  data-lenis-prevent
+                  onWheel={(e) => e.stopPropagation()}
+                  onTouchMove={(e) => e.stopPropagation()}
+                  className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain touch-pan-y px-6 py-5 space-y-4"
+                >
+                  <div className="grid grid-cols-2 gap-2">
+                    {[
+                      { label: 'Home', path: '/' },
+                      { label: 'About', path: '/about' },
+                      { label: 'Services & AI', path: '/services' },
+                      { label: 'Healthcare', path: '/healthcare' },
+                      { label: 'Workplace DEIB', path: '/deib' },
+                      { label: 'Workshops', path: '/topics' },
+                      { label: 'TGI Policies', path: '/policies' },
+                      { label: 'Case Studies', path: '/case-studies' },
+                      { label: 'Media', path: '/media' },
+                      { label: 'Insights', path: '/blogs' },
+                      { label: 'Resources', path: '/resources' },
+                      { label: 'Contact', path: '/contact' },
+                    ].map((link) => (
+                      <Link
+                        key={link.path}
+                        to={link.path}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`py-2.5 px-3 rounded-lg text-xs font-extrabold border transition-colors ${
+                          isCurrent(link.path)
+                            ? 'bg-gradient-to-r from-[#009FE3] to-[#EB008B] text-white border-transparent'
+                            : 'bg-white/5 text-[#E2EEFA] border-white/10 hover:border-[#009FE3]'
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="pt-2 border-t border-white/10 flex items-center justify-between">
+                    <a href="tel:8052220502" className="text-xs font-extrabold text-[#009FE3]">
+                      {SITE_CONFIG.phoneFormatted}
+                    </a>
                     <Link
-                      key={link.path}
-                      to={link.path}
+                      to="/book-online"
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`py-2.5 px-3 rounded-lg text-xs font-extrabold border transition-colors ${
-                        isCurrent(link.path)
-                          ? 'bg-gradient-to-r from-[#009FE3] to-[#EB008B] text-white border-transparent'
-                          : 'bg-white/5 text-[#E2EEFA] border-white/10 hover:border-[#009FE3]'
-                      }`}
+                      className="rounded-full bg-[#EB008B] text-white text-xs font-bold py-2 px-4"
                     >
-                      {link.label}
+                      Book Consultation
                     </Link>
-                  ))}
-                </div>
-                <div className="pt-2 border-t border-white/10 flex items-center justify-between">
-                  <a href="tel:8052220502" className="text-xs font-extrabold text-[#009FE3]">
-                    {SITE_CONFIG.phoneFormatted}
-                  </a>
-                  <Link
-                    to="/book-online"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-full bg-[#EB008B] text-white text-xs font-bold py-2 px-4"
-                  >
-                    Book Consultation
-                  </Link>
+                  </div>
                 </div>
               </motion.div>
             )}

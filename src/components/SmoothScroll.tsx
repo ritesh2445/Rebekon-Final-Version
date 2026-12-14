@@ -12,7 +12,28 @@ export const SmoothScroll: React.FC = () => {
       smoothWheel: true,
       wheelMultiplier: 0.95,
       touchMultiplier: 1.4,
-      prevent: () => document.documentElement.dataset.curtainOpen === 'true',
+      prevent: (node) =>
+        document.documentElement.dataset.curtainOpen === 'true' ||
+        Boolean(node?.closest?.('[data-lenis-prevent]')),
+    });
+
+    const syncScrollLock = () => {
+      const locked =
+        document.documentElement.dataset.curtainOpen === 'true' ||
+        document.documentElement.dataset.menuOpen === 'true';
+      if (locked) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+
+    syncScrollLock();
+
+    const lockObserver = new MutationObserver(syncScrollLock);
+    lockObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-curtain-open', 'data-menu-open'],
     });
 
     let rafId = 0;
@@ -23,6 +44,7 @@ export const SmoothScroll: React.FC = () => {
     rafId = requestAnimationFrame(raf);
 
     return () => {
+      lockObserver.disconnect();
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };

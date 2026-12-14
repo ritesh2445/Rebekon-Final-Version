@@ -185,7 +185,11 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({ isOpen, onClose })
             </div>
 
             {/* Results */}
-            <div className="max-h-[60vh] overflow-y-auto divide-y divide-slate-100">
+            <div
+              data-lenis-prevent
+              onWheel={(e) => e.stopPropagation()}
+              className="max-h-[60vh] overflow-y-auto overscroll-contain divide-y divide-slate-100"
+            >
               {filtered.length === 0 ? (
                 <div className="p-8 text-center text-sm text-[#162238]">
                   No matching Rebekon topics found for “{query}”.

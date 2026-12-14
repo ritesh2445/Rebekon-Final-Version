@@ -186,3 +186,224 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }
+
+/* =========================================================================
+   GOOGLE TRANSLATE SILENT ENGINE — HIDE 100% OF GOOGLE UI & CHROME
+   ========================================================================= */
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+iframe.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-SmfZ-OEVmcd,
+.VIpgJd-ZVi9od-l4eHX-hSRGPd,
+.VIpgJd-ZVi9od-xl07Ob-OEVmcd,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-te-spinner-pos,
+#google_translate_element {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  width: 0 !important;
+  max-height: 0 !important;
+  max-width: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+body {
+  top: 0px !important;
+  position: static !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+font {
+  background-color: transparent !important;
+}
+
+/* =========================================================================
+   MULTILINGUAL BOX & TEXT SELF-OPTIMIZATION (ZERO OVERFLOW / ZERO OVERLAP)
+   ========================================================================= */
+html[data-translated="true"] h1,
+html.translated-ltr h1,
+html.translated-rtl h1 {
+  font-size: clamp(1.85rem, 3.6vw, 3.45rem) !important;
+  line-height: 1.12 !important;
+  overflow-wrap: break-word;
+}
+
+html[data-translated="true"] h2,
+html.translated-ltr h2,
+html.translated-rtl h2 {
+  font-size: clamp(1.4rem, 2.5vw, 2.5rem) !important;
+  line-height: 1.18 !important;
+  overflow-wrap: break-word;
+}
+
+html[data-translated="true"] h3,
+html.translated-ltr h3,
+html.translated-rtl h3 {
+  font-size: clamp(1rem, 1.45vw, 1.55rem) !important;
+  line-height: 1.26 !important;
+  overflow-wrap: break-word;
+}
+
+html[data-translated="true"] p,
+html[data-translated="true"] li,
+html[data-translated="true"] span,
+html[data-translated="true"] a,
+html[data-translated="true"] button,
+html.translated-ltr p,
+html.translated-ltr a,
+html.translated-ltr button,
+html.translated-rtl p,
+html.translated-rtl a,
+html.translated-rtl button {
+  overflow-wrap: break-word;
+}
+
+/* Auto-scale & wrap buttons, badges, and nav items cleanly inside boxes */
+html[data-translated="true"] header .max-w-\[1440px\],
+html.translated-ltr header .max-w-\[1440px\],
+html.translated-rtl header .max-w-\[1440px\] {
+  height: auto !important;
+  min-height: 72px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+html[data-translated="true"] header nav,
+html.translated-ltr header nav,
+html.translated-rtl header nav {
+  flex-wrap: nowrap;
+  gap: 0.25rem !important;
+}
+
+html[data-translated="true"] header nav a,
+html[data-translated="true"] header nav button,
+html.translated-ltr header nav a,
+html.translated-ltr header nav button,
+html.translated-rtl header nav a,
+html.translated-rtl header nav button {
+  white-space: normal !important;
+  text-align: center;
+  line-height: 1.15 !important;
+  font-size: clamp(10.5px, 0.78vw, 12.5px) !important;
+  padding-left: 0.55rem !important;
+  padding-right: 0.55rem !important;
+  max-width: 118px;
+}
+
+html[data-translated="true"] .btn-pink,
+html[data-translated="true"] .btn-blue,
+html[data-translated="true"] .btn-outline-ink,
+html[data-translated="true"] header a[href="/book-online"],
+html.translated-ltr .btn-pink,
+html.translated-ltr .btn-blue,
+html.translated-ltr .btn-outline-ink,
+html.translated-rtl .btn-pink,
+html.translated-rtl .btn-blue,
+html.translated-rtl .btn-outline-ink {
+  white-space: normal !important;
+  text-align: center;
+  line-height: 1.2 !important;
+  font-size: clamp(11px, 0.85vw, 13px) !important;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+/* Relax tracking & truncation on badges and cards so translated strings never clip */
+html[data-translated="true"] [class*="tracking-[0."],
+html.translated-ltr [class*="tracking-[0."],
+html.translated-rtl [class*="tracking-[0."] {
+  letter-spacing: 0.06em !important;
+}
+
+html[data-translated="true"] .truncate,
+html.translated-ltr .truncate,
+html.translated-rtl .truncate {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+/* Keep fixed-direction chrome (header flex geometry & marquee track) stable in RTL languages */
+html.translated-rtl header .max-w-\[1440px\],
+html.translated-rtl .animate-marquee {
+  direction: ltr;
+}
+
+html.translated-rtl header nav a,
+html.translated-rtl header nav button {
+  direction: rtl;
+}
+
+/* Strict scroll lock when the mobile hamburger menu is open (prevents scroll bleed / chaining) */
+html[data-menu-open="true"],
+html[data-menu-open="true"] body {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+/* Pink-then-blue animated neon edge light for the Hero advisory badge */
+@property --neon-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes neon-edge-sweep {
+  from {
+    --neon-angle: 0deg;
+  }
+  to {
+    --neon-angle: 360deg;
+  }
+}
+
+.neon-pill-rim {
+  background-image:
+    conic-gradient(
+      from var(--neon-angle),
+      rgba(235, 0, 139, 0.24) 0deg,
+      #EB008B 50deg,
+      #FF2FA4 105deg,
+      #009FE3 165deg,
+      #38BDF8 220deg,
+      rgba(0, 159, 227, 0.22) 285deg,
+      rgba(235, 0, 139, 0.24) 360deg
+    ),
+    linear-gradient(90deg, #EB008B 0%, #009FE3 100%);
+  box-shadow:
+    -6px 0 18px rgba(235, 0, 139, 0.3),
+    6px 0 18px rgba(0, 159, 227, 0.3),
+    0 2px 10px rgba(11, 18, 33, 0.05);
+  animation: neon-edge-sweep 3.8s linear infinite;
+}
+
+.neon-pill-aura {
+  background-image: conic-gradient(
+    from var(--neon-angle),
+    rgba(235, 0, 139, 0.14) 0deg,
+    rgba(235, 0, 139, 0.65) 75deg,
+    rgba(0, 159, 227, 0.68) 190deg,
+    rgba(0, 159, 227, 0.14) 285deg,
+    rgba(235, 0, 139, 0.14) 360deg
+  );
+  animation: neon-edge-sweep 3.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-pill-rim,
+  .neon-pill-aura {
+    animation: none;
+  }
+}

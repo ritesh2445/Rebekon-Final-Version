@@ -114,9 +114,17 @@ export function HomePage() {
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-7"
             >
-              <span className="inline-block px-3.5 py-1.5 rounded-full bg-white/85 border border-[#009FE3]/30 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#007BB5] shadow-xs mb-6">
-                Rebekon Consulting LLC · Strategic Advisory
-              </span>
+              <div className="relative inline-flex rounded-full mb-6">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-[2px] rounded-full blur-[7px] opacity-85 neon-pill-aura"
+                />
+                <span className="relative inline-flex rounded-full p-[2px] neon-pill-rim">
+                  <span className="inline-block px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-xs text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#007BB5]">
+                    Rebekon Consulting LLC · Strategic Advisory
+                  </span>
+                </span>
+              </div>
 
               <h1 className="text-[2.5rem] sm:text-6xl lg:text-[4.5rem] font-extrabold tracking-tight text-[#0B1221] leading-[1.04]">
                 Educate.{' '}
