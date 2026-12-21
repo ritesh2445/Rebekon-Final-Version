@@ -143,7 +143,7 @@ export function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   to="/book-online"
-                  className="group inline-flex items-center gap-2.5 rounded-md bg-[#EB008B] hover:bg-[#C70074] text-white text-sm font-bold px-7 py-3.5 shadow-md shadow-[#EB008B]/20 transition-all"
+                  className="group btn-pink"
                 >
                   <span>Schedule Consultation</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -151,36 +151,47 @@ export function HomePage() {
 
                 <Link
                   to="/services"
-                  className="inline-flex items-center gap-2 rounded-md bg-white/85 border border-[#009FE3]/40 text-[#0B1221] hover:bg-[#009FE3] hover:text-white hover:border-[#009FE3] text-sm font-bold px-7 py-3.5 transition-colors"
+                  className="btn-outline-ink"
                 >
                   <span>Explore Practices</span>
                 </Link>
 
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => setSelectedVideo(heroVideo)}
-                  className="inline-flex items-center gap-2.5 px-2 py-2 text-sm font-bold text-[#0B1221] hover:text-[#EB008B] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2.5 px-3 py-2 rounded-full bg-white/75 backdrop-blur-md border border-[#EB008B]/25 text-sm font-bold text-[#0B1221] hover:text-[#EB008B] hover:border-[#EB008B]/60 shadow-xs transition-colors cursor-pointer"
                 >
-                  <span className="w-9 h-9 rounded-full bg-white border border-[#EB008B]/35 shadow-xs flex items-center justify-center text-[#EB008B]">
+                  <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#FF2FA4] to-[#C70074] shadow-md shadow-[#EB008B]/35 flex items-center justify-center text-white">
                     <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                   </span>
                   <span>Keynote Reel</span>
-                </button>
+                </motion.button>
               </div>
 
-              {/* Color-Tinted 4-Column Stat Strip */}
-              <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {/* Punchy Apple-Glass 4-Column Stat Strip */}
+              <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                 {ESTABLISHED_STATS.map((stat, idx) => {
                   const isBlue = idx % 2 === 0;
                   return (
-                    <div
+                    <motion.div
                       key={stat.label}
-                      className={`p-4 rounded-xl border backdrop-blur-xs ${
+                      whileHover={{ y: -4, scale: 1.02 }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+                      className={`relative overflow-hidden p-4 rounded-2xl border backdrop-blur-xl shadow-sm hover:shadow-lg transition-shadow ${
                         isBlue
-                          ? 'bg-[#E6F6FD]/85 border-[#009FE3]/30'
-                          : 'bg-[#FDF2F8]/85 border-[#EB008B]/25'
+                          ? 'bg-gradient-to-br from-white/95 to-[#DEF4FF]/90 border-[#009FE3]/35'
+                          : 'bg-gradient-to-br from-white/95 to-[#FFE3F2]/90 border-[#EB008B]/30'
                       }`}
                     >
+                      <span
+                        className={`absolute top-0 inset-x-0 h-1 ${
+                          isBlue
+                            ? 'bg-gradient-to-r from-[#1AB8FF] to-[#007BB5]'
+                            : 'bg-gradient-to-r from-[#FF2FA4] to-[#C70074]'
+                        }`}
+                      />
                       <div
                         className={`text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums ${
                           isBlue ? 'text-[#007BB5]' : 'text-[#EB008B]'
@@ -191,7 +202,7 @@ export function HomePage() {
                       <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B1221] mt-1">
                         {stat.label}
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
@@ -291,22 +302,24 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Right 7 Cols: Color-Accented Interactive Rows */}
-            <div className="lg:col-span-7 space-y-3">
+            {/* Right 7 Cols: Color-Accented Interactive Apple Spring Rows */}
+            <div className="lg:col-span-7 space-y-3.5">
               {SERVICE_PILLARS.map((pillar, idx) => {
                 const isActive = idx === activePillarIdx;
                 const isPink = idx % 2 === 0;
                 return (
-                  <div
+                  <motion.div
                     key={pillar.id}
+                    whileHover={{ x: 4 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 26 }}
                     onMouseEnter={() => setActivePillarIdx(idx)}
                     onClick={() => setActivePillarIdx(idx)}
-                    className={`rounded-xl p-6 sm:p-7 cursor-pointer group transition-all border ${
+                    className={`rounded-2xl p-6 sm:p-7 cursor-pointer group transition-all border ${
                       isActive
                         ? isPink
-                          ? 'bg-[#FDF2F8] border-[#EB008B]/40 shadow-sm'
-                          : 'bg-[#E6F6FD] border-[#009FE3]/45 shadow-sm'
-                        : 'bg-white/80 border-[#0B1221]/10 hover:bg-white'
+                          ? 'bg-gradient-to-br from-white via-[#FFF4FA] to-[#FFE2F2] border-[#EB008B]/50 shadow-lg shadow-[#EB008B]/12'
+                          : 'bg-gradient-to-br from-white via-[#F2FAFF] to-[#DCF3FF] border-[#009FE3]/55 shadow-lg shadow-[#009FE3]/12'
+                        : 'bg-white/85 backdrop-blur-xs border-[#0B1221]/10 hover:bg-white hover:shadow-md'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-6">
@@ -379,7 +392,7 @@ export function HomePage() {
                         </motion.div>
                       )}
                     </AnimatePresence>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>

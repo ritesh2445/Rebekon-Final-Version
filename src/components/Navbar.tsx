@@ -248,7 +248,7 @@ export const Navbar: React.FC = () => {
               : 'w-full border-b border-white/12'
           }`}
         >
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10 min-h-[70px] py-1.5 flex items-center justify-between gap-3">
+          <div className="max-w-[1440px] mx-auto px-3 sm:px-5 xl:px-8 min-h-[70px] py-1.5 flex items-center justify-between gap-2 xl:gap-3">
             {/* 1. LEFT: OFFICIAL LOGO (IMAGE ONLY — NO DUPLICATE TEXT) */}
             <Link
               to="/"
@@ -265,14 +265,14 @@ export const Navbar: React.FC = () => {
             </Link>
 
             {/* 2. CENTER: INTERACTIVE NAV LINKS WITH GRADIENT ACTIVE PILL */}
-            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
+            <nav className="hidden lg:flex items-center gap-0.5 2xl:gap-1 min-w-0">
               {navLinks.slice(0, 2).map((item) => {
                 const active = isCurrent(item.path);
                 return (
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`relative px-2.5 xl:px-3 py-1.5 rounded-full text-[13px] font-bold transition-colors whitespace-nowrap ${
+                    className={`relative px-2 2xl:px-3 py-1.5 rounded-full text-[12px] 2xl:text-[13px] font-bold transition-colors whitespace-nowrap ${
                       active ? 'text-white' : 'text-[#E2EEFA] hover:text-white'
                     }`}
                   >
@@ -294,7 +294,7 @@ export const Navbar: React.FC = () => {
                   type="button"
                   onClick={() => setServicesDropdownOpen((v) => !v)}
                   aria-expanded={servicesDropdownOpen}
-                  className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`relative inline-flex items-center gap-1 px-2 2xl:px-3 py-1.5 rounded-full text-[12px] 2xl:text-[13px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
                     isServiceActive || servicesDropdownOpen
                       ? 'text-white'
                       : 'text-[#E2EEFA] hover:text-white'
@@ -395,7 +395,7 @@ export const Navbar: React.FC = () => {
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`relative px-2.5 xl:px-3 py-1.5 rounded-full text-[13px] font-bold transition-colors whitespace-nowrap ${
+                    className={`relative px-2 2xl:px-3 py-1.5 rounded-full text-[12px] 2xl:text-[13px] font-bold transition-colors whitespace-nowrap ${
                       active ? 'text-white' : 'text-[#E2EEFA] hover:text-white'
                     }`}
                   >
@@ -427,7 +427,7 @@ export const Navbar: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition-colors cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5 text-[#009FE3]" />
-                <span className="hidden xl:inline">Search</span>
+                <span className="hidden 2xl:inline">Search</span>
                 <kbd className="notranslate hidden 2xl:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[#0B1221]/80 border border-white/15 rounded text-[#E2EEFA]">
                   ⌘K
                 </kbd>
@@ -435,7 +435,7 @@ export const Navbar: React.FC = () => {
 
               <Link
                 to="/book-online"
-                className="hidden sm:inline-flex group items-center gap-1.5 rounded-full bg-gradient-to-r from-[#EB008B] to-[#C70074] hover:from-[#009FE3] hover:to-[#EB008B] text-white text-xs font-extrabold py-2 px-4 xl:px-5 shadow-lg shadow-[#EB008B]/25 transition-all whitespace-nowrap"
+                className="hidden sm:inline-flex group items-center gap-1.5 rounded-full bg-gradient-to-r from-[#EB008B] to-[#C70074] hover:from-[#009FE3] hover:to-[#EB008B] text-white text-xs font-extrabold py-2 px-3.5 2xl:px-5 shadow-lg shadow-[#EB008B]/25 transition-all whitespace-nowrap"
               >
                 <span>Book Consultation</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />

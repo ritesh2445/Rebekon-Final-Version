@@ -19,7 +19,7 @@ export const MaskedReveal: React.FC<MaskedRevealProps> = ({
   const inView = useInView(outerRef, { once: true, amount: 0.1 });
 
   return (
-    <div ref={outerRef} className={`overflow-hidden pb-2 -mb-2 ${className}`}>
+    <div ref={outerRef} className={`overflow-hidden pb-3.5 -mb-3.5 ${className}`}>
       <motion.div
         initial={{ y: '100%', opacity: 0 }}
         animate={inView ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0 }}
@@ -58,7 +58,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   };
 
   const glowColor =
-    accent === 'pink' ? 'rgba(235, 0, 139, 0.14)' : 'rgba(0, 159, 227, 0.14)';
+    accent === 'pink' ? 'rgba(235, 0, 139, 0.22)' : 'rgba(0, 159, 227, 0.22)';
 
   return (
     <div
@@ -70,11 +70,46 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       <div
         className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
         style={{
-          background: `radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), ${glowColor}, transparent 65%)`,
+          background: `radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), ${glowColor}, transparent 68%)`,
         }}
       />
       {children}
     </div>
+  );
+};
+
+/**
+ * Apple-Style Keynote Reveal — smooth spring rise + subtle scale + blur-to-sharp entrance.
+ */
+interface AppleRevealProps {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+  y?: number;
+}
+
+export const AppleReveal: React.FC<AppleRevealProps> = ({
+  children,
+  className = '',
+  delay = 0,
+  y = 26,
+}) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y, scale: 0.975 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{
+        type: 'spring',
+        stiffness: 180,
+        damping: 24,
+        mass: 0.85,
+        delay,
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
   );
 };
 

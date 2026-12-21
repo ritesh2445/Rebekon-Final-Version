@@ -57,23 +57,40 @@
   font-family: var(--font-signature);
 }
 
-/* Crisp Executive Buttons (Zero AI gradients or glow blobs) */
+/* Punchy Apple-Inspired Tactile Buttons (Vibrant Rebekon Pink & Blue + Specular Edge) */
 .btn-pink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #EB008B;
+  background: linear-gradient(135deg, #FF1F9A 0%, #EB008B 55%, #C70074 100%);
   color: #FFFFFF;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.875rem;
-  padding: 0.8125rem 1.625rem;
-  border-radius: 6px;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  letter-spacing: -0.01em;
+  padding: 0.85rem 1.7rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 24px -8px rgba(235, 0, 139, 0.55),
+    0 2px 6px rgba(11, 18, 33, 0.08);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.2s ease;
 }
 
 .btn-pink:hover {
-  background-color: #C70074;
+  transform: translateY(-2px) scale(1.015);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 16px 32px -8px rgba(235, 0, 139, 0.65),
+    0 4px 12px rgba(0, 159, 227, 0.18);
+  filter: saturate(1.12) brightness(1.03);
+}
+
+.btn-pink:active {
+  transform: translateY(0px) scale(0.98);
 }
 
 .btn-blue {
@@ -81,17 +98,34 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #009FE3;
+  background: linear-gradient(135deg, #1AB8FF 0%, #009FE3 55%, #007BB5 100%);
   color: #FFFFFF;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.875rem;
-  padding: 0.8125rem 1.625rem;
-  border-radius: 6px;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  letter-spacing: -0.01em;
+  padding: 0.85rem 1.7rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 10px 24px -8px rgba(0, 159, 227, 0.55),
+    0 2px 6px rgba(11, 18, 33, 0.08);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.2s ease;
 }
 
 .btn-blue:hover {
-  background-color: #007BB5;
+  transform: translateY(-2px) scale(1.015);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 16px 32px -8px rgba(0, 159, 227, 0.68),
+    0 4px 12px rgba(235, 0, 139, 0.16);
+  filter: saturate(1.12) brightness(1.03);
+}
+
+.btn-blue:active {
+  transform: translateY(0px) scale(0.98);
 }
 
 .btn-outline-ink {
@@ -99,32 +133,103 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #F8FAFC;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   color: #0B1221;
-  border: 1px solid #CBD5E1;
-  font-weight: 600;
+  border: 1px solid rgba(0, 159, 227, 0.32);
+  font-weight: 700;
   font-size: 0.875rem;
-  padding: 0.8125rem 1.625rem;
-  border-radius: 6px;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  letter-spacing: -0.01em;
+  padding: 0.85rem 1.7rem;
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 18px -8px rgba(11, 18, 33, 0.14);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.26s ease,
+    background-color 0.22s ease,
+    color 0.22s ease;
 }
 
 .btn-outline-ink:hover {
-  border-color: #0B1221;
-  background-color: #F8FAFC;
+  transform: translateY(-2px) scale(1.015);
+  border-color: #EB008B;
+  background: #FFFFFF;
+  color: #EB008B;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 14px 28px -10px rgba(235, 0, 139, 0.26),
+    0 4px 12px rgba(0, 159, 227, 0.14);
 }
 
-/* Clean Architectural Card */
+.btn-outline-ink:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+/* Apple-Style Frosted Glass & Bento Surfaces */
+.apple-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 44px -18px rgba(11, 18, 33, 0.14),
+    0 4px 12px -4px rgba(0, 159, 227, 0.08);
+}
+
+.apple-bento-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 20px 48px -20px rgba(11, 18, 33, 0.14),
+    0 2px 10px -2px rgba(0, 159, 227, 0.08);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.apple-bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 28px 60px -20px rgba(0, 159, 227, 0.22),
+    0 10px 26px -10px rgba(235, 0, 139, 0.16);
+}
+
+.apple-vibrant-text {
+  background: linear-gradient(100deg, #009FE3 0%, #3B82F6 34%, #EB008B 72%, #FF2FA4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Clean Architectural Card (upgraded with Apple depth) */
 .editorial-card {
-  background-color: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-radius: 10px;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  border-radius: 1.25rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 30px -16px rgba(11, 18, 33, 0.12);
+  transition: border-color 0.28s ease, box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .editorial-card:hover {
-  border-color: #94A3B8;
-  box-shadow: 0 12px 32px -12px rgba(11, 18, 33, 0.09);
+  border-color: rgba(0, 159, 227, 0.45);
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 22px 44px -18px rgba(0, 159, 227, 0.2),
+    0 8px 20px -10px rgba(235, 0, 139, 0.12);
 }
 
 /* Seamless White-Paper Portrait Blend (eliminates hard edges into #FFFFFF) */
