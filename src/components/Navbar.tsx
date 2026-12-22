@@ -255,11 +255,11 @@ export const Navbar: React.FC = () => {
               className="inline-flex items-center shrink-0 focus:outline-none group"
               aria-label={SITE_CONFIG.companyName}
             >
-              <div className="bg-white px-2.5 py-1 rounded-lg shadow-xs transition-transform duration-300 group-hover:scale-[1.02]">
+              <div className="bg-black px-1.5 py-0.5 rounded-lg shadow-xs transition-transform duration-300 group-hover:scale-[1.02]">
                 <img
-                  src="/images/real/rebekon_official_logo.jpg"
+                  src="/images/real/rebekon_logo_new.jpg"
                   alt="Rebekon Consulting LLC"
-                  className="h-8 sm:h-9 w-auto object-contain block"
+                  className="h-10 sm:h-11 w-auto object-contain block"
                 />
               </div>
             </Link>

@@ -23,11 +23,11 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/12">
           {/* Col 1-5: Brand & Direct Contact */}
           <div className="lg:col-span-5 space-y-6">
-            <Link to="/" className="inline-block bg-white px-3.5 py-2 rounded-lg shadow-xs">
+            <Link to="/" className="inline-block bg-black px-2 py-1 rounded-lg shadow-xs">
               <img
-                src="/images/real/rebekon_official_logo.jpg"
+                src="/images/real/rebekon_logo_new.jpg"
                 alt="Rebekon Consulting LLC"
-                className="h-9 sm:h-10 w-auto object-contain block"
+                className="h-12 sm:h-14 w-auto object-contain block"
               />
             </Link>
 

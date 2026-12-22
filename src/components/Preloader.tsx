@@ -1,7 +1,10 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 
-const AUTO_HIDE_MS = 2500;
+// Minimum time the intro stays up (lets the full brand + tagline animation finish)
+const AUTO_HIDE_MS = 4200;
+// Safety cap so a slow network never traps visitors on the intro
+const MAX_WAIT_MS = 9000;
 
 export const Preloader: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -32,11 +35,33 @@ export const Preloader: React.FC = () => {
       setDismissed(true);
       return;
     }
-    const timer = setTimeout(() => {
+    let minElapsed = false;
+    let pageLoaded = document.readyState === 'complete';
+    let lifted = false;
+    const lift = () => {
+      if (lifted) return;
+      lifted = true;
       window.dispatchEvent(new Event('rebekon:curtain-lifted'));
       rawProgress.set(1);
+    };
+    const tryLift = () => {
+      if (minElapsed && pageLoaded) lift();
+    };
+    const onLoad = () => {
+      pageLoaded = true;
+      tryLift();
+    };
+    window.addEventListener('load', onLoad);
+    const minTimer = setTimeout(() => {
+      minElapsed = true;
+      tryLift();
     }, AUTO_HIDE_MS);
-    return () => clearTimeout(timer);
+    const maxTimer = setTimeout(lift, MAX_WAIT_MS);
+    return () => {
+      clearTimeout(minTimer);
+      clearTimeout(maxTimer);
+      window.removeEventListener('load', onLoad);
+    };
   }, [dismissed, prefersReducedMotion, rawProgress]);
 
   // Keep page pinned at top while curtain is active; unlock cleanly once lifted
@@ -126,7 +151,7 @@ export const Preloader: React.FC = () => {
               />
 
               <motion.div
-                className="relative z-10 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#F1F4F8] p-4 shadow-[0_0_50px_rgba(0,159,227,0.22)] flex items-center justify-center"
+                className="relative z-10 w-28 h-28 sm:w-36 sm:h-36 rounded-full shadow-[0_0_50px_rgba(0,159,227,0.22)] flex items-center justify-center"
                 animate={{
                   scale: [1, 1.055, 1],
                   y: [0, -5, 0],
@@ -140,9 +165,9 @@ export const Preloader: React.FC = () => {
                 }}
               >
                 <img
-                  src="/images/real/rebekon_emblem.png"
+                  src="/images/real/rebekon_emblem_new.png"
                   alt="Rebekon Consulting"
-                  className="w-full h-full object-contain mix-blend-multiply"
+                  className="w-full h-full object-contain rounded-full"
                 />
               </motion.div>
             </motion.div>
