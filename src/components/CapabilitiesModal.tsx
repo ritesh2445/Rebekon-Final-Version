@@ -78,7 +78,8 @@ ${NAICS_CODES.map((n) => `- ${n.code}: ${n.name}`).join('\n')}
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1221]/80 backdrop-blur-sm"
+      data-lenis-prevent
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1221]/80 backdrop-blur-sm overscroll-contain"
       onClick={onClose}
     >
       <div
@@ -109,7 +110,11 @@ ${NAICS_CODES.map((n) => `- ${n.code}: ${n.name}`).join('\n')}
           </button>
         </div>
 
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-xs sm:text-sm text-[#162238]">
+        <div
+          data-lenis-prevent
+          onWheel={(e) => e.stopPropagation()}
+          className="p-6 sm:p-8 overflow-y-auto overscroll-contain space-y-6 text-xs sm:text-sm text-[#162238]"
+        >
           <div className="p-4 rounded-2xl bg-[#F6F9FC] border border-[#DCE6F2]">
             <h4 className="font-bold text-[#050C1D] text-sm mb-1">Company Profile</h4>
             <p className="leading-relaxed">

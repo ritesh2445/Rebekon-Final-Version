@@ -25,11 +25,15 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     font-family: var(--font-sans);
     color: #0B1221;
     background-color: #EEF2F6;
-    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -451,7 +455,9 @@ html.translated-rtl header nav button {
   direction: rtl;
 }
 
-/* Strict scroll lock when the mobile hamburger menu is open (prevents scroll bleed / chaining) */
+/* Strict scroll lock driven by data attributes so Preloader & Navbar never clobber inline overflow */
+html[data-curtain-open="true"],
+html[data-curtain-open="true"] body,
 html[data-menu-open="true"],
 html[data-menu-open="true"] body {
   overflow: hidden !important;

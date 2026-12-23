@@ -152,7 +152,8 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({ isOpen, onClose })
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-[90] flex items-start justify-center pt-20 sm:pt-24 px-4 bg-[#0B1221]/75 backdrop-blur-sm"
+          data-lenis-prevent
+          className="fixed inset-0 z-[90] flex items-start justify-center pt-20 sm:pt-24 px-4 bg-[#0B1221]/75 backdrop-blur-sm overscroll-contain"
           onClick={onClose}
         >
           <motion.div

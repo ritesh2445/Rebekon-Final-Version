@@ -21,7 +21,8 @@ export const VideoModal: React.FC<VideoModalProps> = ({ item, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1221]/85 backdrop-blur-sm"
+      data-lenis-prevent
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1221]/85 backdrop-blur-sm overscroll-contain"
       onClick={onClose}
     >
       <div

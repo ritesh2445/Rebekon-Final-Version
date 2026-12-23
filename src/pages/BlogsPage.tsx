@@ -210,7 +210,8 @@ export const BlogsPage: React.FC = () => {
       {/* ARTICLE READER MODAL */}
       {readingPost && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1221]/80 backdrop-blur-sm"
+          data-lenis-prevent
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1221]/80 backdrop-blur-sm overscroll-contain"
           onClick={() => setReadingPost(null)}
         >
           <div
@@ -241,7 +242,11 @@ export const BlogsPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-6 sm:p-10 overflow-y-auto space-y-5">
+            <div
+              data-lenis-prevent
+              onWheel={(e) => e.stopPropagation()}
+              className="p-6 sm:p-10 overflow-y-auto overscroll-contain space-y-5"
+            >
               <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#0B1221] leading-tight">
                 {readingPost.title}
               </h2>

@@ -1,51 +1,50 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { getLenis } from './SmoothScroll';
 
 // Minimum time the intro stays up (lets the full brand + tagline animation finish)
 const AUTO_HIDE_MS = 4200;
 // Safety cap so a slow network never traps visitors on the intro
 const MAX_WAIT_MS = 9000;
+// Exit curtain slide duration in seconds
+const CURTAIN_EXIT_SEC = 0.55;
 
 export const Preloader: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
+  const [lifting, setLifting] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const liftedRef = useRef(false);
 
-  const rawProgress = useMotionValue(0);
-  const smoothProgress = useSpring(rawProgress, {
-    stiffness: 65,
-    damping: 20,
-    mass: 0.85,
-  });
-
-  const curtainY = useTransform(smoothProgress, [0, 1], ['0%', '-100%']);
-  const contentY = useTransform(smoothProgress, [0, 1], ['0px', '-48px']);
-  const contentOpacity = useTransform(smoothProgress, [0, 0.7, 1], [1, 0.35, 0]);
-  const backdropOpacity = useTransform(smoothProgress, [0, 0.85, 1], [0.35, 0.1, 0]);
+  const unlockScroll = useCallback(() => {
+    delete document.documentElement.dataset.curtainOpen;
+    // Clear any stale inline overflow from previous sessions/components
+    if (document.body.style.overflow === 'hidden') {
+      document.body.style.overflow = '';
+    }
+    getLenis()?.resize();
+  }, []);
 
   const triggerOpen = useCallback(() => {
+    if (liftedRef.current) return;
+    liftedRef.current = true;
+    unlockScroll();
     window.dispatchEvent(new Event('rebekon:curtain-lifted'));
-    rawProgress.set(1);
-  }, [rawProgress]);
+    setLifting(true);
+  }, [unlockScroll]);
 
   // Automatically lift curtain after a few seconds (or bypass immediately for reduced motion)
   useEffect(() => {
-    if (dismissed) return;
+    if (dismissed || lifting) return;
     if (prefersReducedMotion) {
+      unlockScroll();
       window.dispatchEvent(new Event('rebekon:curtain-lifted'));
       setDismissed(true);
       return;
     }
     let minElapsed = false;
     let pageLoaded = document.readyState === 'complete';
-    let lifted = false;
-    const lift = () => {
-      if (lifted) return;
-      lifted = true;
-      window.dispatchEvent(new Event('rebekon:curtain-lifted'));
-      rawProgress.set(1);
-    };
     const tryLift = () => {
-      if (minElapsed && pageLoaded) lift();
+      if (minElapsed && pageLoaded) triggerOpen();
     };
     const onLoad = () => {
       pageLoaded = true;
@@ -56,35 +55,33 @@ export const Preloader: React.FC = () => {
       minElapsed = true;
       tryLift();
     }, AUTO_HIDE_MS);
-    const maxTimer = setTimeout(lift, MAX_WAIT_MS);
+    const maxTimer = setTimeout(triggerOpen, MAX_WAIT_MS);
     return () => {
       clearTimeout(minTimer);
       clearTimeout(maxTimer);
       window.removeEventListener('load', onLoad);
     };
-  }, [dismissed, prefersReducedMotion, rawProgress]);
+  }, [dismissed, lifting, prefersReducedMotion, triggerOpen, unlockScroll]);
 
-  // Keep page pinned at top while curtain is active; unlock cleanly once lifted
+  // Hard fallback to unmount curtain even if animation callback is throttled (e.g. background tab)
   useEffect(() => {
-    if (dismissed) {
-      delete document.documentElement.dataset.curtainOpen;
-      document.body.style.overflow = '';
-      window.scrollTo(0, 0);
+    if (!lifting || dismissed) return;
+    const fallback = setTimeout(() => {
+      unlockScroll();
+      setDismissed(true);
+    }, (CURTAIN_EXIT_SEC + 0.25) * 1000);
+    return () => clearTimeout(fallback);
+  }, [lifting, dismissed, unlockScroll]);
+
+  // Keep page pinned at top while curtain is active; unlock cleanly as soon as it starts lifting
+  useEffect(() => {
+    if (dismissed || lifting) {
+      unlockScroll();
       return;
     }
 
     document.documentElement.dataset.curtainOpen = 'true';
-    document.body.style.overflow = 'hidden';
-    window.scrollTo(0, 0);
-
-    const unsubscribe = smoothProgress.on('change', (latest) => {
-      if (latest >= 0.992) {
-        delete document.documentElement.dataset.curtainOpen;
-        document.body.style.overflow = '';
-        window.scrollTo(0, 0);
-        setDismissed(true);
-      }
-    });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
 
     const preventWheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -94,12 +91,10 @@ export const Preloader: React.FC = () => {
     window.addEventListener('wheel', preventWheel, { passive: false, capture: true });
 
     return () => {
-      unsubscribe();
-      delete document.documentElement.dataset.curtainOpen;
-      document.body.style.overflow = '';
       window.removeEventListener('wheel', preventWheel, { capture: true });
+      unlockScroll();
     };
-  }, [dismissed, smoothProgress]);
+  }, [dismissed, lifting, unlockScroll]);
 
   if (dismissed) return null;
 
@@ -109,19 +104,32 @@ export const Preloader: React.FC = () => {
     <>
       {/* Soft shadow scrim behind curtain */}
       <motion.div
-        style={{ opacity: backdropOpacity }}
+        initial={{ opacity: 0.35 }}
+        animate={{ opacity: lifting ? 0 : 0.35 }}
+        transition={{ duration: CURTAIN_EXIT_SEC, ease: [0.22, 1, 0.36, 1] }}
         className="fixed inset-0 z-[99] bg-[#0B1221] pointer-events-none"
       />
 
       {/* Ultra-Clean Deep Ink Cinema Curtain */}
       <motion.div
-        style={{ y: curtainY }}
-        className="fixed inset-0 z-[100] bg-[#0B1221] text-white flex flex-col items-center justify-center px-6 select-none overflow-hidden shadow-[0_24px_80px_rgba(5,10,20,0.65)] will-change-transform"
+        initial={{ y: '0%' }}
+        animate={{ y: lifting ? '-100%' : '0%' }}
+        transition={{ duration: CURTAIN_EXIT_SEC, ease: [0.22, 1, 0.36, 1] }}
+        onAnimationComplete={() => {
+          if (lifting) {
+            unlockScroll();
+            setDismissed(true);
+          }
+        }}
+        className={`fixed inset-0 z-[100] bg-[#0B1221] text-white flex flex-col items-center justify-center px-6 select-none overflow-hidden shadow-[0_24px_80px_rgba(5,10,20,0.65)] will-change-transform ${
+          lifting ? 'pointer-events-none' : ''
+        }`}
         role="dialog"
         aria-label="Rebekon Consulting intro"
       >
         <motion.div
-          style={{ y: contentY, opacity: contentOpacity }}
+          animate={{ y: lifting ? -48 : 0, opacity: lifting ? 0 : 1 }}
+          transition={{ duration: CURTAIN_EXIT_SEC * 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="relative flex flex-col items-center justify-center"
         >
           {/* Horizontal Video Title Lockup */}

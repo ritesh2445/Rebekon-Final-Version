@@ -76,18 +76,9 @@ export const Navbar: React.FC = () => {
     const html = document.documentElement;
     const body = document.body;
     const scrollbarGap = window.innerWidth - html.clientWidth;
-
-    const prevHtmlOverflow = html.style.overflow;
-    const prevHtmlOverscroll = html.style.overscrollBehavior;
-    const prevBodyOverflow = body.style.overflow;
-    const prevBodyOverscroll = body.style.overscrollBehavior;
     const prevBodyPaddingRight = body.style.paddingRight;
 
     html.dataset.menuOpen = 'true';
-    html.style.overflow = 'hidden';
-    html.style.overscrollBehavior = 'none';
-    body.style.overflow = 'hidden';
-    body.style.overscrollBehavior = 'none';
     if (scrollbarGap > 0) {
       body.style.paddingRight = `${scrollbarGap}px`;
     }
@@ -143,10 +134,6 @@ export const Navbar: React.FC = () => {
       window.removeEventListener('touchmove', handleTouchMove, { capture: true });
       desktopMq.removeEventListener('change', handleViewportChange);
       delete html.dataset.menuOpen;
-      html.style.overflow = prevHtmlOverflow;
-      html.style.overscrollBehavior = prevHtmlOverscroll;
-      body.style.overflow = prevBodyOverflow;
-      body.style.overscrollBehavior = prevBodyOverscroll;
       body.style.paddingRight = prevBodyPaddingRight;
     };
   }, [mobileMenuOpen]);
@@ -249,18 +236,30 @@ export const Navbar: React.FC = () => {
           }`}
         >
           <div className="max-w-[1440px] mx-auto px-3 sm:px-5 xl:px-8 min-h-[70px] py-1.5 flex items-center justify-between gap-2 xl:gap-3">
-            {/* 1. LEFT: OFFICIAL LOGO (IMAGE ONLY — NO DUPLICATE TEXT) */}
+            {/* 1. LEFT: OFFICIAL LOGO (CROPPED EMBLEM + CRISP SCALABLE TEXT) */}
             <Link
               to="/"
-              className="inline-flex items-center shrink-0 focus:outline-none group"
+              className="inline-flex items-center shrink-0 min-w-0 focus:outline-none group"
               aria-label={SITE_CONFIG.companyName}
             >
-              <div className="bg-black px-1.5 py-0.5 rounded-lg shadow-xs transition-transform duration-300 group-hover:scale-[1.02]">
+              <div className="flex items-center gap-2 sm:gap-2.5 transition-transform duration-300 group-hover:scale-[1.02]">
                 <img
-                  src="/images/real/rebekon_logo_new.jpg"
-                  alt="Rebekon Consulting LLC"
-                  className="h-10 sm:h-11 w-auto object-contain block"
+                  src="/images/real/rebekon_emblem_new.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-9 w-9 sm:h-12 sm:w-12 lg:h-11 lg:w-11 xl:h-[54px] xl:w-[54px] rounded-full object-contain block shrink-0 drop-shadow-[0_2px_8px_rgba(235,0,139,0.35)]"
                 />
+                <div className="notranslate flex flex-col leading-none">
+                  <span
+                    className="text-white text-[14px] min-[420px]:text-[16px] sm:text-[22px] lg:text-[18px] xl:text-[24px] 2xl:text-[26px] tracking-[0.015em] whitespace-nowrap"
+                    style={{ fontFamily: "'Anton', Impact, 'Arial Narrow Bold', sans-serif" }}
+                  >
+                    Rebekon Consulting LLC
+                  </span>
+                  <span className="hidden sm:block lg:hidden xl:block mt-1 pt-1 border-t border-white/70 text-[9.5px] xl:text-[10.5px] text-white/90 tracking-[0.02em] whitespace-nowrap">
+                    Organizational empowerment is in our DNA
+                  </span>
+                </div>
               </div>
             </Link>
 
